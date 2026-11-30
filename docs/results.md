@@ -19,4 +19,3 @@ The optional [NumPy driver](../reproduce_results.py) recomputes the original 10,
 
 The training CSV removes only the original source-locator column. Numeric strings, all roots/updates and undefined EV values are preserved; Root 2 gaps are updates 4, 6 and 30. Report figure PDFs are unchanged. Entropy/Skip changes indicate adaptation, not convergence. Weak critic EV, sparse rewards and Skip choices are not established causes of failures.
 
-The derived manifest fixes the previous public LF/CRLF mismatch. Original historical evidence and manifests remain intact outside this public reporting subset.
