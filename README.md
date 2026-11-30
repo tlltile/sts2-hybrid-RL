@@ -41,7 +41,7 @@ Mixed HP produced localized improvements on reused hallway cases with regression
 - [Supplementary Appendix](report/EE6885_Supplementary_Appendix.pdf): two-page supporting document, Appendices A-E.
 - [Report source and archive notes](report/README.md).
 
-Overleaf is the editable manuscript source; GitHub archives research and report deliveries. CourseWorks remains the intended formal submission destination, subject to the assignment instructions.
+The editable LaTeX manuscripts are maintained in Overleaf. This repository provides the research implementation, experimental evidence, reproducibility documentation, and archived PDF reports.
 
 ## Repository map
 
