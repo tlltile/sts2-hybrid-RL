@@ -1,18 +1,16 @@
-# Reproducibility boundaries
-
 # Reproducibility
 
 This repository supports three levels of reproducibility: source-code inspection, reconstruction of published statistics, and conditional execution of the trained agent.
 
 Source inspection and saved-statistics reproduction are supported by the public repository. Full agent execution and historical training reproduction require additional checkpoints, reference data, and experiment-specific resources that are not included in this release.
 
-## Tier 1: complete source inspection
+## Tier 1: Source Code and Implementation Inspection
 
 The complete sts2_env structure, all project scripts, diversity orchestration and tests are retained. Source-level tests are included for inspection, but most require dependencies or fixtures beyond the supported non-gameplay checks; focused synthetic interface/metadata tests are described in validation.md. Some require native fixtures, external references or historical protocol artifacts. Static import-module existence does not establish runtime symbol, resource or platform compatibility.
 
 The [contracts guide](architecture.md) and [source inventory](source_provenance.md) identify implementations, direct imports, lineage and execution limitations. No fake environment stubs were introduced.
 
-## Tier 2: supported independently of the simulator
+## Tier 2: Saved-Statistics Reproduction
 
 The primary command is listed in the [README](../README.md). Python 3.12 and its standard library suffice for tools/reproduce_statistics.py, the compact verifier, package hashing and static analysis. No project module is imported. File locations are resolved from script paths, so saved-statistics execution also works from an unrelated current directory.
 
@@ -24,7 +22,7 @@ It requires NumPy. It recomputes the three core tables, Wilson intervals, paired
 
 reproducibility/saved_statistics/artifact_manifest.json pins the exact 20 exported script/data files. All derived text uses UTF-8 without BOM and LF; immutable report artifacts retain original bytes. .gitattributes disables Git content conversion for every exported path. Hashes and byte lengths refer to the derived export, not the original historical files. Provenance inventories retain original SHA256s. Integrity checks are enabled in every advertised statistics command.
 
-## Tier 3: live execution prerequisites
+## Tier 3: Agent Execution Prerequisites
 
 run_agent.py and card_reference_cache.py are retained launch/reference helpers. They are not Quick Start commands in this package. In particular, run_agent.py --verify-models loads policies and was **not executed**.
 
