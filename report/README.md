@@ -2,10 +2,10 @@
 
 | Document | Role | Pages |
 |---|---|---|
-| [Final Report](EE6885_Final_Report.pdf) | Primary course report | 5 |
+| [Final Report](EE6885_Final_Report.pdf) | Main research report | 5 |
 | [Supplementary Appendix](EE6885_Supplementary_Appendix.pdf) | Supporting methodology, diagnostics, evidence, behavior and reproducibility (A-E) | 2 |
 
-The main report is preserved byte-for-byte. References and Member Contributions follow Conclusion naturally on page 5; it contains no embedded supplementary appendices. The separate appendix and its [supplied LaTeX](source/EE6885_Supplementary_Appendix.tex) are exact copies of the finalized files.
+The five-page main report includes references and a statement of contributions. The separate two-page appendix provides additional methodology, diagnostics, and supporting results. Its [LaTeX source](source/EE6885_Supplementary_Appendix.tex) is included.
 
 ## SHA256
 
@@ -17,6 +17,6 @@ The main report is preserved byte-for-byte. References and Member Contributions 
 
 [Source code](../sts2_env/), [reproduction instructions](../docs/reproducibility.md) and [results](../docs/results.md) are available independently of the PDFs.
 
-The retained main.tex and supplementary.tex, bibliography, styles, tables and figures are historical Revision 3 artifacts, not the exact editable source of the finalized Overleaf report or condensed appendix. They remain unchanged. The appendix's standalone supplied source is under source/ to avoid replacing historical files.
+The existing `main.tex` and `supplementary.tex` and their supporting files correspond to an earlier manuscript revision; they do not reproduce the finalized five-page main report. The current editable manuscript is maintained in Overleaf. The finalized appendix source is provided separately under `source/`.
 
 The editable LaTeX manuscripts are maintained in Overleaf. This repository contains the finalized research reports, source code, experimental evidence, and reproducibility documentation.
