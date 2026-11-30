@@ -1,0 +1,720 @@
+{
+  "base_method_ast_sha256": {
+    "sts2_env/cards/status.py:module.spoils_map_generated_map": "53e1412d29228547b5b6d4ea99bc391dbad7672f927fd8f24eee8d1d5ed3f53e",
+    "sts2_env/relics/shop_event.py:FurCoat._add_marked_rooms": "fd3cb419cc746b9fc619e4829894bb1c223bf7abe8be6c1db0464a4e78bb6d5a",
+    "sts2_env/run/events.py:EventModel.create_event_rng": "a478182ece6f61698e8149ab9477cfa3ba1846218d7337fd8bb8f7ab71537d38",
+    "sts2_env/run/events.py:EventModel.event_entry": "acb5e9513b9c76fcf447b192d34445c9827d95b74f53bc64e6ede4112769dd9a",
+    "sts2_env/run/events.py:EventModel.reset_rng_for_run": "b5be2e159381fedd80c179ec1ae8c435599c0057ba5df039f294163a6c2f7543",
+    "sts2_env/run/run_state.py:RunRngSet.__init__": "d4b9382146e5c0c1d59712969df796ecde24a9f41bbdd4ccc9f63489447d074c"
+  },
+  "events": [
+    {
+      "canonical_entry": "ABYSSAL_BATHS",
+      "class_ast_sha256": "82691e9ad1c494b394dfc811792b75f954cbb3dfadbf29072d18779f8f254d4d",
+      "class_name": "AbyssalBaths",
+      "entry_hash": 1216885494,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "AbyssalBaths",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "AMALGAMATOR",
+      "class_ast_sha256": "fa863221c6c9b1b31f63f0bb0c6308cc309647c5af4caec7edf7f77ca6972669",
+      "class_name": "Amalgamator",
+      "entry_hash": 619363232,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Amalgamator",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "AROMA_OF_CHAOS",
+      "class_ast_sha256": "4d78573dafab4d3d79a483c12e6ce79a37de75bfe5f8b937dad39b5267519429",
+      "class_name": "AromaOfChaos",
+      "entry_hash": 125660919,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "AromaOfChaos",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "BATTLEWORN_DUMMY",
+      "class_ast_sha256": "c15ab8dae2a6263db7f7a4afb4e2245a08af63ea3ae4c86dc9dadcd42bc39ca8",
+      "class_name": "BattlewornDummy",
+      "entry_hash": -1730021903,
+      "is_shared": true,
+      "player_offset": 0,
+      "registry_id": "BattlewornDummy",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "BRAIN_LEECH",
+      "class_ast_sha256": "eb2bb76327b9990a576b2c97d561bc82f637526a657330c2057531a611b542dc",
+      "class_name": "BrainLeech",
+      "entry_hash": 1227952076,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "BrainLeech",
+      "source": "sts2_env/events/act1.py"
+    },
+    {
+      "canonical_entry": "BUGSLAYER",
+      "class_ast_sha256": "e0f6f17feebb4c6d2f14511d596d76ff726fb55fd7f02f73be94c2852d6f96ae",
+      "class_name": "Bugslayer",
+      "entry_hash": -1044862358,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Bugslayer",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "BYRDONIS_NEST",
+      "class_ast_sha256": "60d34611e55ad42a292b8e3f9dbee7fb3015405b203a6775f27f03d5fc0f54ba",
+      "class_name": "ByrdonisNest",
+      "entry_hash": -1699668843,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "ByrdonisNest",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "COLORFUL_PHILOSOPHERS",
+      "class_ast_sha256": "ca609b81490e68c89ac9f5821e22945f791d3f212ad25165389464559159783f",
+      "class_name": "ColorfulPhilosophers",
+      "entry_hash": -71159361,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "ColorfulPhilosophers",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "COLOSSAL_FLOWER",
+      "class_ast_sha256": "1950f372c1ede5266c02e3fe43afc234f552e25d5829b937a9e4de3b3ac73731",
+      "class_name": "ColossalFlower",
+      "entry_hash": -144713892,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "ColossalFlower",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "CRYSTAL_SPHERE",
+      "class_ast_sha256": "43558f18c043fd56d4cf0cec7125b9ce64bf7addfeb590d57237cb862d5134e4",
+      "class_name": "CrystalSphere",
+      "entry_hash": -1288331392,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "CrystalSphere",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "DARV",
+      "class_ast_sha256": "5028d947032ae1074059eda7f9f7e0b4f1ac73a95cbfab994289f1749b56021c",
+      "class_name": "Darv",
+      "entry_hash": -296573427,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Darv",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "DENSE_VEGETATION",
+      "class_ast_sha256": "e899a7dc2ae2501d41523df7fb1148e4166c065f34c9669ac124135d97fdd7c9",
+      "class_name": "DenseVegetation",
+      "entry_hash": -1777499322,
+      "is_shared": true,
+      "player_offset": 0,
+      "registry_id": "DenseVegetation",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "DEPRECATED_ANCIENT_EVENT",
+      "class_ast_sha256": "70f58977a67c8dee721043a6b652224cad49d32182b7142f8c9aed40b6739066",
+      "class_name": "DeprecatedAncientEvent",
+      "entry_hash": 936542815,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "DeprecatedAncientEvent",
+      "source": "sts2_env/events/act3.py"
+    },
+    {
+      "canonical_entry": "DEPRECATED_EVENT",
+      "class_ast_sha256": "bd3d9ac8ae416ccc4e112b9c485f251de2ed0d57f9a3c2542d7f62971c4c0c68",
+      "class_name": "DeprecatedEvent",
+      "entry_hash": -2022578112,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "DeprecatedEvent",
+      "source": "sts2_env/events/act3.py"
+    },
+    {
+      "canonical_entry": "DOLL_ROOM",
+      "class_ast_sha256": "30a1c19f44430668ffc36924c36555b01a3cf2b34304811f090427f751ea7c01",
+      "class_name": "DollRoom",
+      "entry_hash": 620241367,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "DollRoom",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "DOORS_OF_LIGHT_AND_DARK",
+      "class_ast_sha256": "0a0b0b643d72067613ac189962da895181262991744da114606c8071c887a2a7",
+      "class_name": "DoorsOfLightAndDark",
+      "entry_hash": 2070597801,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "DoorsOfLightAndDark",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "DROWNING_BEACON",
+      "class_ast_sha256": "1d74ce1309933ebeea0bdae5af5b26065e3668fb3bcd05c94e4142d0c5a8c09b",
+      "class_name": "DrowningBeacon",
+      "entry_hash": -1968353821,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "DrowningBeacon",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "ENDLESS_CONVEYOR",
+      "class_ast_sha256": "b7a063a53cebbd8e65a1b76241f4471e50a6139acb4d531c74c6c647dac6933d",
+      "class_name": "EndlessConveyor",
+      "entry_hash": -400733806,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "EndlessConveyor",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "FAKE_MERCHANT",
+      "class_ast_sha256": "dd0434995d14945d49a54adc9123e14a53524753d8cc830cbd2e911513d87ef5",
+      "class_name": "FakeMerchant",
+      "entry_hash": 602110012,
+      "is_shared": true,
+      "player_offset": 0,
+      "registry_id": "FakeMerchant",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "FIELD_OF_MAN_SIZED_HOLES",
+      "class_ast_sha256": "0fe53f8cda11e9cdd877dbab527c3d746a16f2a3e42b2ca34e312b822b513ad0",
+      "class_name": "FieldOfManSizedHoles",
+      "entry_hash": 227408213,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "FieldOfManSizedHoles",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "GRAVE_OF_THE_FORGOTTEN",
+      "class_ast_sha256": "85670ac6b388e3f073e1cb0d1b9dad2225660f4589b04448a2ba8e7bbc9fa677",
+      "class_name": "GraveOfTheForgotten",
+      "entry_hash": 690949760,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "GraveOfTheForgotten",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "HUNGRY_FOR_MUSHROOMS",
+      "class_ast_sha256": "4e5b4cbbe1a11e0f9bcfe585fb6dae61265159c3273d6824d804b9ec48590d2f",
+      "class_name": "HungryForMushrooms",
+      "entry_hash": -1139861293,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "HungryForMushrooms",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "INFESTED_AUTOMATON",
+      "class_ast_sha256": "1a7c61226874b2f57b66cae5bc646324ec99b3a1a8377991e466d4b8fcfb2d0f",
+      "class_name": "InfestedAutomaton",
+      "entry_hash": -1379900829,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "InfestedAutomaton",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "JUNGLE_MAZE_ADVENTURE",
+      "class_ast_sha256": "ed01019d372bd4d74e0545f8692628b00f0a9ce7dc2714cbcc644b5371ccdb33",
+      "class_name": "JungleMazeAdventure",
+      "entry_hash": -1560151280,
+      "is_shared": true,
+      "player_offset": 0,
+      "registry_id": "JungleMazeAdventure",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "LOST_WISP",
+      "class_ast_sha256": "38b3052794a0073eeccf17a084eaf81b5eb650bfd2a6d46002d09f99d159b34f",
+      "class_name": "LostWisp",
+      "entry_hash": 1487069438,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "LostWisp",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "LUMINOUS_CHOIR",
+      "class_ast_sha256": "b7d4258cd16cbda3e6385d60d47f17b2895da0d50e86bd6595c4589657f739bb",
+      "class_name": "LuminousChoir",
+      "entry_hash": 349033992,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "LuminousChoir",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "MORPHIC_GROVE",
+      "class_ast_sha256": "91117ae1d9570af728a33bdbbe3d557712e8a4602733cf28c96200c601d209e4",
+      "class_name": "MorphicGrove",
+      "entry_hash": 1030522980,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "MorphicGrove",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "NEOW",
+      "class_ast_sha256": "20252c18dcd5432866142735b61da4d4c79d110e59744db84f110fe9180cd2b8",
+      "class_name": "Neow",
+      "entry_hash": 348630327,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Neow",
+      "source": "sts2_env/events/act3.py"
+    },
+    {
+      "canonical_entry": "NONUPEIPE",
+      "class_ast_sha256": "1338b0c80d1c61246c2f7fb753cbadf127f9f0d3b61be0a882b6d45653ab385d",
+      "class_name": "Nonupeipe",
+      "entry_hash": 185712139,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Nonupeipe",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "OROBAS",
+      "class_ast_sha256": "6182d09fe728557cb3eb7bf28aea402e47dd2804caceaa3b1cec393c2250a0e2",
+      "class_name": "Orobas",
+      "entry_hash": -1417335422,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Orobas",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "PAEL",
+      "class_ast_sha256": "bd0c719f9468661870f371e7317d0f5c3304792847794421314f19dea7a1550c",
+      "class_name": "Pael",
+      "entry_hash": 1222456984,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Pael",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "POTION_COURIER",
+      "class_ast_sha256": "487e11efb589d753a72d490f686d5e442db54af1fb4a84e2e0aba75cc692e260",
+      "class_name": "PotionCourier",
+      "entry_hash": -462499895,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "PotionCourier",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "PUNCH_OFF",
+      "class_ast_sha256": "a6d7de880e90400ef97798de17dec016492eba1e81114ff59772188623a1525b",
+      "class_name": "PunchOff",
+      "entry_hash": -1318767156,
+      "is_shared": true,
+      "player_offset": 0,
+      "registry_id": "PunchOff",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "RANWID_THE_ELDER",
+      "class_ast_sha256": "cf8f4bf4993004c3d0e2f781b8b0898ca9285de2120b893a7bbd7b99fecb2dda",
+      "class_name": "RanwidTheElder",
+      "entry_hash": 532573818,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "RanwidTheElder",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "REFLECTIONS",
+      "class_ast_sha256": "e9089e4194cc60aff55396145a71a574eedee7b4436bf287d729697c73bc1591",
+      "class_name": "Reflections",
+      "entry_hash": -1081758268,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Reflections",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "RELIC_TRADER",
+      "class_ast_sha256": "6f9704aa6ee564f13863c25947641e939e67abfc112abf60ac209910aba5f322",
+      "class_name": "RelicTrader",
+      "entry_hash": 1665488418,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "RelicTrader",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "ROOM_FULL_OF_CHEESE",
+      "class_ast_sha256": "e722a3768eb3372ebdf0e2d2ddac6560367c73e1df467b80af58d2bd344d726a",
+      "class_name": "RoomFullOfCheese",
+      "entry_hash": -607638805,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "RoomFullOfCheese",
+      "source": "sts2_env/events/act1.py"
+    },
+    {
+      "canonical_entry": "ROUND_TEA_PARTY",
+      "class_ast_sha256": "0ffd838febe0b58b659d5de53bc997d31a9bc94b022d5df8cb3b8a89bc399501",
+      "class_name": "RoundTeaParty",
+      "entry_hash": 1727237228,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "RoundTeaParty",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "SAPPHIRE_SEED",
+      "class_ast_sha256": "cf24688522a8e54c502947d9e7639855038643b7d0cddbbcca43dcbb46435b54",
+      "class_name": "SapphireSeed",
+      "entry_hash": -1445142680,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "SapphireSeed",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "SELF_HELP_BOOK",
+      "class_ast_sha256": "7e17a7029e06ef1529421adf7b8fbcf523d94242d5797ae9bbb7c6b48b16fba2",
+      "class_name": "SelfHelpBook",
+      "entry_hash": -162205766,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "SelfHelpBook",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "SLIPPERY_BRIDGE",
+      "class_ast_sha256": "c4444b3c2e9d9347924d32778bfcbe665664e12bd860f14fcbdc3acb87be9e86",
+      "class_name": "SlipperyBridge",
+      "entry_hash": -1516952066,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "SlipperyBridge",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "SPIRALING_WHIRLPOOL",
+      "class_ast_sha256": "9a71b1d0a876c4fe2782236154ea74b7d70e3926fa83454b65c73c1e76223b7b",
+      "class_name": "SpiralingWhirlpool",
+      "entry_hash": 1668465020,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "SpiralingWhirlpool",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "SPIRIT_GRAFTER",
+      "class_ast_sha256": "d89a3f80c5023ed6e8091d259220977b702d1dd761c5e57c7169297ce87904cd",
+      "class_name": "SpiritGrafter",
+      "entry_hash": 1350255863,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "SpiritGrafter",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "STONE_OF_ALL_TIME",
+      "class_ast_sha256": "e00d0b33dc27f2dc9915084ad9c91179d64f24772fe41657be44510503a141d9",
+      "class_name": "StoneOfAllTime",
+      "entry_hash": 1770749549,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "StoneOfAllTime",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "SUNKEN_STATUE",
+      "class_ast_sha256": "7bef765fb6ce7b1fd2136d79dd506a6e329e4d762114cd38e186a6e4a2da031b",
+      "class_name": "SunkenStatue",
+      "entry_hash": -245969183,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "SunkenStatue",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "SUNKEN_TREASURY",
+      "class_ast_sha256": "d5cd4cdb9fc3ae92b983f63b7f5deb0911f06c268b4c07caa72b4521761b5788",
+      "class_name": "SunkenTreasury",
+      "entry_hash": 1523733462,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "SunkenTreasury",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "SYMBIOTE",
+      "class_ast_sha256": "6cc3d8ce779a5b2cc401ce739f55bbc90a0da21154aa44d8c30d5c6007838c3c",
+      "class_name": "Symbiote",
+      "entry_hash": 108815978,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Symbiote",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "TABLET_OF_TRUTH",
+      "class_ast_sha256": "a99414f58e6bef1a321553d445cab3a61a9feaa0d0276fbb1c5aab3efd5affad",
+      "class_name": "TabletOfTruth",
+      "entry_hash": 1990547960,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "TabletOfTruth",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "TANX",
+      "class_ast_sha256": "d5335c6c565c81795fb5fabadb1918261c1b72398100e61fcb9eb293f7f63630",
+      "class_name": "Tanx",
+      "entry_hash": -1815602677,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Tanx",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "TEA_MASTER",
+      "class_ast_sha256": "7d33e02a5cd919496dd2a7d1b9eff93927ad2d242e6a0c711008e365af7fd887",
+      "class_name": "TeaMaster",
+      "entry_hash": -1591827037,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "TeaMaster",
+      "source": "sts2_env/events/act1.py"
+    },
+    {
+      "canonical_entry": "TEZCATARA",
+      "class_ast_sha256": "bb998754aacdc4ffda3a298634fec67e1c52325ebdd3bead7b4b32f16db1ac71",
+      "class_name": "Tezcatara",
+      "entry_hash": -1098924957,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Tezcatara",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "THE_ARCHITECT",
+      "class_ast_sha256": "523e06d1ca22e2a35d451ea005c4e65fa9eb67a45d5dc600384fcecceb97f4d3",
+      "class_name": "TheArchitect",
+      "entry_hash": 1486115017,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "TheArchitect",
+      "source": "sts2_env/events/act3.py"
+    },
+    {
+      "canonical_entry": "THE_FUTURE_OF_POTIONS",
+      "class_ast_sha256": "b62da57996a5ffb50ab70565a7eeb1dcf320914870b63ca68c4bb47967ff3e98",
+      "class_name": "TheFutureOfPotions",
+      "entry_hash": -265625984,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "TheFutureOfPotions",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "THE_LANTERN_KEY",
+      "class_ast_sha256": "d83f6a8c2037c43258abdd01c6745e71b30de48913fda03203f72e0a00efbc41",
+      "class_name": "TheLanternKey",
+      "entry_hash": 937258650,
+      "is_shared": true,
+      "player_offset": 0,
+      "registry_id": "TheLanternKey",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "THE_LEGENDS_WERE_TRUE",
+      "class_ast_sha256": "f8ad1b9c1ed199c526cc0d8b647cc049f66844cdacf6d06e5dbb6e270dd0b364",
+      "class_name": "TheLegendsWereTrue",
+      "entry_hash": 2008071415,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "TheLegendsWereTrue",
+      "source": "sts2_env/events/act1.py"
+    },
+    {
+      "canonical_entry": "THIS_OR_THAT",
+      "class_ast_sha256": "c41835f42f3914785ea09a8b6490700cfc4d0314559ea06a6bd4dfeedd65fb46",
+      "class_name": "ThisOrThat",
+      "entry_hash": -460148326,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "ThisOrThat",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "TINKER_TIME",
+      "class_ast_sha256": "7d6039f6b1a51eef3c5fff1dba864fa1e9a3a53edbc72b449c397e344a8be63d",
+      "class_name": "TinkerTime",
+      "entry_hash": -872927419,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "TinkerTime",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "TRASH_HEAP",
+      "class_ast_sha256": "e4d106514956c0a8559f3009084765ad8b1c0fadb9b5868097112e5b47b51a12",
+      "class_name": "TrashHeap",
+      "entry_hash": 371692279,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "TrashHeap",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "TRIAL",
+      "class_ast_sha256": "5b6b483e4d21c115840c44911fe67fdd325e4eb2b1a45473a3e76e044bd27194",
+      "class_name": "Trial",
+      "entry_hash": 1775136834,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Trial",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "UNREST_SITE",
+      "class_ast_sha256": "eea066e6c2762ad138f2968cc5f405589979dbdc67efe1839129932f70458738",
+      "class_name": "UnrestSite",
+      "entry_hash": -22549901,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "UnrestSite",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "VAKUU",
+      "class_ast_sha256": "6daab6daf28b22d8db5cb7f378bfe443f8097595e02b7ba4a49046486498edee",
+      "class_name": "Vakuu",
+      "entry_hash": -456613982,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Vakuu",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "WAR_HISTORIAN_REPY",
+      "class_ast_sha256": "d3d9dce7ae4897f49fdde300eff08d5792852772c4238d72efe49f19d02f4e59",
+      "class_name": "WarHistorianRepy",
+      "entry_hash": 1189623647,
+      "is_shared": true,
+      "player_offset": 0,
+      "registry_id": "WarHistorianRepy",
+      "source": "sts2_env/events/act3.py"
+    },
+    {
+      "canonical_entry": "WATERLOGGED_SCRIPTORIUM",
+      "class_ast_sha256": "eb62df9ebc50abd815c74c019eaa9c629ba0d6984f08e41504397419906bcf63",
+      "class_name": "WaterloggedScriptorium",
+      "entry_hash": -978918417,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "WaterloggedScriptorium",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "WELCOME_TO_WONGOS",
+      "class_ast_sha256": "00afe6effe85c8555b4ba754b125c45eab3edebafbb236ed6d53af10564e8a7c",
+      "class_name": "WelcomeToWongos",
+      "entry_hash": 1599969548,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "WelcomeToWongos",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "WELLSPRING",
+      "class_ast_sha256": "e966e8577e9ffb3cc58625596280ce9f493844cade9145d945485e3d506b2813",
+      "class_name": "Wellspring",
+      "entry_hash": 1574415499,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "Wellspring",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "WHISPERING_HOLLOW",
+      "class_ast_sha256": "8a078ea188ea09a8a613e123b7147fceef16a9a8ed6091634e5727afb0203da5",
+      "class_name": "WhisperingHollow",
+      "entry_hash": -539891438,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "WhisperingHollow",
+      "source": "sts2_env/events/act2.py"
+    },
+    {
+      "canonical_entry": "WOOD_CARVINGS",
+      "class_ast_sha256": "b44e3f9992f8a68aede0fd6d5338e683defcc38f38e32fcffb7a14049726d678",
+      "class_name": "WoodCarvings",
+      "entry_hash": -1235371651,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "WoodCarvings",
+      "source": "sts2_env/events/shared.py"
+    },
+    {
+      "canonical_entry": "ZEN_WEAVER",
+      "class_ast_sha256": "98d8d6ab36437688ee205626d6f23c35e7cd8026f2fc8ae727f8a19d3fd9fc3e",
+      "class_name": "ZenWeaver",
+      "entry_hash": 1187303384,
+      "is_shared": false,
+      "player_offset": 1,
+      "registry_id": "ZenWeaver",
+      "source": "sts2_env/events/shared.py"
+    }
+  ],
+  "literal_families": [
+    {
+      "name": "FurCoat",
+      "named": false,
+      "player_offset": 1
+    },
+    {
+      "name": "spoils_map",
+      "named": true,
+      "player_offset": 0
+    }
+  ],
+  "registry_count": 68,
+  "solo_player_id": 1,
+  "source_sha256": {
+    "sts2_env/cards/status.py": "90ecb899b88bc0fbedfa3f7910ee801508976ffc5edb739ed43057efab2ebf40",
+    "sts2_env/core/rng.py": "9ebd62dbba4a1cf45568574ac9f5461c35d9be6381a37793d498ddff23346f56",
+    "sts2_env/events/__init__.py": "d015bff611a5a0bb87461ab61acda679a5765be8988730dd506ef91cfe3d7a47",
+    "sts2_env/events/act1.py": "8c41ff47e3faebfbadefd56dfdc41ee2b02f9429f9c1694f1ac8a9879f9c2405",
+    "sts2_env/events/act2.py": "2f8f56f30b9484e3cbfc173b37501aa8691688d5764ca3c91dfaf79f6da8497e",
+    "sts2_env/events/act3.py": "e486e31fe050b041bc53258b99661645276cfc2ec79c61b4b122ee562b4d1bfa",
+    "sts2_env/events/shared.py": "1ab46b9cdfb0947d175c1dba7760f3c846917e203a6b206622d5652e10de8501",
+    "sts2_env/relics/shop_event.py": "20bd155c66b0a15812fe59d77529edd43eeadb088c8be2b293811170b1c092da",
+    "sts2_env/run/events.py": "e6dd8b3a315e12157b44568361aef49fc26b81856d9309cc4cd35f71092bcf1f",
+    "sts2_env/run/run_manager.py": "9692c34731bae799fd5af8e3ce93f9c6047eb2907e5786eca39fd3309af4545e",
+    "sts2_env/run/run_state.py": "8c2c21d586cb8c4c7c0b1d33532ac4c30c777532b30e881a672358e7c01f39f1"
+  },
+  "version": "card-event-identity-projection-1"
+}

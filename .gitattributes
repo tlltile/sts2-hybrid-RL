@@ -1,0 +1,5 @@
+# Export pins exact bytes. Derived text is UTF-8 LF; frozen report artifacts retain original bytes.
+* -text -filter -ident -working-tree-encoding -export-ignore -export-subst
+
+# Report PDFs are immutable binary artifacts, not textual diffs.
+*.pdf binary

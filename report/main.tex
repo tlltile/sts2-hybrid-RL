@@ -1,0 +1,256 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{capt-of}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hypertexnames=false]{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2025}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[capitalize,noabbrev]{cleveref}
+\icmltitlerunning{Reinforcement Learning for Slay the Spire 2}
+\begin{document}
+\twocolumn[
+\icmltitle{Reinforcement Learning for Combat and Card Selection in Slay the Spire 2}
+\begin{icmlauthorlist}
+\icmlauthor{Tongxuan Li}{columbia}
+\end{icmlauthorlist}
+\icmlaffiliation{columbia}{Columbia University, New York, NY, USA}
+\icmlcorrespondingauthor{Tongxuan Li}{tl3449@columbia.edu}
+\icmlkeywords{Reinforcement Learning, PPO, Card Selection, Slay the Spire 2}
+\vskip 0.3in
+]
+\begin{abstract}
+We investigate tactical combat and long-horizon card selection for Ironclad at Ascension~0 in a frozen Python-native simulator of \emph{Slay the Spire 2}. Our hybrid agent combines a frozen PPO combat policy, a separately learned candidate-aware card policy, and fixed strategic rules. Mixed-HP continuation improved combat success on a reused hallway validation grid, while a separate build-aware combat study reached a weak-encounter ceiling. In an independent assessment on 100 shared origins, three card-PPO roots cleared 10, 2, and 8 bosses, versus 4 for each fixed-rule and uniform-legal control. None of six paired comparisons established superiority after multiplicity correction. An opened-development diversity ablation was also inconclusive. Retained diagnostics show changing card choices and weak critic discrimination, rather than demonstrated convergence. The contribution is a working modular integration, task-specific policy representation, and controlled empirical study with explicitly bounded conclusions.
+\end{abstract}
+
+\section{Introduction}
+Deck-building games couple tactical survival with persistent resource and deck decisions. A card that helps the next fight may alter later draw consistency or interact with a different build. This creates delayed consequences across multiple encounters and distinct decision time scales.
+
+We study genuine Act~1 boss completion for Ironclad at Ascension~0. Rather than learning every decision jointly, we separate combat, ordinary post-combat card rewards, and other strategy. A frozen combat policy and rule-based controller execute the native steps between learned card choices. Sparse terminal feedback connects early card decisions to the eventual run outcome, but does not localize which choice helped.
+
+The experiments examine mixed-HP combat continuation, controlled build-aware combat observations, learned card selection against two controls, and training-origin diversity at a fixed episode budget. These studies answer related questions under different populations and simulator/controller protocols; their scores are not interchangeable benchmarks. We report localized combat gains and inconclusive full-run card comparisons, with all predefined roots retained.
+
+\section{Background, Related Work, and Contributions}
+\subsection{RL Background}
+Sequential decision-making provides a natural formulation for persistent deck construction \cite{sutton2018reinforcement}, although public features need not be Markov sufficient. PPO uses a clipped policy-gradient surrogate \cite{schulman2017proximal}; GAE controls temporal credit estimation \cite{schulman2015high}. Invalid-action masking restricts categorical support to legal choices \cite{huang2022closer}, but supplies neither missing state information nor strategic quality.
+
+Shared processing and pooled representations have established antecedents in set-based models \cite{zaheer2017deep}. Our card policy uses these ideas as an inductive bias for comparing varying offers: candidate logits share a scorer, while pooled offers inform Skip and value. It is not an exact implementation of Deep Sets, and architectural superiority is untested.
+
+Curriculum learning motivates changing training conditions \cite{bengio2009curriculum}; our HP intervention is a shuffled difficulty mixture, not a monotonic schedule. Card acquisition changes later draw and combat opportunities. Complete-episode credit preserves the terminal objective across that longer horizon, but repeats one outcome label without identifying each card's contribution.
+
+\subsection{Project Contributions}
+The project contributes: (i) modular integration with separate combat, card-reward, and strategic responsibilities; (ii) a game-specific candidate-aware actor--critic and complete-episode PyTorch PPO collection/credit implementation; (iii) controlled HP and build-observation combat studies; and (iv) independent paired card evaluation, behavioral diagnostics, and explicitly inconclusive findings.
+
+These are research implementation and empirical contributions built on an inherited simulator and established RL methods. We claim neither a new PPO algorithm, globally novel candidate scoring, nor state-of-the-art game performance.
+
+\section{Approach}
+\subsection{Hybrid Agent Architecture}
+We build on the inherited \emph{STS2 RL Agent} Python-native simulator from the \texttt{zhiyue/sts2-rl-agent} repository.\footnote{\url{https://github.com/zhiyue/sts2-rl-agent}; retained base and attribution boundary in Appendix~\ref{app:upstream}.} Our additions are the hybrid interfaces, task-specific card learner and credit accounting, and controlled research pipeline. Combat V1 and Compact Combat use existing SB3-contrib MaskablePPO; Card PPO uses our PyTorch implementation.
+
+Figure~\ref{fig:architecture} shows the three decision owners. The learned card interface covers ordinary encounter-generated, single-pick Act~1 hallway/elite rewards. The fixed strategic controller (Arm~D) owns route, rest, shop, event, and other decisions, including card choices outside that interface. Combat and strategy remain frozen throughout card-policy comparisons.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,>=Latex,
+  wide/.style={draw,rounded corners=2pt,align=center,text width=.90\columnwidth,minimum height=7mm,inner sep=3pt},
+  owner/.style={draw,rounded corners=2pt,align=center,text width=.26\columnwidth,minimum height=13mm,inner sep=2pt}]
+\node[wide] (state) {Frozen Python-Native Simulator\\Ironclad A0, Act 1};
+\node[wide,below=4mm of state] (dispatch) {Dispatch by Decision Type};
+\node[owner,below=8mm of dispatch,xshift=-.32\columnwidth] (combat) {Combat PPO\\Frozen V1\\115 masked actions};
+\node[owner,below=8mm of dispatch] (card) {Card PPO\\Learned\\Candidate / Skip};
+\node[owner,below=8mm of dispatch,xshift=.32\columnwidth] (rules) {Fixed Strategy\\Arm D\\Rules};
+\node[wide,below=10mm of card] (step) {Execute Native Action and Advance\\Next Decision or Terminal Outcome};
+\draw[->] (state)--(dispatch);
+\draw[->] (dispatch.south)--++(0,-3mm)-|(combat.north);
+\draw[->] (dispatch)--(card);
+\draw[->] (dispatch.south)--++(0,-3mm)-|(rules.north);
+\draw[->] (combat.south)--(combat.south|-step.north);
+\draw[->] (card)--(step);
+\draw[->] (rules.south)--(rules.south|-step.north);
+\end{tikzpicture}
+\caption{Modular hybrid agent. Each decision has one owner; all three components dispatch to native transitions. Only the card policy changes in the card-selection comparisons.}
+\label{fig:architecture}
+\end{figure}
+
+The policies are trained separately. After a reward pick or Skip, the frozen controllers execute intervening combat and strategy until the next eligible reward or supported terminal outcome. One card-policy transition therefore spans a variable number of native decisions. The compressed public observation is not assumed Markov sufficient.
+
+\subsection{Combat PPO and HP Continuation}
+Combat V1 has a 217-dimensional tactical observation of player resources/powers, hand slots, pile counts, and enemies/intents, omitting full pile composition and some effect semantics. Its 115 action indices are distinct from observation features. Native masks constrain card, potion, end-turn, and represented selection actions. Combat reward is zero before termination, $+1$ for verified victory, and $-1$ for task loss or limits; there is no HP-preservation bonus.
+
+Initial hallway training at HP80 completed 100,352 combat decisions. Each matched continuation added 100,352 decisions, reaching 200,704 lifetime decisions. The control remains at HP80; treatment uses a shuffled permutation of $\{80,60,40\}$ within each worker's three-episode block. Both restore the same pretrained policy and optimizer, with matched worker streams. Episode boundaries can diverge, so matching does not imply identical realized trajectories.
+
+Training uses $\gamma=.99$ and $\lambda=.95$; network widths and optimizer settings are in Appendix~\ref{app:methods}. The final hybrid pins the HP Curriculum root~1 \emph{final} archive, not an intermediate or validation-selected best model. Compact M0/M1 are separate 482-input experimental policies with fresh matched initialization and 200,704 decisions per learner; they do not replace frozen V1 in the hybrid. Appendix~\ref{app:methods} gives all configurations.
+
+\subsection{Candidate-Aware Card PPO}
+The card policy observes public run resources, persistent deck/relic context, and offered-card identities/properties. Its 2,810 values comprise 10 run features, deck counts ($583\times3$), relic features ($297\times3$), and up to 16 candidates ($16\times10$). Its 17 actions are 16 offer positions and Skip. The semantic mask excludes padding and unavailable choices while preserving native offer order.
+
+Learned embeddings and pooled deck/relic information form context $c$. Each offered card $x_i$ receives a logit from the same function $f(c,x_i)$, so scoring weights are shared across positions while outputs retain native offer alignment. Skip is a separate learned decision, not a padded card: its head and the critic consume context plus pooled present offers. Illegal logits are set to $-\infty$ during sampling and PPO scoring. This design does not guarantee useful strategic generalization; detailed widths are in Appendix~\ref{app:methods}.
+
+Each scratch root trains for 2,048 complete episodes: 128 origins exposed 16 times and 32 updates of 64 episodes. Repetition is not independent diversity. Roots share the training population but have distinct initialization, action, and minibatch RNG streams. Unsupported/infrastructure failures abort collection and preserve partial-rollout evidence without silent filtering, replacement, or artificial loss credit.
+
+\subsection{Reward, Credit, and PPO Objective}
+For supported card episodes, the terminal objective is
+\begin{equation}
+r_t=\begin{cases}
++1,&\text{genuine Act 1 boss clear},\\
+-1,&\text{supported terminal failure},\\
+0,&\text{intermediate transition}.
+\end{cases}
+\label{eq:reward}
+\end{equation}
+Complete episodes use $\gamma=\lambda=1$ and no terminal bootstrap. Thus native duration incurs no discount, and each card decision receives the eventual terminal Monte Carlo target:
+\begin{equation}
+\mathbb E[G_0]=2P(\mathrm{BossClear})-1,\qquad
+\hat A_t=G_t-V_{\mathrm{old}}(o_t).
+\label{eq:credit}
+\end{equation}
+The probability identity holds over the same supported completed-episode distribution. All decisions in an episode share its terminal return target, but longer episodes contribute more decision-level optimization terms. The identity specifies the episode objective; it guarantees neither finite-update improvement nor counterfactual attribution to a card.
+
+\begin{samepage}
+Let $\widetilde A_t$ be the rollout-normalized advantage. PPO maximizes
+\begin{equation}
+\begin{split}
+L^{\mathrm{clip}}(\theta)=\mathbb E_t\bigl[\min\{&
+\rho_t\widetilde A_t,\\
+&\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)
+\widetilde A_t\}\bigr],
+\end{split}
+\label{eq:ppo}
+\end{equation}
+\end{samepage}
+where $\rho_t=\pi_\theta(a_t|o_t)/\pi_{\mathrm{old}}(a_t|o_t)$ and $\epsilon=.2$. The implementation minimizes $-L^{\mathrm{clip}}+.5\,\mathrm{MSE}-.01\,H$; Appendix~\ref{app:methods} gives Adam, minibatch, and gradient settings. A minibatch approximate-KL gate of $.03$ stops the remaining update; none of the three roots triggered it. Equal episode budgets need not produce equal card-transition or optimizer-step counts.
+
+\section{Experimental Results}
+\subsection{Setup and Evidence Scope}
+All studies use versioned Python-native simulator configurations. Full-run success requires verified living Act~1 boss defeat, not boss entry. Controlled combat uses its own encounter endpoints. The Windows records pin Python~3.12, PyTorch~2.14.0+cu130, Gymnasium~1.4.0, and SB3-contrib~2.9.2, with source/configuration/checkpoint hashes; historical patch versions and simulator protocols are distinct.
+
+Card-PPO evaluation samples categorically. Fixed selects the highest-priority legal card under the predefined ranking, ties by candidate index, and skips at deck size at least 18 when legal. Uniform samples all legal actions, including Skip. Neither is an optimal-strategy claim. Combat inference is deterministic and masked in every card arm; Arm~D is unchanged.
+
+The independent final panel and opened development panels remain separate. Recorded provenance and the supplied saved-statistics package support recovery of reported summaries; they do not demonstrate an independent end-to-end rerun of training or gameplay. Appendix~\ref{app:repro} identifies retained sources and the recovery boundary.
+
+\subsection{Combat Policy Evaluation}
+\paragraph{HP continuation.}
+Both conditions share one pretrained ancestor and equal continuation budgets. Each policy is evaluated on the same reused grid: 20 origins $\times$16 hallway encounters $\times$3 initial HP settings.
+
+\begin{table}[t]
+\caption{Matched hallway validation; 960 reused cases per policy/root. Gains are curriculum minus control.}
+\label{tab:hp_curriculum}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Root & HP80 control & Mixed HP & Gain (pp)\\
+\midrule
+1 &826/960&865/960&+4.06\\
+2 &816/960&863/960&+4.90\\
+3 &820/960&850/960&+3.13\\
+\midrule
+Mean &85.49\%&89.51\%&+4.03\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:hp_curriculum} shows a mean gain of 4.03 percentage points (pp). Gains were largest at HP40 (+9.69\,pp), versus HP60 (+1.77\,pp) and HP80 (+.62\,pp). Effects were not uniform: Overgrowth Crawlers at HP40 regressed by 11.67\,pp. This supports a localized reused-validation benefit, not an independent full-run gain or universal noninferiority.
+
+\paragraph{Historical Act 1 context.}
+A separate 40-origin historical hybrid evaluation recorded 34 boss entries (85\%) and 3 genuine clears (7.5\%). Different simulator/controller protocols prevent treating this as a direct comparator for the later card experiment or as a curriculum-effect estimate.
+
+\paragraph{Compact build-observation ablation.}
+M0 and M1 both receive a 482-position interface: 425 common tactical features and 57 build features, zeroed for M0, with 115 masked actions. Their common tactical encoder is not the unchanged V1 encoder. Both final arms won 192/192 per root across three matched roots; Uniform won 189/192. Each panel contains eight origins crossed with six recipes and four weak encounters, not 192 independent origins. High random and initialization success limit win-rate sensitivity. No general benefit or irrelevance of build information, or full Act~1 transfer, follows (Appendix~\ref{app:extra}).
+
+\subsection{Independent Card-Selection Assessment}\label{sec:card_final}
+All five predefined arms completed 100 paired origins each, totaling 500 episodes without unsupported outcomes, errors, or timeouts. PPO checkpoints were fixed at update 32 before opening.
+
+\begin{table}[t]
+\caption{Independent card assessment. Per-arm intervals are 95\% Wilson intervals under a working origin-sampling model.}
+\label{tab:card_final}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Policy & Clears & Rate &95\% CI\\
+\midrule
+PPO Root 1&10/100&10\%&[5.52,17.44]\%\\
+PPO Root 2&2/100&2\%&[.55,7.00]\%\\
+PPO Root 3&8/100&8\%&[4.11,15.00]\%\\
+Fixed&4/100&4\%&[1.57,9.84]\%\\
+Uniform&4/100&4\%&[1.57,9.84]\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The equal-root PPO mean is 6.67\%. Its paired difference is +2.67\,pp against each control, with conditional origin-bootstrap 95\% intervals $[-1.33,+6.00]$\,pp against Fixed and $[-1.00,+6.00]$\,pp against Uniform. These intervals condition on the three fitted learners rather than covering all new-root variability.
+
+Exact paired McNemar tests compare each root with both controls, with Holm correction across six prespecified tests. Root 1's adjusted $p$ values are $.730$ against Fixed and $.656$ against Uniform; the remaining four are also nonsignificant. No root is selected from these outcomes. The result is inconclusive, not equivalence.
+
+The 100 origins are compatible witnesses from an outcome-independent deterministic metadata search, not a probability sample of all game seeds. All arms share them: 500 completed episodes do not imply 500 independent origins. Sampling-model intervals should not be read as design-based guarantees for every seed population.
+
+\subsection{Training-Origin Diversity Ablation}
+Sparse64 uses 64 origins 32 times each; Sparse128 uses 128 origins 16 times each. Three matched learner pairs share initialization within pair and use the same architecture and episode/update budgets. Learner action/minibatch streams are separate. Origin diversity and repetition therefore change together.
+
+\begin{table}[t]
+\caption{Opened-development endpoint at update 32; each learner uses 128 shared origins. $\Delta=$Sparse128$-$Sparse64.}
+\label{tab:diversity}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Root & Sparse64 & Sparse128 &$\Delta$ (pp)\\
+\midrule
+1&8/128&12/128&+3.13\\
+2&12/128&6/128&-4.69\\
+3&13/128&9/128&-3.13\\
+\midrule
+Total&33/384&27/384&-1.56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Evaluation at updates 0/8/16/24/32 used the same 128 opened origins, totaling 3,840 completed cases in the retained replacement wave. At update 32, clear rates were 8.59\% versus 7.03\%; the equal-root difference was $-1.56$pp with conditional 95\% interval $[-4.95,+1.82]$\,pp. Joint-origin resampling carries all three pairs together, preserving shared-origin dependence while conditioning on these learners. The 384 condition-level evaluations are not 384 independent origins. This exploratory result neither establishes a diversity benefit nor shows that diversity is ineffective generally; it is not pooled with Phase~7H.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/card_training_adaptation.pdf}
+\caption{Phase~7G training diagnostics for all three predefined roots and all 32 updates, each collecting 64 complete episodes. Curves are unsmoothed and use repeated training origins. Root~2's undefined pre-update critic EV at updates 4, 6, and 30 remains missing. Changing entropy and weak EV support adaptation with little value discrimination, not convergence or independent improvement.}
+\label{fig:card_training}
+\end{figure*}
+
+\subsection{Discussion and Limitations}
+\paragraph{What the combat studies establish.}
+Mixed HP improved reused hallway validation on average, especially at low HP, but encounter regressions prevent a uniform-benefit claim. The historical full-run protocol differs, so independent Act~1 transfer is unestablished. Compact M0/M1 reached the same final ceiling on weak encounters with strong random and initialization baselines. This limits discrimination between representations; it does not show that build features are generally irrelevant.
+
+\paragraph{Adaptation without demonstrated convergence.}
+All three card learners underwent recorded actor, critic, and shared-encoder updates. Figure~\ref{fig:card_training} shows fluctuating training returns and decreasing entropy; first-to-last eight-update pooled Skip shares also fell from 25.42\% to 8.23\%, 24.08\% to 6.09\%, and 25.83\% to 15.30\%. Small recorded KL and no KL stops support executed, generally conservative optimization, not convergence. Median pre-update EV was approximately .0046, .0040, and .0053; final EV was $+.005746$, $-.021925$, and $+.005270$. Value predictions explained little terminal-return variation. Lower MSE alone is not stronger discrimination when target variance changes (Appendix~\ref{app:diagnostics}).
+
+\paragraph{Independent evidence and uncertainty.}
+The 10\%, 2\%, and 8\% PPO rates versus 4\% for each control remain inconclusive under the paired tests and conditional intervals in Section~\ref{sec:card_final}. Rare clears, limited discordant successes, 100 shared compatible origins, and only three fitted roots constrain precision and extrapolation. These data establish neither superiority nor equivalence; no root is selected.
+
+\paragraph{Constraints and observable failures.}
+Sparse delayed feedback, partial observations, frozen downstream competence, and repeated training origins are plausible constraints, not identified causes. Accounting and update records support operational consistency. No controlled hyperparameter sweep or candidate-architecture ablation establishes optimal settings or representation superiority, and no same-checkpoint seen/unseen comparison quantifies overfitting.
+
+\newpage
+Final Skip shares were 6.79\%, 3.90\%, and 12.78\%. Retained paths include boss failures without Skip and a clear containing Skip. Free reward-card acquisition has no explicit pick bonus or Skip penalty. These are descriptive behaviors: incomplete fatal combat-action/draw histories and absent counterfactual outcomes prevent causal attribution to Skip, individual cards, sparse rewards, or weak critic predictions (Appendix~\ref{app:behavior}). The evidence does not establish current Steam-game fidelity or Act~2/3 generalization.
+
+\section{Conclusion}\label{sec:conclusion}
+We implemented a modular combat/card/strategy agent and evaluated task-specific representations and training conditions. Mixed-HP continuation improved reused hallway validation, while the compact study exposed a weak-task ceiling. Independent card selection remained inconclusive across all three predefined roots, and the diversity ablation established no reliable benefit. Diagnostics support changing policy behavior with weak value discrimination, not convergence or causal failure explanations. Future work should test credit assignment and critic hypotheses under separately authorized protocols without tuning on the frozen final panel.
+
+\clearpage
+\label{page:references}
+\bibliographystyle{icml2025}
+\bibliography{example_paper}
+\section*{Member Contributions}
+This is an individual project. Tongxuan Li designed and implemented the project-specific hybrid integration, card-policy architecture, complete-episode learner and credit accounting, and experimental extensions; conducted training, evaluation, statistical analysis, and diagnostics; and prepared the report. The Python-native simulator is inherited upstream infrastructure, and Combat PPO uses existing SB3-contrib software. No authorship of those components is claimed.
+
+\clearpage
+\appendix
+\onecolumn
+\raggedbottom
+\input{supplementary}
+\end{document}

@@ -1,12 +1,20 @@
-# Report tables and evidence
+# Frozen results and recovery
 
-Run `python -B reproduce_results.py` from this directory. Inputs in `release/phase9c_v1/data/` are checked against the candidate artifact manifest. Each protocol has its own population.
+Revision 3 is authoritative. No experiment, policy inference, evaluation or model selection was conducted to prepare this package.
 
-| Table | Retained original evidence | Recomputed result |
+| Study | Retained result | Scope |
 |---|---|---|
-| 1 — HP curriculum | `output/overnight_hp_pipeline/cache/hp_comparison_20381e74d95c8dbdd1a1/{per_seed.csv,paired_by_hp.csv}`, copied with the `hp_` prefix | Control→curriculum 826→865, 816→863, 820→850, each out of 960 on reused hallway validation. Paired mean +4.0278 pp, sample SD 0.8859 pp. |
-| 2 — Independent card evaluation | `output/phase7h4_analysis_v1/verified/{per_arm.csv,paired_comparisons.csv,root_mean_sensitivity.csv,per_origin.csv}` and the H manifest's statistical key | Clears 10/2/8 and 4/4 per 100. Wilson intervals, six exact McNemar tests and Holm adjustment, and paired and joint-origin conditional bootstraps. The released vectors retain aligned binary outcomes without origin labels, action seeds or journals. The statistical key recreates the 10,000 analysis resamples. |
-| 3 — Training-origin diversity | `output/phase8e7_offline_analysis_v1/` root and condition metrics, update-32 paired table and joint interval. Phase 9C derived the joint histogram from the retained wave receipt. | Sparse64 33/384, Sparse128 27/384. −1.5625 pp, exact empirical joint-origin conditional 95% interval [−4.9479,+1.8229] pp. Three exact McNemar tests with Holm adjustment. This is the opened development panel. |
+| HP continuation | Control 826/816/820 versus mixed HP 865/863/850 wins, each out of 960; mean paired +4.0278 pp | Reused hallway validation, encounter regressions and no established independent Act 1 transfer |
+| Compact Combat | M0/M1 each 192/192 per fitted root; Uniform 189/192 | Weak encounters and strong initial/random performance limit representation discrimination |
+| Independent Card PPO | Roots 10/100, 2/100, 8/100; Fixed/Uniform 4/100 each | Six paired exact McNemar tests with Holm correction establish no superiority; not equivalence |
+| Root-mean card effect | +2.67 pp versus either control; conditional intervals [-1.33,+6.00] pp / [-1.00,+6.00] pp | Conditional on three fitted learners and shared compatible origins |
+| Diversity | Sparse64 33/384; Sparse128 27/384; difference -1.5625 pp, interval [-4.9479,+1.8229] pp | Opened development panel, diversity and repetition change together |
+| Training diagnostics | 32 updates and 2,048 episodes per root; 108/86/113 clears during training | Repeated origins and changing policies; not held-out performance |
 
-The bundle supports recomputation from saved evidence. Reverification of complete historical case provenance or new execution of the experimental protocols requires the retained workspace inputs and separate authorization.
+The standard-library [statistics tool](tools/reproduce_statistics.py) recomputes HP totals/differences, card counts and Wilson intervals, exact McNemar/Holm values, the diversity histogram interval and Phase 7G block/EV/Skip summaries. It reports original conditional Phase 7H interval rows and final critic metrics as **retained**, not freshly re-estimated or causally interpreted.
 
+The optional [NumPy driver](reproduce_results.py) recomputes the original 10,000 Phase 7H analysis resamples from anonymous paired clear vectors and the retained statistical key. This is saved-outcome analysis, not new assessment execution. All roots remain present.
+
+The training CSV removes only the original source-locator column. Numeric strings, all roots/updates and undefined EV values are preserved; Root 2 gaps are updates 4, 6 and 30. Report figure PDFs are unchanged. Entropy/Skip changes indicate adaptation, not convergence. Weak critic EV, sparse rewards and Skip choices are not established causes of failures.
+
+The derived manifest fixes the previous public LF/CRLF mismatch. Original historical evidence and manifests remain intact outside this candidate.

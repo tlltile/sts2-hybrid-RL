@@ -1,0 +1,1013 @@
+{
+  "schema": "combat-structured-public-v1",
+  "contract_revision": 1,
+  "status": "support contract implemented; observation extraction disabled",
+  "runtime_enabled": false,
+  "architecture": "C",
+  "neural_dimensions_frozen": false,
+  "extractor_output_size": null,
+  "catalog_file": "combat_public_support_v1.json",
+  "vocabulary_file": "combat_public_vocab_v1.json",
+  "legacy": {
+    "shape": [
+      217
+    ],
+    "dtype": "float32",
+    "source": "Actual incoming RunNativeCombatEnv-compatible observation; already clipped to [-1,10]; copy bytes unchanged, never reconstruct."
+  },
+  "actions": {
+    "schema": "run-prefix-115-v1",
+    "size": 115,
+    "mask": "External unchanged native action mask; not generated, canonicalized or re-masked by this contract.",
+    "action0": "choice.active ? confirm : end_turn",
+    "candidates": "slot i maps to action i+1, including native toggle/deselect semantics."
+  },
+  "capacities": {
+    "card_rows": 256,
+    "hand": 10,
+    "enemies": 5,
+    "intents": 3,
+    "potions": 9,
+    "candidates": 114,
+    "relic_rows": 64,
+    "powers_per_owner": 32,
+    "modifiers_per_card": 4,
+    "parameters_per_card": 8,
+    "keywords_per_card": 8,
+    "tags_per_card": 8,
+    "counters_per_power": 4,
+    "counters_per_relic": 4
+  },
+  "layout": "Flat Gym Dict of arrays. Token/index arrays are integer metadata for future embedding/gather/one-hot use, never ordinal scalar features.",
+  "numeric_encoding": {
+    "values": "Per-field declared fixed linear x/scale or sign(x)*log1p(abs(x)/scale). No learned/running normalizer or clipping; legacy unaffected.",
+    "validity": "value=0,valid=0 for unavailable; known zero value=0,valid=1. Padding rows all zero including tokens and validity.",
+    "counts": "Exact integer count arrays; future pooling must use multiplicity, not silently normalize it away.",
+    "booleans": "0/1 with corresponding validity where field availability varies."
+  },
+  "indices": {
+    "padding": 0,
+    "first_row_reference": 1,
+    "maximum": 256,
+    "rule": "Hand/candidate references are 1-based local card-table indices. They are gather instructions, never policy scalar inputs. Repeated references preserve identical public cards in separate action slots."
+  },
+  "zones": [
+    "persistent",
+    "hand",
+    "draw",
+    "discard",
+    "exhaust",
+    "play"
+  ],
+  "pooling_contract": "One card table of public descriptor/signature classes; zone_counts keeps multiplicity independently per zone. Distinct modifiers/validity/public effects create distinct rows. Never pool ordered hand/candidate/enemy/potion slots.",
+  "signature": {
+    "components": [
+      "card_tokens",
+      "card_values",
+      "card_valid",
+      "card_keyword_ids",
+      "card_tag_ids",
+      "card_modifier_ids",
+      "card_modifier_values",
+      "card_modifier_valid",
+      "card_parameter_ids",
+      "card_parameter_values",
+      "card_parameter_valid"
+    ],
+    "rule": "Construct keys from exact unscaled public descriptors before tokenization/scaling/float32 rounding: canonical public names, every value and validity, modifier amount, keyword/tag and named effect parameter. Never merge by ID/upgrade alone, float32 equality, OOV equality, native instance_id, object address or concealed order.",
+    "unrepresented": "Different visible effects with equal represented signatures are unsupported. Public copy provenance affecting permanence but not represented is unsupported."
+  },
+  "ordering": {
+    "card": "Canonical identity plus complete public signature; no row order from native draw arrays.",
+    "relic": "Canonical public identity plus complete public readiness/counter signature; no merging different instance state.",
+    "hand": "Native displayed slot order.",
+    "candidate": "Exactly displayed prompt order; row i maps to action i+1. If native option order is not the visible order, unsupported.",
+    "enemy": "Native displayed enemy slot order.",
+    "potion": "Inventory slot index, preserving holes.",
+    "power": "Per public owner, canonical power name; no hidden status entries."
+  },
+  "nodes": [
+    {
+      "name": "legacy",
+      "shape": [
+        217
+      ],
+      "dtype": "float32",
+      "fields": [],
+      "source": "legacy"
+    },
+    {
+      "name": "card_tokens",
+      "shape": [
+        256,
+        3
+      ],
+      "dtype": "int32",
+      "fields": [
+        "card.identity",
+        "card.type",
+        "card.target"
+      ],
+      "vocabulary": [
+        "card",
+        "card_type",
+        "target"
+      ]
+    },
+    {
+      "name": "card_values",
+      "shape": [
+        256,
+        18
+      ],
+      "dtype": "float32",
+      "fields": [
+        "card.upgrade_level",
+        "card.printed_energy_cost",
+        "card.printed_star_cost",
+        "card.native_energy_cost",
+        "card.native_star_cost",
+        "card.effective_energy_cost",
+        "card.effective_star_cost",
+        "card.x_energy",
+        "card.x_star",
+        "card.unplayable",
+        "card.current_damage",
+        "card.current_block",
+        "card.permanent_damage_delta",
+        "card.permanent_block_delta",
+        "card.combat_damage_progress",
+        "card.combat_block_progress",
+        "card.permanent_energy_delta",
+        "card.permanent_star_delta"
+      ]
+    },
+    {
+      "name": "card_valid",
+      "shape": [
+        256,
+        18
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "card.upgrade_level",
+        "card.printed_energy_cost",
+        "card.printed_star_cost",
+        "card.native_energy_cost",
+        "card.native_star_cost",
+        "card.effective_energy_cost",
+        "card.effective_star_cost",
+        "card.x_energy",
+        "card.x_star",
+        "card.unplayable",
+        "card.current_damage",
+        "card.current_block",
+        "card.permanent_damage_delta",
+        "card.permanent_block_delta",
+        "card.combat_damage_progress",
+        "card.combat_block_progress",
+        "card.permanent_energy_delta",
+        "card.permanent_star_delta"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "card_present",
+      "shape": [
+        256
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "structure.presence"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "card_keyword_ids",
+      "shape": [
+        256,
+        8
+      ],
+      "dtype": "int32",
+      "fields": [
+        "card.keywords"
+      ],
+      "vocabulary": "keyword"
+    },
+    {
+      "name": "card_tag_ids",
+      "shape": [
+        256,
+        8
+      ],
+      "dtype": "int32",
+      "fields": [
+        "card.tags"
+      ],
+      "vocabulary": "tag"
+    },
+    {
+      "name": "card_modifier_ids",
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "int32",
+      "fields": [
+        "card.modifiers"
+      ],
+      "vocabulary": "modifier"
+    },
+    {
+      "name": "card_modifier_values",
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "float32",
+      "fields": [
+        "card.modifier_amount"
+      ]
+    },
+    {
+      "name": "card_modifier_valid",
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "card.modifier_amount"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "card_parameter_ids",
+      "shape": [
+        256,
+        8
+      ],
+      "dtype": "int32",
+      "fields": [
+        "card.parameters"
+      ],
+      "vocabulary": "parameter"
+    },
+    {
+      "name": "card_parameter_values",
+      "shape": [
+        256,
+        8
+      ],
+      "dtype": "float32",
+      "fields": [
+        "parameter.draw_count",
+        "parameter.vulnerable_stacks",
+        "parameter.scaling_base",
+        "parameter.strike_damage_per",
+        "parameter.progress_increment",
+        "parameter.hit_count",
+        "parameter.exhaust_count",
+        "parameter.upgrade_all"
+      ],
+      "sparse_keys": "card_parameter_ids",
+      "mapping": "parameter.<key>; each value uses its own declared profile"
+    },
+    {
+      "name": "card_parameter_valid",
+      "shape": [
+        256,
+        8
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "card.parameters"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "zone_known",
+      "shape": [
+        6
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "zone.known"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "order": [
+        "persistent",
+        "hand",
+        "draw",
+        "discard",
+        "exhaust",
+        "play"
+      ]
+    },
+    {
+      "name": "zone_counts",
+      "shape": [
+        6,
+        256
+      ],
+      "dtype": "int32",
+      "fields": [
+        "zone.count"
+      ],
+      "bounds": [
+        0,
+        null
+      ],
+      "order": [
+        "persistent",
+        "hand",
+        "draw",
+        "discard",
+        "exhaust",
+        "play"
+      ]
+    },
+    {
+      "name": "hand_refs",
+      "shape": [
+        10
+      ],
+      "dtype": "int32",
+      "fields": [],
+      "references": "card_table",
+      "bounds": [
+        0,
+        256
+      ],
+      "ordered": true
+    },
+    {
+      "name": "candidate_refs",
+      "shape": [
+        114
+      ],
+      "dtype": "int32",
+      "fields": [],
+      "references": "card_table",
+      "bounds": [
+        0,
+        256
+      ],
+      "ordered": true
+    },
+    {
+      "name": "candidate_source_pile",
+      "shape": [
+        114
+      ],
+      "dtype": "int32",
+      "fields": [
+        "choice.source_pile"
+      ],
+      "vocabulary": "pile",
+      "ordered": true
+    },
+    {
+      "name": "candidate_selected",
+      "shape": [
+        114
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "choice.selected"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "ordered": true
+    },
+    {
+      "name": "candidate_toggle_eligible",
+      "shape": [
+        114
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "choice.toggle_eligible"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "ordered": true
+    },
+    {
+      "name": "choice_values",
+      "shape": [
+        5
+      ],
+      "dtype": "float32",
+      "fields": [
+        "choice.active",
+        "choice.minimum",
+        "choice.maximum",
+        "choice.allow_skip",
+        "choice.can_confirm"
+      ]
+    },
+    {
+      "name": "choice_valid",
+      "shape": [
+        5
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "choice.active",
+        "choice.minimum",
+        "choice.maximum",
+        "choice.allow_skip",
+        "choice.can_confirm"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "choice_tokens",
+      "shape": [
+        3
+      ],
+      "dtype": "int32",
+      "fields": [
+        "choice.mode",
+        "choice.purpose",
+        "choice.source"
+      ],
+      "vocabulary": [
+        "choice_mode",
+        "purpose",
+        "choice_source"
+      ]
+    },
+    {
+      "name": "context_values",
+      "shape": [
+        11
+      ],
+      "dtype": "float32",
+      "fields": [
+        "build.act",
+        "build.floor",
+        "build.current_hp",
+        "build.max_hp",
+        "build.block",
+        "build.energy",
+        "build.max_energy",
+        "build.stars",
+        "build.turn_count",
+        "build.strike_count",
+        "build.settled_card_resolution"
+      ]
+    },
+    {
+      "name": "context_valid",
+      "shape": [
+        11
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "build.act",
+        "build.floor",
+        "build.current_hp",
+        "build.max_hp",
+        "build.block",
+        "build.energy",
+        "build.max_energy",
+        "build.stars",
+        "build.turn_count",
+        "build.strike_count",
+        "build.settled_card_resolution"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "context_tokens",
+      "shape": [
+        2
+      ],
+      "dtype": "int32",
+      "fields": [
+        "build.encounter",
+        "build.decision_owner"
+      ],
+      "vocabulary": [
+        "encounter",
+        "decision_owner"
+      ]
+    },
+    {
+      "name": "enemy_ids",
+      "shape": [
+        5
+      ],
+      "dtype": "int32",
+      "fields": [
+        "enemy.identity"
+      ],
+      "vocabulary": "monster",
+      "ordered": true
+    },
+    {
+      "name": "enemy_present",
+      "shape": [
+        5
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "structure.presence"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "ordered": true
+    },
+    {
+      "name": "enemy_values",
+      "shape": [
+        5,
+        4
+      ],
+      "dtype": "float32",
+      "fields": [
+        "enemy.current_hp",
+        "enemy.max_hp",
+        "enemy.block",
+        "enemy.alive"
+      ],
+      "ordered": true
+    },
+    {
+      "name": "enemy_valid",
+      "shape": [
+        5,
+        4
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "enemy.current_hp",
+        "enemy.max_hp",
+        "enemy.block",
+        "enemy.alive"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "enemy_phase",
+      "shape": [
+        5
+      ],
+      "dtype": "int32",
+      "fields": [
+        "enemy.phase"
+      ],
+      "vocabulary": "phase",
+      "ordered": true
+    },
+    {
+      "name": "intent_ids",
+      "shape": [
+        5,
+        3
+      ],
+      "dtype": "int32",
+      "fields": [
+        "intent.type"
+      ],
+      "vocabulary": "intent",
+      "ordered": true
+    },
+    {
+      "name": "intent_values",
+      "shape": [
+        5,
+        3,
+        2
+      ],
+      "dtype": "float32",
+      "fields": [
+        "intent.damage",
+        "intent.hits"
+      ]
+    },
+    {
+      "name": "intent_valid",
+      "shape": [
+        5,
+        3,
+        2
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "intent.damage",
+        "intent.hits"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "relic_ids",
+      "shape": [
+        64
+      ],
+      "dtype": "int32",
+      "fields": [
+        "relic.identity"
+      ],
+      "vocabulary": "relic"
+    },
+    {
+      "name": "relic_present",
+      "shape": [
+        64
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "structure.presence"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "relic_counts",
+      "shape": [
+        64
+      ],
+      "dtype": "int32",
+      "fields": [
+        "relic.count"
+      ],
+      "bounds": [
+        0,
+        null
+      ]
+    },
+    {
+      "name": "relic_values",
+      "shape": [
+        64,
+        2
+      ],
+      "dtype": "float32",
+      "fields": [
+        "relic.enabled",
+        "relic.used_up"
+      ]
+    },
+    {
+      "name": "relic_valid",
+      "shape": [
+        64,
+        2
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "relic.enabled",
+        "relic.used_up"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "relic_counter_ids",
+      "shape": [
+        64,
+        4
+      ],
+      "dtype": "int32",
+      "fields": [
+        "counter.happy_flower_turn_phase",
+        "counter.pen_nib_attack_phase"
+      ],
+      "vocabulary": "counter"
+    },
+    {
+      "name": "relic_counter_values",
+      "shape": [
+        64,
+        4
+      ],
+      "dtype": "float32",
+      "fields": [
+        "counter.happy_flower_turn_phase",
+        "counter.pen_nib_attack_phase"
+      ],
+      "sparse_keys": "relic_counter_ids"
+    },
+    {
+      "name": "relic_counter_valid",
+      "shape": [
+        64,
+        4
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "counter.happy_flower_turn_phase",
+        "counter.pen_nib_attack_phase"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "potion_tokens",
+      "shape": [
+        9,
+        3
+      ],
+      "dtype": "int32",
+      "fields": [
+        "potion.identity",
+        "potion.target",
+        "potion.usage"
+      ],
+      "vocabulary": [
+        "potion",
+        "potion_target",
+        "potion_usage"
+      ],
+      "ordered": true
+    },
+    {
+      "name": "potion_slots",
+      "shape": [
+        9,
+        2
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "potion.slot_available",
+        "potion.occupied"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "ordered": true
+    },
+    {
+      "name": "power_ids",
+      "shape": [
+        6,
+        32
+      ],
+      "dtype": "int32",
+      "fields": [
+        "power.identity"
+      ],
+      "vocabulary": "power",
+      "owners": [
+        "player",
+        "enemy0",
+        "enemy1",
+        "enemy2",
+        "enemy3",
+        "enemy4"
+      ]
+    },
+    {
+      "name": "power_values",
+      "shape": [
+        6,
+        32
+      ],
+      "dtype": "float32",
+      "fields": [
+        "power.amount"
+      ]
+    },
+    {
+      "name": "power_valid",
+      "shape": [
+        6,
+        32
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "power.amount"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "power_counter_ids",
+      "shape": [
+        6,
+        32,
+        4
+      ],
+      "dtype": "int32",
+      "fields": [
+        "counter.slow_display_percent",
+        "counter.juggling_attacks_this_turn",
+        "counter.ringing_card_starts_this_turn"
+      ],
+      "vocabulary": "counter"
+    },
+    {
+      "name": "power_counter_values",
+      "shape": [
+        6,
+        32,
+        4
+      ],
+      "dtype": "float32",
+      "fields": [
+        "counter.slow_display_percent",
+        "counter.juggling_attacks_this_turn",
+        "counter.ringing_card_starts_this_turn"
+      ],
+      "sparse_keys": "power_counter_ids"
+    },
+    {
+      "name": "power_counter_valid",
+      "shape": [
+        6,
+        32,
+        4
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "counter.slow_display_percent",
+        "counter.juggling_attacks_this_turn",
+        "counter.ringing_card_starts_this_turn"
+      ],
+      "bounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "power_list_known",
+      "shape": [
+        6
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "power.list_known"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "order": [
+        "player",
+        "enemy0",
+        "enemy1",
+        "enemy2",
+        "enemy3",
+        "enemy4"
+      ]
+    },
+    {
+      "name": "inventory_known",
+      "shape": [
+        2
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "inventory.known"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "order": [
+        "relics",
+        "potions"
+      ]
+    },
+    {
+      "name": "enemy_list_known",
+      "shape": [
+        1
+      ],
+      "dtype": "uint8",
+      "fields": [
+        "enemy.list_known"
+      ],
+      "bounds": [
+        0,
+        1
+      ],
+      "order": [
+        "displayed_enemies"
+      ]
+    }
+  ],
+  "group_fields": {
+    "card_values": [
+      "card.upgrade_level",
+      "card.printed_energy_cost",
+      "card.printed_star_cost",
+      "card.native_energy_cost",
+      "card.native_star_cost",
+      "card.effective_energy_cost",
+      "card.effective_star_cost",
+      "card.x_energy",
+      "card.x_star",
+      "card.unplayable",
+      "card.current_damage",
+      "card.current_block",
+      "card.permanent_damage_delta",
+      "card.permanent_block_delta",
+      "card.combat_damage_progress",
+      "card.combat_block_progress",
+      "card.permanent_energy_delta",
+      "card.permanent_star_delta"
+    ],
+    "choice_values": [
+      "choice.active",
+      "choice.minimum",
+      "choice.maximum",
+      "choice.allow_skip",
+      "choice.can_confirm"
+    ],
+    "context_values": [
+      "build.act",
+      "build.floor",
+      "build.current_hp",
+      "build.max_hp",
+      "build.block",
+      "build.energy",
+      "build.max_energy",
+      "build.stars",
+      "build.turn_count",
+      "build.strike_count",
+      "build.settled_card_resolution"
+    ]
+  },
+  "support": "Eligibility is checked with the same public criteria for M0/M1. All visible mechanics, required facts, ownership and capacities must pass; missing complete public history is unavailable, not zero. OOV objects are not training-supported.",
+  "protocol": {
+    "isolated": "PPO owns ordinary combat, potion actions and every native combat pending choice in both arms.",
+    "full_run": "Strategic controller and declared rule-owned native choices stay fixed; a later explicit inference bridge must declare ownership per decision.",
+    "support": "Same catalog, source criteria, limits and failure accounting in M0/M1; no outcome-dependent filtering.",
+    "provenance": "No learning/seed allocation in this milestone. Preserve native same-manager progression, resources, RNG, replay evidence and frozen baselines; no reset/reconstruction authorization."
+  },
+  "disabled_interfaces": {
+    "personal_value_model": {
+      "enabled": false,
+      "dimensions": 0
+    },
+    "community_statistics": {
+      "enabled": false,
+      "dimensions": 0
+    }
+  },
+  "card_table_availability": "Lists (keywords/tags/modifiers/parameters) must be complete for each admitted row; absent is NONE, padding PAD, source incomplete makes card unsupported. Scalar validity may differ by role; no fake empty modifier list.",
+  "diagnostics": {
+    "codes": [
+      "UNAVAILABLE",
+      "UNREVIEWED_MECHANIC",
+      "OOV",
+      "INVALID_VALUE",
+      "INVALID_EVIDENCE",
+      "INCOMPLETE_HISTORY",
+      "MISSING_REQUIRED",
+      "CAPACITY",
+      "UNREVIEWED_FIELD"
+    ],
+    "policy": "Public fixed codes/field IDs and public actual/limit counts only. Hidden requests produce no row/decision/diagnostic. No raw native object repr or arbitrary hidden names.",
+    "on_failure": "No normal supported observation, no inventory/action mutation, no auto-resolution. Retain common eligibility failures in research denominators."
+  },
+  "catalog_sha256": "5a0f9d71fefef0ee3cde32bdda06657d4652a57cf07438152081714b1fe6b476",
+  "vocabulary_sha256": "9dc837a4d69d94aac7bb4ffed60e814c00171bdcb544a0a94b4407aa739ddfbf",
+  "list_completeness": "Complete public hand and enemy roster, relic/potion inventories, and status lists for every present owner are required for supported learning states. Incomplete inventory/roster emits no entries; incomplete public status views may retain only individually public entries for inspection, but never certify absence or eligibility. Padding owners keep known=0."
+}

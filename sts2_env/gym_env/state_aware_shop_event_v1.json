@@ -1,0 +1,381 @@
+{
+  "controller": "state-aware-shop-event-v1",
+  "schema": "shop-event-utility-1",
+  "limits": {
+    "purchases": 3,
+    "transaction_steps": 64
+  },
+  "shop": {
+    "reserve_early": 75,
+    "reserve_late": 25,
+    "late_floor": 12,
+    "minimum_utility": 5,
+    "price_weight": 0.1,
+    "upgraded_bonus": 8,
+    "duplicate_penalty": 10,
+    "deck_size_target": 12,
+    "deck_size_penalty": 2,
+    "scaling_bonus": 8,
+    "act1_floors": 16,
+    "synergy_bonus": 8,
+    "curse_removal": 100,
+    "basic_removal": 28,
+    "minimum_deck_for_basic_removal": 13,
+    "potion_duplicate_penalty": 8,
+    "missing_hp_potion_bonus": 30,
+    "kind_order": [
+      "remove_card",
+      "buy_relic",
+      "buy_card",
+      "buy_potion"
+    ],
+    "cards": {
+      "SHRUG_IT_OFF": 45,
+      "POMMEL_STRIKE": 45,
+      "INFLAME": 50,
+      "UPPERCUT": 40,
+      "TWIN_STRIKE": 30,
+      "IRON_WAVE": 28,
+      "BATTLE_TRANCE": 35,
+      "CLEAVE": 24,
+      "BASH": 8
+    },
+    "scaling_cards": [
+      "INFLAME"
+    ],
+    "relics": {
+      "ANCHOR": 65,
+      "VAJRA": 60,
+      "ODDLY_SMOOTH_STONE": 60,
+      "BAG_OF_PREPARATION": 70,
+      "PEN_NIB": 45
+    },
+    "potions": {
+      "FirePotion": 35,
+      "BlockPotion": 40,
+      "StrengthPotion": 42,
+      "SwiftPotion": 30,
+      "BloodPotion": 15
+    }
+  },
+  "event": {
+    "hp_margin_fraction": 0.2,
+    "hp_cost_weight": 2,
+    "gold_cost_weight": 0.1,
+    "rules": {
+      "BrainLeech": {
+        "share_knowledge": {
+          "description": "Pick 1 of 5 character cards to gain",
+          "value": 25
+        },
+        "rip": {
+          "description": "Take 5 damage, gain a colorless card",
+          "value": 25,
+          "hp": 5
+        }
+      },
+      "RoomFullOfCheese": {
+        "gorge": {
+          "description": "Pick 2 of 8 common cards",
+          "value": 30
+        },
+        "search": {
+          "description": "Take 14 damage, gain Chosen Cheese relic",
+          "value": 25,
+          "scaling": 30,
+          "hp": 14
+        }
+      },
+      "TeaMaster": {
+        "bone_tea": {
+          "description": "Gain Bone Tea relic",
+          "label": "Bone Tea (50g)",
+          "value": 20,
+          "gold": 50
+        },
+        "ember_tea": {
+          "description": "Gain Ember Tea relic",
+          "label": "Ember Tea (150g)",
+          "value": 40,
+          "gold": 150
+        },
+        "discourtesy": {
+          "description": "Free: gain Tea of Discourtesy relic",
+          "value": -20
+        }
+      },
+      "SlipperyBridge": {
+        "overcome": {
+          "description": "Lose a random card",
+          "value": -30,
+          "risk": "Unknown victim: accept card loss; no paid rerolls"
+        }
+      },
+      "AromaOfChaos": {
+        "maintain_control": {
+          "description": "Upgrade 1 card",
+          "value": 30
+        },
+        "let_go": {
+          "description": "Transform 1 card",
+          "value": 10,
+          "risk": "Unknown transformation; native eligible targets only"
+        }
+      },
+      "ByrdonisNest": {
+        "eat": {
+          "description": "+7 Max HP",
+          "value": 30
+        }
+      },
+      "DenseVegetation": {
+        "trudge_on": {
+          "description": "Remove 1 card, take 11 damage",
+          "value": 30,
+          "hp": 11,
+          "risk": "Deferred 11-HP cost; preserve margin; otherwise rest then frozen combat"
+        },
+        "rest": {
+          "description_pattern": "Heal (?P<healing>[0-9]+) HP, then fight",
+          "label": "Rest",
+          "public_bounds": {
+            "healing": [
+              0,
+              9999
+            ]
+          },
+          "value": -100,
+          "risk": "Fallback only: public rest heal and mandatory four-enemy combat; survival not guaranteed"
+        },
+        "fight": {
+          "description": "Fight through the vegetation",
+          "label": "Fight",
+          "value": -100,
+          "risk": "Reviewed mandatory combat continuation; unchanged frozen combat dispatch"
+        }
+      },
+      "JungleMazeAdventure": {
+        "join": {
+          "description_pattern": "Gain (?P<gold_gain>[0-9]+(?:\\.[0-9]+)?) gold",
+          "label": "Join Forces",
+          "public_bounds": {
+            "gold_gain": [
+              35,
+              65
+            ]
+          },
+          "value": 20
+        }
+      },
+      "LuminousChoir": {
+        "tribute": {
+          "description": "Gain a relic",
+          "label_pattern": "Offer Tribute \\((?P<gold_cost>[0-9]+)g\\)",
+          "public_bounds": {
+            "gold_cost": [
+              100,
+              149
+            ]
+          },
+          "value": 30,
+          "risk": "Pay visible cost for unknown relic; no hidden reward valuation"
+        }
+      },
+      "MorphicGrove": {
+        "loner": {
+          "description": "Gain 5 Max HP",
+          "value": 25
+        }
+      },
+      "SapphireSeed": {
+        "eat": {
+          "description": "Heal 9 HP, upgrade 1 card",
+          "value": 25,
+          "heal": 9,
+          "heal_weight": 2
+        },
+        "plant": {
+          "description": "Enchant a card with Sown",
+          "value": 10
+        }
+      },
+      "SunkenStatue": {
+        "grab_sword": {
+          "description": "Gain Sword of Stone relic",
+          "value": 10,
+          "risk": "Elite-victory counter; no predicted transformation benefit"
+        }
+      },
+      "TabletOfTruth": {
+        "smash": {
+          "description": "Heal 20 HP",
+          "value": 10,
+          "heal": 20,
+          "heal_weight": 2
+        },
+        "give_up": {
+          "description": "Stop deciphering",
+          "value": 0
+        }
+      },
+      "UnrestSite": {
+        "rest": {
+          "description_pattern": "Heal (?P<healing>[0-9]+) HP, gain Poor Sleep curse",
+          "public_bounds": {
+            "healing": [
+              0,
+              9999
+            ]
+          },
+          "label": "Rest",
+          "value": -20,
+          "heal_weight": 2,
+          "risk": "Accept known Poor Sleep curse; no max-HP sacrifice",
+          "heals_missing_hp": true
+        }
+      },
+      "Wellspring": {
+        "bottle": {
+          "description": "Gain a random potion",
+          "value": 10,
+          "risk": "Unknown potion; capacity/procurement may yield no delivery"
+        }
+      },
+      "WhisperingHollow": {
+        "gold": {
+          "description": "Gain 2 potions",
+          "value": 25,
+          "label": "Pay Gold (50g)",
+          "gold": 50,
+          "risk": "Unknown potions; may be skipped if belt full"
+        },
+        "hug": {
+          "description": "Take 9 damage, transform 1 card",
+          "value": 0,
+          "hp": 9,
+          "risk": "Deferred HP cost; unknown transformation"
+        }
+      },
+      "WoodCarvings": {
+        "snake": {
+          "description": "Enchant a card with Slither",
+          "value": 10,
+          "risk": "Slither randomizes drawn energy cost; no RNG inspection"
+        },
+        "bird": {
+          "description": "Transform a Basic card into Peck",
+          "value": 30
+        },
+        "torus": {
+          "description": "Transform a Basic card into Toric Toughness",
+          "value": 20
+        }
+      },
+      "FakeMerchant": {
+        "leave": {
+          "description": "Leave the merchant",
+          "value": 0,
+          "label": "Leave"
+        }
+      },
+      "PotionCourier": {
+        "ransack": {
+          "description": "Gain 1 uncommon potion",
+          "value": 10
+        }
+      },
+      "SelfHelpBook": {
+        "read_back": {
+          "description": "Enchant an Attack with Sharp +2",
+          "value": 30
+        },
+        "read_passage": {
+          "description": "Enchant a Skill with Nimble +2",
+          "value": 25
+        },
+        "read_entire": {
+          "description": "Enchant a Power with Swift +2",
+          "value": 20
+        },
+        "skip_book": {
+          "description": "No valid cards",
+          "value": 0,
+          "label": "No Options"
+        }
+      },
+      "StoneOfAllTime": {
+        "push": {
+          "description": "Take 6 damage, enchant a card with Vigorous +8",
+          "value": 20,
+          "hp": 6
+        }
+      },
+      "Symbiote": {
+        "kill_fire": {
+          "description": "Transform 1 card",
+          "value": 10
+        }
+      },
+      "TheLegendsWereTrue": {
+        "nab_map": {
+          "description": "Gain Spoils Map card",
+          "value": -10,
+          "risk": "Unplayable quest card; Act 2 map benefit not valued"
+        }
+      },
+      "ThisOrThat": {
+        "plain": {
+          "description_pattern": "Take 6 damage, gain (?P<gold_gain>[0-9]+) gold",
+          "public_bounds": {
+            "gold_gain": [
+              41,
+              68
+            ]
+          },
+          "label": "Plain",
+          "value": 20,
+          "hp": 6
+        },
+        "ornate": {
+          "description": "Gain a relic + Clumsy curse",
+          "value": -20,
+          "risk": "Accept known curse with unknown relic; avoids HP cost"
+        }
+      },
+      "TheFutureOfPotions": {
+        "trade_0": {
+          "description": "Discard potion for upgraded card reward",
+          "value": 10,
+          "potion_trade": true,
+          "risk": "Remove the exact publicly identified native potion slot; future reward remains unknown"
+        },
+        "trade_1": {
+          "description": "Discard potion for upgraded card reward",
+          "value": 10,
+          "potion_trade": true,
+          "risk": "Remove the exact publicly identified native potion slot; future reward remains unknown"
+        },
+        "trade_2": {
+          "description": "Discard potion for upgraded card reward",
+          "value": 10,
+          "potion_trade": true,
+          "risk": "Remove the exact publicly identified native potion slot; future reward remains unknown"
+        }
+      }
+    },
+    "deferred_hp_costs": {
+      "DenseVegetation": 11,
+      "WhisperingHollow": 9
+    },
+    "unsupported_events": {
+      "CrystalSphere": "Act 1 ineligible; advertised Prophesize picks are not implemented by native choose.",
+      "DollRoom": "Act 1 ineligible; doll relic effects and paid follow-up choices not reviewed.",
+      "RelicTrader": "Act 1 ineligible; visible menu omits both outgoing and incoming relic identities.",
+      "WarHistorianRepy": "Native is_allowed always false; quest/relic branch not reviewed.",
+      "WelcomeToWongos": "Act 1 ineligible; native event leave downgrade is bypassed by manager leave dispatch; no rule until semantics reviewed.",
+      "RanwidTheElder": "Act 1 ineligible; native deferred gold/potion/relic branches reference unimported _roll_random_relic_rewards (NameError). No gameplay repair in S2C."
+    },
+    "coverage_revision": "phase-s2c.1-1",
+    "trade_identity_policy": "exact-visible-held-identity; native slot removal; no use-effect or hidden-reward scoring"
+  }
+}

@@ -32,7 +32,7 @@
   "combat_original_sha256": "3313fae60269dc4c05759eaa0469308a490c036f7826e8c683a1313485aa7081",
   "combat_path": "checkpoints/combat_v1.zip",
   "combat_sha256": "77dc2a806d126aa1a60620c70235ff46a26482defa88a4024a449adf05913dd7",
-  "controller_config_sha256": "1480441e87097e0ad9531243c9a85923cdf221abca1cb04223b023545f26a082",
+  "controller_config_sha256": "e147eee3a9e0e94ef65c17bc1c905447be7dd744cec5ecadc0dff497fc9ad9ad",
   "runtime": {
     "packages": {
       "gymnasium": "1.4.0",
@@ -44,5 +44,7 @@
     "platform": "Windows-11-10.0.26200-SP0",
     "python": "3.12.10"
   },
-  "training_manifest_sha256": "dd2cd2edf7f177f3a83995f429fbd64f86a0bacd0c3b31c263c411a74e7a9458"
+  "training_manifest_sha256": "dd2cd2edf7f177f3a83995f429fbd64f86a0bacd0c3b31c263c411a74e7a9458",
+  "original_controller_config_sha256": "1480441e87097e0ad9531243c9a85923cdf221abca1cb04223b023545f26a082",
+  "derived_export_note": "Only source/config byte normalization; original archive/tensor identities unchanged. Inference NOT executed in staging."
 }

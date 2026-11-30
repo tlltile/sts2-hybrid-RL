@@ -1,0 +1,4 @@
+arm,decisions,mean_value,value_sd,target_mean,target_variance,mse,explained_variance,interpretation
+scratch_g1_r1,619,-0.932293067552354,0.047638578458101134,-0.8126009693053312,0.33967966468403626,0.35205399157803624,0.0057462123633175155,"posthoc descriptive; decisions clustered within episodes, no iid inference"
+scratch_g1_r2,616,-0.9465353896285033,0.04038667527811622,-0.9707792207792207,0.057587704503288935,0.05943807077522073,-0.021924869795689972,"posthoc descriptive; decisions clustered within episodes, no iid inference"
+scratch_g1_r3,626,-0.8705999784576245,0.05778744085633775,-0.8306709265175719,0.30998581183843876,0.30994645253619735,0.0052702040825154395,"posthoc descriptive; decisions clustered within episodes, no iid inference"

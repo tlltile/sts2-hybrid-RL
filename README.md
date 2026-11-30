@@ -1,155 +1,56 @@
-# Slay the Spire 2 — Hybrid Reinforcement Learning Agent
+# Slay the Spire 2 Hybrid RL Agent — proposed course submission
 
-**Columbia University — ELEN E6885 Reinforcement Learning Final Project**
+ELEN E6885 individual project. Ironclad, Ascension 0, Act 1; genuine living boss defeat is the endpoint.
 
-This repository accompanies a reinforcement learning project investigating combat control and long-term card-selection decisions in *Slay the Spire 2*.
+This candidate contains the **complete retained sts2_env Python package**, all 64 research scripts, Phase 8 orchestration, configuration/schema files, and the source test collection in their original directory structure. It is not limited to the previously published six-file subset. The algorithms were not rewritten to manufacture a runnable demo.
 
-The project focuses on **Ironclad, Ascension 0, Act 1**, with the objective of clearing the Act 1 boss.
+## Verified Quick Start: saved statistics
 
-The research system combines:
+From this repository with Python 3.12 (no game, GPU, NumPy or simulator installation required):
 
-- **Combat PPO:** A learned policy for tactical combat decisions.
-- **Card-Selection PPO:** A candidate-aware policy for post-combat card rewards.
-- **Hybrid Strategic Controller:** Rule-based management of routing, shops, events, and rest sites.
-- **Frozen Python Simulator:** A version-specific research environment used for training and evaluation.
+    python -I -B tools/reproduce_statistics.py
+    python -I -B tools/verify_package.py
+    python -I -B tools/static_dependencies.py
 
-## 1. Research Results
+The first command verifies the derived evidence manifest and recovers HP results, card rates/Wilson intervals, paired McNemar/Holm tests, diversity and all-root training diagnostics. Phase 7H conditional intervals are explicitly retained estimates in this standard-library workflow. See [RESULTS](RESULTS.md) and [reproduction boundaries](REPRODUCIBILITY.md).
 
-The project reports the following experimental findings:
+## Support tiers
 
-| Experiment | Result |
+| Tier | Status |
 |---|---|
-| Historical hybrid baseline | 3/40 Act 1 boss clears |
-| Compact combat validation | 192/192 wins per root and arm on the evaluated panel |
-| Card PPO Root 1 | 10/100 clears |
-| Card PPO Root 2 | 2/100 clears |
-| Card PPO Root 3 | 8/100 clears |
-| Fixed card-selection baseline | 4/100 clears |
-| Uniform card-selection baseline | 4/100 clears |
-| Phase 8 origin-diversity comparison | 33/384 vs. 27/384 clears |
+| 1 — inspectable implementation | Full package/scripts, Phase 8 code, schemas and tests included; Python syntax and local import-module existence checked statically. |
+| 2 — executable saved statistics | Verified on the staged bytes and a fresh Git tree/archive/checkout. No simulator or policy is imported. |
+| 3 — hybrid inference/training | Prepared source and launcher; **NOT verified or advertised as runnable in this phase**. Weights, exact authorized reference inputs, installed runtime, permissions and separate execution checks are required. |
 
-The final Card PPO comparison did not establish a statistically significant improvement over the matched baselines. No winning root was selected based on this final assessment.
+The full-source candidate contains inherited and modified upstream material whose public redistribution scope is unresolved. **Do not publish this directory merely because statistical checks pass.** Read [SUBMISSION_READINESS](SUBMISSION_READINESS.md) and [UPSTREAM_ATTRIBUTION](UPSTREAM_ATTRIBUTION.md).
 
-See [RESULTS.md](RESULTS.md) for additional details and limitations.
+## Architecture and student contribution
 
-## 2. Reproduce the Reported Statistics
+Frozen Combat V1 owns tactical decisions, learned Card PPO owns eligible ordinary Act 1 hallway/elite reward picks, and fixed Arm D owns other strategy. Native simulator steps connect these decision boundaries. The student's research work includes hybrid integration, the candidate-aware Card PPO architecture and complete-episode credit implementation, controlled combat/compact/diversity studies, and paired statistical/behavioral analysis. Inherited simulator infrastructure and existing SB3-contrib optimization are credited separately.
 
-The Phase 9C results can be reproduced directly from the included evaluation data.
+## What to inspect
 
-**Requirements:**
+- [Contracts and architecture](CONTRACTS.md): frozen Combat V1, learned Card PPO, fixed Arm D strategy and variable-duration native stepping.
+- [Per-file source inventory](SOURCE_INCLUSION_MANIFEST.md) and [machine-readable inventory](provenance/source_inventory.json).
+- [Environment](ENVIRONMENT.md), [checkpoint availability](CHECKPOINTS.md), [withheld material](WITHHELD_CONTENT.md).
+- [Frozen Revision 3 PDF](report/EE6885_Final_Report_Revision3.pdf), [unchanged report sources](report/main.tex), and [report package notes](report/README.md).
+- [Validation](STAGING_VALIDATION.md) and [future upload procedure](UPLOAD_PROCEDURE.md).
 
-- Python 3.12
-- No GPU required
-- No game installation required
-- No external simulator required for this statistical reproduction
+## Frozen results
 
-From the repository root, run:
+Card PPO roots cleared 10/100, 2/100 and 8/100 versus Fixed 4/100 and Uniform 4/100. No paired superiority was established after Holm correction; no best root is selected. Mixed HP improved reused hallway validation locally; Compact M0/M1 reached a weak-task ceiling; the opened-development diversity ablation remained inconclusive.
 
-```powershell
-py -3.12 -I -B .\release\phase9c_v1\reproduce.py
-```
+Slay the Spire 2 is developed by Mega Crit. The simulator originates from [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), cached base 5d874e855ae1d0550d5c30416fadd7dbb0d133b7. SB3-contrib supplies MaskablePPO; the project Card PPO learner is PyTorch code. No new PPO algorithm, current Steam fidelity or public redistribution entitlement is claimed.
 
-The script checks the retained evidence files and recomputes the supported experimental statistics.
+## Research foundations
 
-**Verified:** This command was executed successfully in an isolated Python 3.12 environment, with 17 evidence files verified.
+The six works cited in frozen Revision 3 are:
 
-This workflow reproduces statistical summaries from stored evidence. It does **not** rerun the original gameplay episodes or PPO training.
+- Sutton and Barto (2018), *Reinforcement Learning: An Introduction*.
+- Schulman et al. (2017), *Proximal Policy Optimization Algorithms*.
+- Schulman et al. (2015 arXiv version), *High-Dimensional Continuous Control Using Generalized Advantage Estimation*.
+- Huang and Ontanon (2022), *A Closer Look at Invalid Action Masking in Policy Gradient Algorithms*.
+- Bengio et al. (2009), *Curriculum Learning*.
+- Zaheer et al. (2017), *Deep Sets*.
 
-## 3. Reinforcement Learning Implementation
-
-The repository includes selected RL implementation files under:
-
-```text
-agent/
-  card_ppo/
-  combat_ppo/
-```
-
-The Card PPO implementation includes policy-model and training components.
-
-The Combat PPO implementation includes training and HP curriculum components.
-
-These files preserve selected research implementations, but they are **not a standalone executable simulator package**. Their imports and runtime dependencies refer to the original `sts2_env` package structure.
-
-The complete experimental environment and training configuration are described in the accompanying project documentation.
-
-## 4. Trained Model Checkpoints
-
-The local release candidate contains four trained model checkpoints:
-
-```text
-checkpoints/
-  combat_v1.zip
-  card_root_1.pt
-  card_root_2.pt
-  card_root_3.pt
-```
-
-These checkpoints are intended for inference with the matching frozen simulator, model definitions, and dependency versions.
-
-The presence of checkpoint files alone does not make the public repository independently runnable.
-
-Checkpoint availability in the public release is subject to final distribution review.
-
-## 5. Running the Hybrid RL Agent
-
-The complete local reproducibility candidate has been validated separately on Windows with Python 3.12.
-
-Its supported workflows include:
-
-```powershell
-python -B run_agent.py --verify-models
-python -B run_agent.py
-python -B reproduce_results.py
-```
-
-These commands apply to the **complete reproducibility package**, not to the current public source subset.
-
-Running the Hybrid Agent requires:
-
-1. The matching frozen `sts2_env` simulator.
-2. The trained Combat and Card PPO checkpoints.
-3. The correct Python dependencies and model definitions.
-4. Authorized matching card-reference data.
-
-The full simulator depends on version-specific card metadata. The verified native reference workflow uses a matching card-reference snapshot, rather than automatically downloading data from the current game version.
-
-The frozen research environment should not be interpreted as an exact reproduction of the current Steam release.
-
-Access to the complete execution environment must follow the applicable upstream and game-data permissions.
-
-## 6. Reproducibility Scope and Limitations
-
-Three levels of reproduction are distinguished:
-
-**A. Statistical reproduction — Verified**
-
-The included Phase 9C evidence can be used to recompute the reported statistical results.
-
-**B. Trained-agent inference — Verified in the complete local candidate**
-
-The trained Combat and Card PPO models have been loaded and exercised with the frozen Python simulator. This has not yet been independently validated from the public source subset.
-
-**C. Historical training and final evaluation — Not independently rerun**
-
-The original training and evaluation protocols require additional historical artifacts, environment state, reference inputs, and sealed experiment configurations. The present release should not be interpreted as an independently verified exact rerun of those historical experiments.
-
-## 7. Attribution
-
-The simulator development originated from the upstream project:
-
-[zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent)
-
-The research environment was based on a frozen upstream revision, with subsequent modifications and original RL implementation work.
-
-See [UPSTREAM_ATTRIBUTION.md](UPSTREAM_ATTRIBUTION.md) for source provenance and the pinned revision.
-
-*Slay the Spire 2* is developed by Mega Crit. This project is an independent academic research project and is not affiliated with or endorsed by Mega Crit.
-
-## 8. Project Scope
-
-The implemented and evaluated target is **Ironclad A0, Act 1**.
-
-The system architecture was designed with potential extension to later acts, additional cards, and broader strategic decisions in mind. Such extensions are outside the validated results presented here.
-
-The accompanying final report provides the problem formulation, methodology, experiments, statistical analysis, and research limitations.
+See the unchanged [report bibliography](report/example_paper.bib) for full metadata. Shared processing/pooling is conceptual background; the project does not claim an exact Deep Sets implementation or demonstrated architectural superiority.

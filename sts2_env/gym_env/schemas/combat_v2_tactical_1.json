@@ -1,0 +1,13 @@
+{
+  "schema": "combat-v2-tactical-1",
+  "observation_size": 285,
+  "legacy_size": 217,
+  "action_schema": "run-prefix-115-v1",
+  "player_fields": ["current_hp_div100", "max_hp_div100", "ringing_div10"],
+  "enemy_fields": ["identity_token", "current_hp_div100", "max_hp_div100", "slow_present", "slow_counter_div10", "territorial_div10", "infested_div10", "plow_div10", "slippery_div10", "minion_div10", "intent0_token", "intent1_token", "intent2_token"],
+  "enemy_slots": 5,
+  "monster_names": ["ASSASSIN_RUBY_RAIDER", "AXE_RUBY_RAIDER", "BRUTE_RUBY_RAIDER", "BYGONE_EFFIGY", "BYRDONIS", "CEREMONIAL_BEAST", "CROSSBOW_RUBY_RAIDER", "CUBEX_CONSTRUCT", "EYE_WITH_TEETH", "FLYCONID", "FOGMOG", "FUZZY_WURM_CRAWLER", "INKLET", "KIN_FOLLOWER", "KIN_PRIEST", "LEAF_SLIME_M", "LEAF_SLIME_S", "MAWLER", "NIBBIT", "PARAFRIGHT", "PHROG_PARASITE", "SHRINKER_BEETLE", "SLITHERING_STRANGLER", "SNAPPING_JAXFRUIT", "TRACKER_RUBY_RAIDER", "TWIG_SLIME_M", "TWIG_SLIME_S", "VANTOM", "VINE_SHAMBLER", "WRIGGLER"],
+  "intent_names": ["ATTACK", "MULTI_ATTACK", "DEFEND", "BUFF", "DEBUFF", "DEBUFF_STRONG", "SLEEP", "SUMMON", "ESCAPE", "UNKNOWN", "STATUS_CARD", "STUN", "HEAL", "DEATH_BLOW", "CARD_DEBUFF"],
+  "tokens": {"padding": 0, "out_of_vocabulary": 1, "first_known": 2},
+  "deferred": ["selection candidates and purpose", "relic identity and counters", "potion identity", "upgrade and enchantment metadata", "deck and pile identities", "other public powers and phase history"]
+}

@@ -1,0 +1,231 @@
+\section{Detailed PPO Methodology}\label{app:methods}
+This supplement documents the retained implementations and experimental populations. It adds no new training, gameplay evaluation, inference, or seed allocation. Source identifiers in Appendix~\ref{app:repro} connect each table to the evidence package and original repository paths.
+
+\subsection{Observation and Action Contracts}
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Distinct policy interfaces. A shared action count does not imply interchangeable observations, weights, or experimental tasks.}
+\label{tab:interfaces}
+\begin{tabularx}{\textwidth}{l r r X}
+\toprule
+Policy & Features & Actions & Meaning and information limits\\
+\midrule
+Combat V1 &217&115&Player resources/powers, ten hand slots, pile counts, and five enemy/intent slots. The feed-forward encoding omits full pile composition and many effect semantics.\\
+Compact M0/M1 &482&115&425 common tactical features plus 57 build-context features. M0 zeros the latter after validation. The tactical view includes public identity descriptors and known/unknown flags; it is not the unchanged 217-feature V1 encoder.\\
+Card PPO &2,810&17&Run10; deck$583\times3$; relic$297\times3$; candidates$16\times10$. Actions preserve native candidate positions; action 16 is Skip, with zero-based indexing.\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+Combat indices represent End Turn/confirmation, card plays and targets, and potion uses. Pending selections reuse represented indices; a legal mask does not encode all candidate semantics. The separate legacy run-level 237-observation/157-action interface is not the frozen 217/115 combat checkpoint. Compact M0 and M1 have the same input shape and common tactical information, including redacted intent and draw-count channels. Build context contains reviewed deck/discard/exhaust composition, with explicit known flags and fixed scaling; out-of-support identities fail closed.
+
+The card observation contains public run resources, persistent deck counts by identity/upgrade, reviewed relic information, and printed candidate properties. Native order aligns offer positions and semantic tokens. Eligibility is restricted to ordinary encounter-generated, single-pick Act~1 hallway/elite card rewards; event-created rewards, other selections, and strategy remain with the frozen controllers. This is a partial observation at variable-duration decision boundaries, not a proof of Markov sufficiency.
+
+\subsection{Candidate-Shared Architecture}
+The card network has 36,453 trainable parameters. Card embeddings have width 16, relic embeddings 8, type embeddings 4, and rarity embeddings 3. Fixed public scaling and pooling yield an 82-input context network with two 64-unit Tanh layers. Each candidate contributes 29 features, producing a 93-input shared scorer with widths$93\to 64\to 1$. The Skip head uses$93\to 32\to 1$ and the critic$93\to 64\to 1$, both with Tanh hidden activations. Skip and value consume context plus mean-pooled present offers; candidate logits use context plus that candidate's representation.
+
+Actor and Skip output layers start at zero, so all legal actions initially have equal probability, despite distinct root-specific hidden initialization. Candidate scoring has no slot-specific weights, while output ordering retains native action alignment. Shared embeddings/context receive both actor and critic gradients. This is a task adaptation, not a claim that shared scoring or embeddings are globally novel.
+
+\subsection{Optimization and Endpoint Semantics}
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Retained PPO settings. Combat values are verified in checkpoint JSON/configuration; compact and card values are sealed in their protocols.}
+\label{tab:ppo_settings}
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+Setting &Combat V1 / HP &Compact Phase~6R &Card Phase~7G /8\\
+\midrule
+Implementation &SB3-contrib MaskablePPO &SB3-contrib MaskablePPO &Project complete-episode PyTorch PPO\\
+Initialization &Initial combat training; HP restores policy and Adam &Fresh matched root-pair initialization/Adam; build columns zero &Scratch roots; paired initialization within Phase~8 root pairs\\
+Budget per learner &100,352 initial;100,352 additional for HP &200,704 combat decisions &2,048 complete episodes;32 updates\\
+Collection &4 workers$\times$512 decisions &4 workers$\times$512 decisions &64 complete episodes;4,096-transition hard cap\\
+Epochs / minibatch &10 /256 &10 /256 &4 /64 transitions\\
+Learning rate &.0003 &.0003 &.0003\\
+Gamma / GAE lambda &.99 /.95 &.99 /.95 &1 /1\\
+Clip / value coefficient &.2 /.5 &.2 /.5 &.2 /.5\\
+Entropy / norm cap &.01 /.5 &.01 /.5 &.01 /.5\\
+Value clipping &None &None &Unclipped squared return error\\
+KL stop &None &None &.03 before a minibatch step\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+Combat training uses zero intermediate reward and terminal$+1/-1$ for verified victory/task loss. Limits are absorbing training failures, not episodes whose failed endpoint is bootstrapped. The card contract uses genuine Act~1 boss defeat as success, with supported death/timeout/run failure receiving$-1$ and unsupported/infrastructure outcomes receiving null task-loss credit. No HP, floor, card-pick, or Skip shaping reward is used in the reported card experiments.
+
+Complete-episode card collection stores the selected action's old log probability and value, mask, observation hash, and policy version. With$\gamma=\lambda=1$, each decision receives the episode terminal Monte Carlo target and raw advantage$G_t-V_{\mathrm{old}}(o_t)$. Advantages are normalized across rollout transitions using population SD. The clipped surrogate is minimized with a negative sign, plus$.5$ times critic MSE and minus$.01$ times entropy. Longer episodes contribute more decision terms; these do not provide independent terminal labels.
+
+An unsupported/infrastructure failure aborts the entire collection attempt, retaining prior completed episodes and the partial trajectory. No case is silently removed or replaced, and the incomplete rollout is not consumed as a valid update. Valid zero-card endpoints remain in episode accounting without fabricated actor transitions. Exceeding the transition cap also stops collection rather than dropping records. Equal episode/update budgets do not guarantee equal numbers of decisions or optimizer minibatches.
+
+\section{Training Diagnostics}\label{app:diagnostics}
+Table~\ref{tab:trainingdiag} derives only from the 96 retained Phase~7G update receipts, 32 per root. First/last columns summarize updates 1--8 and 25--32. Return and optimization diagnostics average update receipts equally; each receipt's losses, entropy, and KL are sample-weighted across its executed minibatches/epochs. Skip fractions pool decisions within a block. EV is measured before the update. No smoothing, selected-run exclusion, or inferred metric is used. All per-update values, including undefined EV, are supplied in\path{evidence/training_updates.csv}.
+
+\input{training_tables}
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figures/card_training_optimization.pdf}
+\captionof{figure}{Phase~7G behavior and optimization context, all roots and updates without smoothing. Skip is a decision fraction; critic MSE and approximate KL are recorded update summaries. The .03 KL gate acts at minibatch level, so small update means do not bound individual probability ratios. These diagnostics establish neither convergence nor a causal failure mechanism.}
+\label{fig:card_optimization}
+\end{minipage}
+\end{center}
+
+Recorded parameters changed in actor, critic and shared encoder at each update; the policies were not globally immobile. Entropy and Skip changes indicate adaptation, not monotonic improvement or convergence. PPO loss is a surrogate over changing rollout distributions, so its magnitude is not a comparable task-success score across updates. Small average KL does not bound every individual probability ratio. There is no recorded KL early stop, empty batch or degenerate advantage batch in these roots.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Final decision-weighted critic diagnostics on the Phase~7H assessment; all decisions within a run share its terminal label.}
+\label{tab:critic_final}
+\begin{tabular}{lrrrrr}
+\toprule
+Root &Decisions &EV &MSE &Target variance &Mean prediction\\
+\midrule
+1&619&+.005746&.352054&.339680&-.932293\\
+2&616&-.021925&.059438&.057588&-.946535\\
+3&626&+.005270&.309946&.309986&-.870600\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+EV is$1-\operatorname{Var}(G-V)/\operatorname{Var}(G)$; it does not measure calibration bias. Root 2's small MSE coincides with much smaller target variance, so it is not evidence of a better critic. Its three all-loss training updates have undefined EV because targets are constant; these values are not replaced by zero. Policy and critic share features and a global gradient cap, so the data do not isolate actor--critic interference. Sparse labels, partial information and repeated origins remain possible contributors, not established failure mechanisms.
+
+Training used 128 origins 16 times per root. In total, 307 of 6,144 episodes cleared, with 37,289 card transitions. These are changing-policy training results on repeated origins, not held-out evaluation. The final panel contains no initialization-policy arm; separate opened development initial-to-final clear counts were 6$\to$11,2$\to$4,1$\to$7 of 128. Those comparisons remain descriptive development evidence and are not pooled with final results.
+
+\section{Additional Experimental Evidence}\label{app:extra}
+\subsection{HP Continuation Breakdown}
+The matched HP comparison uses final archives from three continuation-root pairs sharing one pretrained ancestor. The repeated validation grid comprises 20 origins crossed with 16 hallway encounters and HP80/60/40,960 cases per policy. Variation across roots is not variation over 960 independent training replications.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{HP validation success: means and sample SD across three fitted roots. Deltas use matched curriculum-minus-control pairs.}
+\label{tab:hp_breakdown}
+\begin{tabular}{lrrr}
+\toprule
+Initial HP &Control win rate &Curriculum win rate &Paired change (pp)\\
+\midrule
+80&$99.38\%\pm.31$pp&$100.00\%\pm.00$pp&$+.62\pm.31$\\
+60&$95.63\%\pm.00$pp&$97.40\%\pm.48$pp&$+1.77\pm.48$\\
+40&$61.46\%\pm1.72$pp&$71.15\%\pm2.89$pp&$+9.69\pm3.44$\\
+Macro&$85.49\%\pm.52$pp&$89.51\%\pm.85$pp&$+4.03\pm.89$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+At HP40, Overgrowth Crawlers regressed by 11.67\,pp on average (root deltas$-15,0,-20$pp); Flyconid regressed by 1.67\,pp. These regressions prevent a uniform-improvement claim. Gross HP loss differs from net HP change and from terminal combat/run HP, especially under historical healing semantics. These historical fixtures and simulator/controller versions are not silently pooled with corrected compact or later full-run evidence. Protected assessment seeds400000--400099 were not evaluated for this comparison.
+
+\subsection{Compact Combat Scope and Ceiling}
+The independent compact panel has eight origin groups, six native build recipes and four admitted weak encounters:192 variants per model. Four recipes were used in training; two are held-out recombinations. All variants of an origin share a split. The experiment uses three fresh matched M0/M1 initialization pairs; both arms share425 tactical values and differ only in the 57 build features. It is not a broad natural-run or Boss/Elite study.
+
+\input{compact_table}
+
+Uniform legal random won 189/192; it is one fixed baseline/RNG, not three fitted roots. Roots 1 and 2 already had 191/192 and 192/192 wins at initialization in both arms. Root 3 improved from 13/192 to 192/192, supporting learning on this bounded task, but the final ceiling limits sensitivity to build-information effects. Secondary decision/HP measures include deaths, depend on survival and task boundaries, and do not select a model. No general equivalence, inferiority or Act~1 transfer claim follows.
+
+\subsection{Independent Card Assessment and Paired Tests}
+Each of the five arms uses the same100 origins with its sealed action roles and fixed update 32 checkpoint. All 500 cases completed; total clears were 28 and deaths472. Boss entries for roots 1--3 were 79,73,81, versus 73 Fixed and 72 Uniform. The corresponding pre-boss deaths were 21,27,19,27,28; boss deaths were 69,71,73,69,68. Entry-conditioned clear rates compare policy-dependent survivor subsets, not causal combat strengths.
+
+\input{paired_table}
+
+Two-sided exact McNemar tests condition on discordant outcomes; Holm corrects all six predefined contrasts. Root-mean intervals in the main text resample origins jointly across arms and roots, conditional on the fitted learners. Per-arm Wilson intervals use a working origin-sampling model. The deterministic compatible-witness search and only three training roots limit extrapolation; neither file integrity nor serial recorded attempts establish absence of every possible unrecorded external action.
+
+\subsection{Origin Diversity: Matched Pairs, Reused Development}
+Both conditions receive 2,048 episodes and 32 updates, but the intervention changes origin count and repeat exposures together. At update 32, paired clear discordances (Sparse128-only / Sparse64-only) are 9/5,5/11,6/10; exact$p$ values are$.4240,.2101,.4545$, with Holm values$.8479,.6303,.8479$. The equal-root difference is$-1.5625$pp and its conditional95\% interval$[-4.9479,+1.8229]$pp. The interval conditions on the three learner pairs; it does not estimate all new-training-root variability.
+
+The completed replacement wave contains 3,840 cases across six learners and five checkpoints:179 clears,3,661 deaths, zero timeouts. Stopped evaluation waves are preserved separately and do not enter this denominator. Sparse64 root 1's updates 1--16 reside in the authenticated Phase~8D parent and 17--32 in its Phase~8E child; the other five learners have complete child records. Realized card transitions ranged 12,313--12,644 and optimizer steps828--876 per learner. The shared origin panel across conditions, roots and checkpoints prevents interpreting384 endpoint evaluations per condition as384 independent origins. Checkpoint curves are descriptive rather than a model-selection procedure.
+
+\section{Card Selection Behavior}\label{app:behavior}
+\subsection{Legal Availability, Acquisitions, and Deck Snapshots}
+Every one of the 3,078 retained final card decisions had three legal candidate slots and legal Skip. Thus recorded skipping was not forced by an empty offer. Decisions are policy-dependent reached states; an offered-slot denominator does not provide counterfactual card values.
+
+\input{behavior_tables}
+
+Card-pick type counts for roots 1--3 (Attack / Skill / Power) were 409/139/29,363/178/51, and 461/59/26. All first pre-action decks had size 10. Last pre-action card-decision deck means were 15.34,15.47,15.14; these exclude the selected action's next acquisition and are not terminal deck sizes. Shops, events and rule-owned choices also change decks, so card-policy acquisitions alone do not reconstruct final composition.
+
+\subsection{Retained Trajectory Illustrations}
+The following are post hoc descriptions, not causal tests or favorable-case selection for model comparison. Floors use the recorded total-floor field.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Same-origin example, external origin30005633. All candidates listed were legal; each root subsequently reached the boss. Choices and endpoints come from the saved journals/receipts.}
+\label{tab:trajectory}
+\begin{tabularx}{\textwidth}{rXlll}
+\toprule
+Floor &Offer &Root 1 &Root 2 &Root 3\\
+\midrule
+1&Taunt / Breakthrough / Vicious&Taunt&Vicious&Taunt\\
+4&Fight Me / Vicious / Breakthrough&Breakthrough&Skip&Breakthrough\\
+6&Breakthrough / Body Slam / Tremble&Breakthrough&Tremble&Body Slam\\
+12&Body Slam / Headbutt / Anger&Anger&Anger&Anger\\
+\midrule
+\multicolumn{2}{l}{HP before last card choice}&14&46&46\\
+\multicolumn{2}{l}{Pre-action deck size at last choice}&15&14&15\\
+\multicolumn{2}{l}{Floor16 outcome / terminal HP}&Death /0&Clear /8&Death /0\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+For Root 1, the last pre-action deck had five Strike, four Defend, Bash, Taunt, two Breakthrough, Inflame and Shrug It Off. Root 2 instead had five Strike, four Defend, Bash, Vicious, Tremble, Inflame and Shrug It Off. Root 3 had five Strike, four Defend, Bash, Taunt, Breakthrough, Body Slam, Inflame and Shrug It Off. None is an authenticated terminal-deck snapshot. These snapshots contain cards beyond the ordinary learned picks; the card-only sequences do not identify every native acquisition step.
+
+Root 1 assignment\texttt{scratch\_g1\_r1\_f002} (origin30006395) skipped Thunderclap / Stomp / Fight Me at floor1, then took Twin Strike, Demon Form, Evil Eye, Anger and Headbutt at floors4,5,7,11,12. It died at floor13 before boss entry. This documents an early Skip followed by failure, not that Skip was a mistake. The same-origin example above includes failures with no Skip and a clear with Skip; different card sequences, deck states and downstream combat preclude a causal comparison.
+
+Ordinary reward selection adds a card to the persistent deck without an immediate gold or HP cost in that operation. It offers no explicit card-pick learning bonus, ordinary Skip compensation, or direct Skip penalty. Acquiring suitable early cards may help a basic deck, but an advantage from always taking a card was not tested. Successful native combat action histories were compressed into counters/routes, so a lethal-turn misplay, exact draw sequence, or causal card synergy cannot be recovered from these records. No current Steam-build rule or performance claim is inferred.
+
+\section{Reproducibility Scope and Evidence Map}\label{app:repro}
+\subsection{What the Reporting Package Recovers}
+The report-specific\path{evidence/} directory contains retained aggregate/case outcomes, per-update diagnostics, frozen configuration extracts, and selected trajectory descriptions. These are copies or explicit reductions of existing evidence, never regenerated gameplay results. Its\path{source_index.json} lists exact original repository-relative paths and SHA256 hashes; the absolute repository used for extraction is also recorded. \path{evidence_hashes.json} authenticates the supplied copies.
+
+Run\path{reproduce_statistics.py} with Python~3.11+ from any working directory. It uses only the standard library, checks the evidence copy hashes, and recomputes the main HP/compact/final/diversity counts, exact McNemar/Holm tests, training block diagnostics and the behavioral counts from supplied decision/offer rows. Selected trajectory sequences are printed from the saved extracts. It only prints output. It does not import project modules, load a checkpoint, execute a simulator, allocate origins, or reopen an assessment. The saved conditional bootstrap intervals are reported as retained analysis outputs; the script does not claim a fresh independent bootstrap reproduction. This separates recovery of reported statistics from reproduction of original training and final gameplay.
+
+Full end-to-end recovery additionally requires the retained simulator/controller source snapshots, compatible runtime, checkpoint archives, original complete journals, and authorized execution protocols. These are identified below but not all bundled with this report. The package is not a newly qualified live hybrid driver. The original terminal events and compact failure histories are not replaced by the reduced reporting files. Verification of recorded hashes is separate from simulator-wide fidelity or proof of no unrecorded activity.
+
+\subsection{Evidence Sources}
+Paths below are repository-relative. The packaged\path{source_index.json} supplies exact original filenames and hashes, including implementation files, update receipts, and all case records used.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Retained source map for the main paper and appendices. Selected reporting copies are under\path{evidence/}.}
+\label{tab:evidence_map}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Evidence &Original location\\
+\midrule
+Combat pretraining &\path{output/combat_hallway_100k_seed0_29259_11153/config.json} and same-directory\path{final_model.zip}\\
+Frozen combat lineage &\path{output/hp_matched_v1_20261030/curriculum_seed1/final_model.zip}; loader\path{sts2_env/gym_env/card_selection_controller.py}\\
+HP comparison &\path{output/overnight_hp_pipeline/cache/hp_comparison_20381e74d95c8dbdd1a1/report.json};\path{docs/hp_multiseed_comparison.md}\\
+Historical full run &\path{output/diagnostics/phase5_reporting_verification_01/independently_recomputed_metrics.json}\\
+Compact design/results &\path{output/phase6r3_compact_protocol_v2/protocol.json};\path{output/phase6r6_analysis_v1/results/panel_metrics.csv}\\
+Card training &\path{output/phase7g1_scratch_protocol_v1/manifest.json};\path{output/phase7g1_scratch_training_v1/scratch_g1_r1/update_001.json} through\path{update_032.json}, and sibling roots 2/3\\
+Independent final &\path{output/phase7h2b_final_protocol_v1/manifest.json};\path{output/phase7h4_analysis_v1/verified/} tables and verification receipt\\
+Diversity design/results &\path{output/phase8e7_offline_analysis_v1/}; original, recovery and replacement manifest paths in the packaged source index\\
+Diagnostics &\path{docs/phase10a/card_ppo_bottleneck_diagnosis.md}; prior audit copies in\path{evidence/}\\
+Card implementation &\path{sts2_env/gym_env/}: PPO, actor--critic, accounting, public observation and card environment; exact filenames/hashes in the source index\\
+Trajectory originals &\path{output/phase7h2b_final_assessment_v1/}; selected assignment IDs and original event/receipt filenames in the source index\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}
+
+\subsection{Upstream Attribution and Project Boundary}\label{app:upstream}
+The retained simulator audit identifies the upstream \emph{STS2 RL Agent} repository at \url{https://github.com/zhiyue/sts2-rl-agent}. Its locally cached base is commit \href{https://github.com/zhiyue/sts2-rl-agent/commit/5d874e855ae1d0550d5c30416fadd7dbb0d133b7}{\texttt{5d874e855ae1}} (25 October 2026), corroborated by the retained local Git object and source inventory. This is an upstream checkout base, not the exact source of every experiment or a claim about the remote's current head. Frozen study-specific source/checkpoint hashes below bind the research variants.
+
+The inherited implementation includes simulator engine/content and existing training interfaces; the combat training entry point is modified upstream code. The research additions include hybrid adapters/controllers, candidate-aware Card PPO representation/model, complete-episode collection/credit accounting, and the controlled protocols and analyses. The retained inventory marks the card learner/model and related adapters as added paths relative to that base. Path lineage is not proof of global novelty or exclusive authorship. Combat V1 and Compact training use SB3-contrib MaskablePPO; Card PPO uses the project's PyTorch learner.
+
+Copies of \path{docs/phase6_simulator_fidelity_audit.md}, the release source inventory, publication audit, and a read-only Git verification extract are under \path{evidence/provenance/}. The extract records the full base hash and original repository-relative evidence paths. The repository account identifies the source; no additional human-author identity is inferred. The retained license status remains unresolved. The student's TA academic-use guidance is not interpreted as public redistribution permission; no publication or licensing change is part of this report.
+
+\subsection{Checkpoint and Protocol Bindings}
+The combat archive SHA256 is\texttt{3313fae60269}\ldots, with tensor digest\texttt{92f5a21bbfc2}\ldots. Final Card PPO roots 1--3 pin update 32 archives\texttt{afb8def92d8e}\ldots,\texttt{4251445d471f}\ldots, and\texttt{a15b1bb532e0}\ldots. Full archive/tensor hashes and absolute source paths are supplied in\path{evidence/frozen_configuration.json}; no model was deserialized for this revision.
+
+The Phase~7G manifest SHA256 is\texttt{dd2cd2edf7f1}\ldots; Phase~7H final manifest is\texttt{de269c775530}\ldots. Historical seal verification failure and its separately authorized recovery integration remain preserved; the final executed evidence is not represented as an unqualified successful original seal. Phase~8's completed replacement assessment is explicitly exploratory, not an independent final assessment. Its post-execution output index has no separately pinned pre-execution digest; the retained verification discloses this boundary.
+
+\subsection{Remaining Scientific Limitations}
+Three roots give limited information about training variability; shared origins and within-run decisions are dependent. Reused training/development populations do not supply a new independent assessment. Low critic EV does not isolate a causal bottleneck, and no convergence criterion was met. Partial observations, fixed downstream competence and incomplete fatal-action histories limit failure attribution. Natural full-game victory, current Steam fidelity and Act~2/3 transfer are unestablished. No root or checkpoint is selected using the final panel, and no result-driven retry, extra evaluation or experimental intervention is introduced here.

@@ -1,0 +1,113 @@
+[
+  {
+    "root": 1,
+    "episodes": 2048,
+    "clears": 108,
+    "first8": {
+      "mean_terminal_return": -0.9140625,
+      "policy_loss": -0.0018660367329055305,
+      "critic_loss": 0.3094622953514521,
+      "entropy": 1.3848840830655869,
+      "approx_kl": 0.00030315035297187793,
+      "skip_count": 779,
+      "card_transitions": 3064
+    },
+    "last8": {
+      "mean_terminal_return": -0.87109375,
+      "policy_loss": -0.0038085483730518465,
+      "critic_loss": 0.23125842291783383,
+      "entropy": 1.1651043057764854,
+      "approx_kl": 0.0007449706001880885,
+      "skip_count": 261,
+      "card_transitions": 3172
+    },
+    "all": {
+      "mean_terminal_return": -0.89453125,
+      "policy_loss": -0.003329276320573791,
+      "critic_loss": 0.22957037487489987,
+      "entropy": 1.304877015870535,
+      "approx_kl": 0.0007296186233201164,
+      "skip_count": 2229,
+      "card_transitions": 12461
+    },
+    "ev_median": 0.004634161019099636,
+    "ev_nulls": 0,
+    "optimizer_steps": 856,
+    "kl_max": 0.0025967265383829716,
+    "kl_stops": 0
+  },
+  {
+    "root": 2,
+    "episodes": 2048,
+    "clears": 86,
+    "first8": {
+      "mean_terminal_return": -0.9296875,
+      "policy_loss": -0.0008550085623389229,
+      "critic_loss": 0.2865040207448312,
+      "entropy": 1.3853722608374237,
+      "approx_kl": 8.734866788865088e-05,
+      "skip_count": 742,
+      "card_transitions": 3081
+    },
+    "last8": {
+      "mean_terminal_return": -0.89453125,
+      "policy_loss": -0.00245249888214021,
+      "critic_loss": 0.18270971384352058,
+      "entropy": 1.2360997519097923,
+      "approx_kl": 0.0005331515188923338,
+      "skip_count": 192,
+      "card_transitions": 3151
+    },
+    "all": {
+      "mean_terminal_return": -0.916015625,
+      "policy_loss": -0.0020975343086910296,
+      "critic_loss": 0.19042530311959324,
+      "entropy": 1.321770132192168,
+      "approx_kl": 0.0006400923721142886,
+      "skip_count": 1741,
+      "card_transitions": 12383
+    },
+    "ev_median": 0.004025002668541444,
+    "ev_nulls": 3,
+    "optimizer_steps": 840,
+    "kl_max": 0.0025347976295349082,
+    "kl_stops": 0
+  },
+  {
+    "root": 3,
+    "episodes": 2048,
+    "clears": 113,
+    "first8": {
+      "mean_terminal_return": -0.93359375,
+      "policy_loss": -0.001503208775803206,
+      "critic_loss": 0.28774356942145735,
+      "entropy": 1.3839651051563029,
+      "approx_kl": 0.0002473760486579831,
+      "skip_count": 789,
+      "card_transitions": 3055
+    },
+    "last8": {
+      "mean_terminal_return": -0.8515625,
+      "policy_loss": -0.0027486646171486473,
+      "critic_loss": 0.2733223610915841,
+      "entropy": 1.142162067926708,
+      "approx_kl": 0.0006606509463296225,
+      "skip_count": 487,
+      "card_transitions": 3183
+    },
+    "all": {
+      "mean_terminal_return": -0.8896484375,
+      "policy_loss": -0.0026606995600607073,
+      "critic_loss": 0.24009149276140693,
+      "entropy": 1.3040586353195618,
+      "approx_kl": 0.0006215092196589787,
+      "skip_count": 2840,
+      "card_transitions": 12445
+    },
+    "ev_median": 0.0053145446039216115,
+    "ev_nulls": 0,
+    "optimizer_steps": 848,
+    "kl_max": 0.0027482852712684036,
+    "kl_stops": 0
+  }
+]

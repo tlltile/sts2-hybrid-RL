@@ -1,0 +1,2416 @@
+{
+  "catalog": "combat-public-support-v1",
+  "revision": 1,
+  "status": "contract-level support; no live source projection or encoder is implemented",
+  "profiles": {
+    "boolean": {
+      "transform": "identity",
+      "scale": 1,
+      "signed": false,
+      "unit": "flag",
+      "integer": true,
+      "maximum": 1
+    },
+    "level": {
+      "transform": "linear",
+      "scale": 1,
+      "signed": false,
+      "unit": "upgrade level",
+      "integer": true
+    },
+    "hp": {
+      "transform": "linear",
+      "scale": 100,
+      "signed": false,
+      "unit": "HP",
+      "integer": true
+    },
+    "points": {
+      "transform": "linear",
+      "scale": 50,
+      "signed": false,
+      "unit": "damage/block points",
+      "integer": true
+    },
+    "cost": {
+      "transform": "linear",
+      "scale": 5,
+      "signed": false,
+      "unit": "energy/stars",
+      "integer": true
+    },
+    "delta": {
+      "transform": "signed_log1p",
+      "scale": 50,
+      "signed": true,
+      "unit": "public point delta",
+      "integer": true
+    },
+    "cost_delta": {
+      "transform": "signed_log1p",
+      "scale": 5,
+      "signed": true,
+      "unit": "public energy/star delta",
+      "integer": true
+    },
+    "count": {
+      "transform": "linear",
+      "scale": 20,
+      "signed": false,
+      "unit": "card/instance count",
+      "integer": true
+    },
+    "choice_count": {
+      "transform": "linear",
+      "scale": 114,
+      "signed": false,
+      "unit": "selection count",
+      "integer": true
+    },
+    "turns": {
+      "transform": "linear",
+      "scale": 10,
+      "signed": false,
+      "unit": "turn/card-play count",
+      "integer": true
+    },
+    "stacks": {
+      "transform": "signed_log1p",
+      "scale": 10,
+      "signed": true,
+      "unit": "public stacks",
+      "integer": true
+    },
+    "positive_stacks": {
+      "transform": "signed_log1p",
+      "scale": 10,
+      "signed": false,
+      "unit": "public stacks",
+      "integer": true
+    },
+    "percent": {
+      "transform": "linear",
+      "scale": 100,
+      "signed": false,
+      "unit": "display percentage",
+      "integer": true
+    },
+    "floor": {
+      "transform": "linear",
+      "scale": 50,
+      "signed": false,
+      "unit": "public floor",
+      "integer": true
+    },
+    "act": {
+      "transform": "linear",
+      "scale": 1,
+      "signed": false,
+      "unit": "current act",
+      "integer": true
+    }
+  },
+  "evidence_rules": {
+    "display": {
+      "meaning": "Exact current player-visible UI/text/intent/status value; provider must identify the reviewed display mapping."
+    },
+    "owned_inventory": {
+      "meaning": "Known owned inventory/card descriptor currently inspectable by the player; never a concealed combat pile snapshot."
+    },
+    "complete_public_pile": {
+      "meaning": "All identities, modifiers and public stats in the unordered pile are established by a public view or complete public ledger; no partial admission.",
+      "requires_complete": true
+    },
+    "static_catalog": {
+      "meaning": "Reviewed deterministic printed card/relic/potion text for this canonical identity and upgrade, not runtime factory execution."
+    },
+    "history_combat": {
+      "meaning": "Complete public event ledger from combat entry including public prefix events, applications, plays, draws and turn boundaries; no native private-state copy.",
+      "requires_complete": true
+    },
+    "history_run": {
+      "meaning": "Complete public event ledger since relic acquisition through all combats and relevant run events.",
+      "requires_complete": true
+    },
+    "declared_mode": {
+      "meaning": "Fixed caller/controller ownership configuration, common to both arms; never inferred from model outputs."
+    }
+  },
+  "classification": {
+    "supported": "Reviewed mapping with sufficient allowed evidence, representable public value and all required instance facts.",
+    "unavailable": "Known expected field lacks an allowed public witness; no reading of its value. Required unavailable information blocks eligibility.",
+    "unsupported": "Public OOV/unreviewed mechanic, incomplete required public descriptor, invalid value or capacity overflow. Never discard, auto-resolve, mask or mutate.",
+    "hidden": "Not admitted; omit before identity lookup, row creation, aggregation, ordering, counting or diagnostics."
+  },
+  "fields": [
+    {
+      "id": "structure.presence",
+      "source": "Derived from admitted public rows only",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "flag",
+      "absence": "Known zero only for padding.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "card.identity",
+      "source": "sts2_env/cards/base.py:CardInstance.card_id.name",
+      "kind": "token",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "canonical token",
+      "absence": "Unavailable does not mean NONE.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "card"
+    },
+    {
+      "id": "card.type",
+      "source": "sts2_env/cards/base.py:CardInstance.card_type.name",
+      "kind": "token",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "canonical token",
+      "absence": "Unavailable does not mean NONE.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "card_type"
+    },
+    {
+      "id": "card.target",
+      "source": "sts2_env/cards/base.py:CardInstance.target_type_for(owner); use public text without invoking mutating hooks",
+      "kind": "token",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "canonical token",
+      "absence": "Unavailable does not mean NONE.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "target"
+    },
+    {
+      "id": "card.upgrade_level",
+      "source": "sts2_env/cards/base.py:CardInstance.upgraded",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "upgrade level",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "level"
+    },
+    {
+      "id": "card.printed_energy_cost",
+      "source": "sts2_env/cards/base.py:CardInstance.same-upgrade catalog baseline; not original_cost",
+      "kind": "number",
+      "evidence": [
+        "static_catalog"
+      ],
+      "unit": "energy/stars",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost"
+    },
+    {
+      "id": "card.printed_star_cost",
+      "source": "sts2_env/cards/base.py:CardInstance.same-upgrade catalog baseline.star_cost",
+      "kind": "number",
+      "evidence": [
+        "static_catalog"
+      ],
+      "unit": "energy/stars",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost"
+    },
+    {
+      "id": "card.native_energy_cost",
+      "source": "sts2_env/cards/base.py:CardInstance.cost, only when printed/current face is visible",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "energy/stars",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost"
+    },
+    {
+      "id": "card.native_star_cost",
+      "source": "sts2_env/cards/base.py:CardInstance.star_cost, only when current face is visible",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "energy/stars",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost"
+    },
+    {
+      "id": "card.effective_energy_cost",
+      "source": "sts2_env/cards/base.py:CardInstance.public effective energy cost view",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "energy/stars",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost"
+    },
+    {
+      "id": "card.effective_star_cost",
+      "source": "sts2_env/cards/base.py:CardInstance.public effective star cost view",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "energy/stars",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost"
+    },
+    {
+      "id": "card.x_energy",
+      "source": "sts2_env/cards/base.py:CardInstance.has_energy_cost_x",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "flag",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "card.x_star",
+      "source": "sts2_env/cards/base.py:CardInstance.has_star_cost_x",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "flag",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "card.unplayable",
+      "source": "sts2_env/cards/base.py:CardInstance.is_unplayable from public face",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "flag",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "card.current_damage",
+      "source": "sts2_env/cards/base.py:CardInstance.base_damage/current card text (not target-specific rollout)",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "damage/block points",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "points"
+    },
+    {
+      "id": "card.current_block",
+      "source": "sts2_env/cards/base.py:CardInstance.base_block/current card text",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "damage/block points",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "points"
+    },
+    {
+      "id": "card.permanent_damage_delta",
+      "source": "sts2_env/cards/base.py:CardInstance.public persistent damage minus same-upgrade baseline",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "public point delta",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "delta"
+    },
+    {
+      "id": "card.permanent_block_delta",
+      "source": "sts2_env/cards/base.py:CardInstance.public persistent block minus same-upgrade baseline",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "public point delta",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "delta"
+    },
+    {
+      "id": "card.combat_damage_progress",
+      "source": "sts2_env/cards/base.py:CardInstance.public current minus persistent damage; e.g. Rampage",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "public point delta",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "delta"
+    },
+    {
+      "id": "card.combat_block_progress",
+      "source": "sts2_env/cards/base.py:CardInstance.public current minus persistent block",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "public point delta",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "delta"
+    },
+    {
+      "id": "card.permanent_energy_delta",
+      "source": "sts2_env/cards/base.py:CardInstance.public persistent energy cost minus catalog",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "public energy/star delta",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost_delta"
+    },
+    {
+      "id": "card.permanent_star_delta",
+      "source": "sts2_env/cards/base.py:CardInstance.public persistent star cost minus catalog",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "public energy/star delta",
+      "absence": "Unavailable scalar has value=0,valid=0; never invent zero.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost_delta"
+    },
+    {
+      "id": "card.keywords",
+      "source": "sts2_env/cards/base.py:CardInstance.keywords",
+      "kind": "token_set",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "complete named public set",
+      "absence": "An empty set is known only with a complete public card view.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "keyword"
+    },
+    {
+      "id": "card.tags",
+      "source": "sts2_env/cards/base.py:CardInstance.tags",
+      "kind": "token_set",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "complete named public set",
+      "absence": "An empty set is known only with a complete public card view.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "tag"
+    },
+    {
+      "id": "card.modifiers",
+      "source": "sts2_env/cards/base.py:CardInstance.enchantments and affliction/affliction_amount",
+      "kind": "token_set",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "complete named public set",
+      "absence": "An empty set is known only with a complete public card view.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "modifier"
+    },
+    {
+      "id": "card.parameters",
+      "source": "sts2_env/cards/base.py:CardInstance.named public effect parameters from per-card profile",
+      "kind": "token_set",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "complete named public set",
+      "absence": "An empty set is known only with a complete public card view.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "parameter"
+    },
+    {
+      "id": "card.modifier_amount",
+      "source": "sts2_env/cards/base.py:CardInstance.enchantments[name] or affliction_amount",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "public modifier stacks",
+      "absence": "No modifier uses NONE and zero; unknown stack count unavailable.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "positive_stacks"
+    },
+    {
+      "id": "parameter.draw_count",
+      "source": "sts2_env/cards/ironclad.py:reviewed factory/effect; cards",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "card/instance count",
+      "absence": "Only this key in the named card's reviewed profile; not arbitrary effect_vars.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "count"
+    },
+    {
+      "id": "parameter.vulnerable_stacks",
+      "source": "sts2_env/cards/ironclad.py:reviewed factory/effect; vulnerable",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "public stacks",
+      "absence": "Only this key in the named card's reviewed profile; not arbitrary effect_vars.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "positive_stacks"
+    },
+    {
+      "id": "parameter.scaling_base",
+      "source": "sts2_env/cards/ironclad.py:reviewed factory/effect; calc_base",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "damage/block points",
+      "absence": "Only this key in the named card's reviewed profile; not arbitrary effect_vars.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "points"
+    },
+    {
+      "id": "parameter.strike_damage_per",
+      "source": "sts2_env/cards/ironclad.py:reviewed factory/effect; extra_damage",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "damage/block points",
+      "absence": "Only this key in the named card's reviewed profile; not arbitrary effect_vars.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "points"
+    },
+    {
+      "id": "parameter.progress_increment",
+      "source": "sts2_env/cards/ironclad.py:reviewed factory/effect; increase",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "damage/block points",
+      "absence": "Only this key in the named card's reviewed profile; not arbitrary effect_vars.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "points"
+    },
+    {
+      "id": "parameter.hit_count",
+      "source": "sts2_env/cards/ironclad.py:reviewed factory/effect; repeat or fixed Twin Strike count",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "card/instance count",
+      "absence": "Only this key in the named card's reviewed profile; not arbitrary effect_vars.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "count"
+    },
+    {
+      "id": "parameter.exhaust_count",
+      "source": "sts2_env/cards/ironclad.py:reviewed factory/effect; fixed public exhaust count",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "card/instance count",
+      "absence": "Only this key in the named card's reviewed profile; not arbitrary effect_vars.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "count"
+    },
+    {
+      "id": "parameter.upgrade_all",
+      "source": "sts2_env/cards/ironclad.py:reviewed factory/effect; upgraded Armaments effect text",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile",
+        "static_catalog"
+      ],
+      "unit": "flag",
+      "absence": "Only this key in the named card's reviewed profile; not arbitrary effect_vars.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "zone.count",
+      "source": "sts2_env/core/combat_player.py:all_piles; run/run_state.py:PlayerState.deck; public projection only",
+      "kind": "number",
+      "evidence": [
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "cards per public signature per zone",
+      "absence": "Unknown zone emits no rows/counts; zone_known=0.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "count"
+    },
+    {
+      "id": "zone.known",
+      "source": "Complete public multiset witness, before opening native pile records",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "complete_public_pile"
+      ],
+      "unit": "flag",
+      "absence": "False means no identities or modifiers may be read.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "build.strike_count",
+      "source": "cards/ironclad.py:perfected_strike; CardTag.STRIKE in hand/draw/discard/exhaust/play",
+      "kind": "number",
+      "evidence": [
+        "history_combat",
+        "complete_public_pile"
+      ],
+      "unit": "Strike-tagged combat card multiplicity",
+      "absence": "Unavailable if a complete public ledger cannot establish all combat zones; never count hidden draw objects.",
+      "visibility": "Complete public ledger or complete unordered knowledge across hand/draw/discard/exhaust/play; a view of one pile is insufficient.",
+      "profile": "count",
+      "required_scope": "all_combat_zones"
+    },
+    {
+      "id": "build.act",
+      "source": "sts2_env/run/run_state.py:RunState.current_act_index + 1, only current public act",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "current act",
+      "absence": "Missing public context is unavailable, not a guessed starter value.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "act"
+    },
+    {
+      "id": "build.floor",
+      "source": "sts2_env/run/run_state.py:RunState.total_floor, only current public total floor",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "public floor",
+      "absence": "Missing public context is unavailable, not a guessed starter value.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "floor"
+    },
+    {
+      "id": "build.current_hp",
+      "source": "sts2_env/core/combat.py or run/run_state.py:CombatState.player.current_hp",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "HP",
+      "absence": "Missing public context is unavailable, not a guessed starter value.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "hp"
+    },
+    {
+      "id": "build.max_hp",
+      "source": "sts2_env/core/combat.py or run/run_state.py:CombatState.player.max_hp",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "HP",
+      "absence": "Missing public context is unavailable, not a guessed starter value.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "hp"
+    },
+    {
+      "id": "build.block",
+      "source": "sts2_env/core/combat.py or run/run_state.py:CombatState.player.block",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "damage/block points",
+      "absence": "Missing public context is unavailable, not a guessed starter value.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "points"
+    },
+    {
+      "id": "build.energy",
+      "source": "sts2_env/core/combat.py or run/run_state.py:CombatState.energy",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "energy/stars",
+      "absence": "Missing public context is unavailable, not a guessed starter value.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost"
+    },
+    {
+      "id": "build.max_energy",
+      "source": "sts2_env/core/combat.py or run/run_state.py:CombatState.max_energy",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "energy/stars",
+      "absence": "Missing public context is unavailable, not a guessed starter value.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost"
+    },
+    {
+      "id": "build.stars",
+      "source": "sts2_env/core/combat.py or run/run_state.py:CombatState.stars",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "energy/stars",
+      "absence": "Missing public context is unavailable, not a guessed starter value.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "cost"
+    },
+    {
+      "id": "build.turn_count",
+      "source": "sts2_env/core/combat.py or run/run_state.py:CombatState.turn_count",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "turn/card-play count",
+      "absence": "Missing public context is unavailable, not a guessed starter value.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "turns"
+    },
+    {
+      "id": "build.encounter",
+      "source": "Current public run room kind",
+      "kind": "token",
+      "evidence": [
+        "display"
+      ],
+      "unit": "room category",
+      "absence": "Unknown current room is OOV; never inspect upcoming room.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "encounter"
+    },
+    {
+      "id": "build.decision_owner",
+      "source": "Fixed experiment/deployment ownership contract",
+      "kind": "token",
+      "evidence": [
+        "declared_mode"
+      ],
+      "unit": "owner category",
+      "absence": "Missing ownership blocks eligibility.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "decision_owner"
+    },
+    {
+      "id": "enemy.identity",
+      "source": "Public enemy appearance; Creature.monster_id only after identification",
+      "kind": "token",
+      "evidence": [
+        "display"
+      ],
+      "unit": "canonical monster identity",
+      "absence": "Unidentified/OOV public enemy unsupported.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "monster"
+    },
+    {
+      "id": "enemy.current_hp",
+      "source": "sts2_env/core/creature.py:Creature.current_hp",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "HP",
+      "absence": "Unavailable must retain valid=0.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "hp"
+    },
+    {
+      "id": "enemy.max_hp",
+      "source": "sts2_env/core/creature.py:Creature.max_hp",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "HP",
+      "absence": "Unavailable must retain valid=0.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "hp"
+    },
+    {
+      "id": "enemy.block",
+      "source": "sts2_env/core/creature.py:Creature.block",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "damage/block points",
+      "absence": "Unavailable must retain valid=0.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "points"
+    },
+    {
+      "id": "enemy.alive",
+      "source": "sts2_env/core/creature.py:Creature.is_alive; current visible alive/dead state",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "flag",
+      "absence": "Unavailable must retain valid=0.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "enemy.phase",
+      "source": "Public visible revive/current appearance; monster.py:IllusionPower.is_reviving is comparison reference only",
+      "kind": "token",
+      "evidence": [
+        "display"
+      ],
+      "unit": "public current phase",
+      "absence": "Unavailable when no exact public phase mapping exists; never read follow_up_state_id/current AI state.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "phase"
+    },
+    {
+      "id": "intent.type",
+      "source": "Public displayed intent list; bridge/state_adapter.py exposes only primary intent",
+      "kind": "token",
+      "evidence": [
+        "display"
+      ],
+      "unit": "intent category",
+      "absence": "NONE only if public source establishes absence; missing extra intent is OOV/unavailable.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "intent"
+    },
+    {
+      "id": "intent.damage",
+      "source": "sts2_env/monsters/intents.py:Intent.damage; displayed intent projection only",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "damage/block points",
+      "absence": "Unavailable is not zero/one hits.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "points"
+    },
+    {
+      "id": "intent.hits",
+      "source": "sts2_env/monsters/intents.py:Intent.hits; displayed intent projection only",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "card/instance count",
+      "absence": "Unavailable is not zero/one hits.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "count"
+    },
+    {
+      "id": "relic.identity",
+      "source": "sts2_env/relics/base.py:RelicInstance.relic_id.name",
+      "kind": "token",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "static_catalog"
+      ],
+      "unit": "canonical public inventory token",
+      "absence": "Empty slot is NONE; hidden/unavailable is not absence.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "relic"
+    },
+    {
+      "id": "potion.identity",
+      "source": "sts2_env/potions/base.py:PotionInstance.potion_id",
+      "kind": "token",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "static_catalog"
+      ],
+      "unit": "canonical public inventory token",
+      "absence": "Empty slot is NONE; hidden/unavailable is not absence.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "potion"
+    },
+    {
+      "id": "potion.target",
+      "source": "sts2_env/potions/base.py:PotionModel.target_type.name",
+      "kind": "token",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "static_catalog"
+      ],
+      "unit": "canonical public inventory token",
+      "absence": "Empty slot is NONE; hidden/unavailable is not absence.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "potion_target"
+    },
+    {
+      "id": "potion.usage",
+      "source": "sts2_env/potions/base.py:PotionModel.usage_type.name",
+      "kind": "token",
+      "evidence": [
+        "display",
+        "owned_inventory",
+        "static_catalog"
+      ],
+      "unit": "canonical public inventory token",
+      "absence": "Empty slot is NONE; hidden/unavailable is not absence.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "potion_usage"
+    },
+    {
+      "id": "relic.enabled",
+      "source": "sts2_env/relics/base.py:RelicInstance.enabled",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "static_catalog"
+      ],
+      "unit": "flag",
+      "absence": "Unknown unless display or reviewed immutable rule establishes value; native enabled flag is not itself public.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "relic.used_up",
+      "source": "sts2_env/relics/base.py:RelicInstance.is_used_up",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "static_catalog"
+      ],
+      "unit": "flag",
+      "absence": "Unknown unless display or reviewed immutable rule establishes value; native enabled flag is not itself public.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "relic.count",
+      "source": "Public inventory copies with identical represented readiness",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory"
+      ],
+      "unit": "instances",
+      "absence": "Different readiness stays in separate rows.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "count"
+    },
+    {
+      "id": "potion.slot_available",
+      "source": "PlayerState.max_potion_slots and public potion inventory holes",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory"
+      ],
+      "unit": "flag",
+      "absence": "Unavailable slot and empty available slot differ.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "potion.occupied",
+      "source": "PlayerState.max_potion_slots and public potion inventory holes",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory"
+      ],
+      "unit": "flag",
+      "absence": "Unavailable slot and empty available slot differ.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "power.identity",
+      "source": "Public status icon/name; PowerInstance.power_id.name after projection",
+      "kind": "token",
+      "evidence": [
+        "display"
+      ],
+      "unit": "public power token",
+      "absence": "Complete visible list establishes absence; never enumerate hidden status entries.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "power"
+    },
+    {
+      "id": "power.amount",
+      "source": "sts2_env/powers/base.py:PowerInstance.amount",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "displayed stacks",
+      "absence": "No assumed amount for presence-only status.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "stacks"
+    },
+    {
+      "id": "counter.slow_display_percent",
+      "source": "sts2_env/powers/remaining_c.py:SlowPower._slow_amount * 10",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "history_combat"
+      ],
+      "unit": "display percentage",
+      "absence": "Missing required history => unavailable and blocks that mechanic.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "percent",
+      "justification": "Displayed Slow percentage; alternatively reconstruct every public card-play and owner turn reset from combat start, never read _slow_amount directly.",
+      "multiple_of": 10
+    },
+    {
+      "id": "counter.juggling_attacks_this_turn",
+      "source": "sts2_env/powers/remaining_b.py:JugglingPower and count_card_play_starts_this_turn",
+      "kind": "number",
+      "evidence": [
+        "history_combat"
+      ],
+      "unit": "turn/card-play count",
+      "absence": "Missing required history => unavailable and blocks that mechanic.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "turns",
+      "justification": "Reconstruct public Attack play starts this turn including those before Juggling application; requires complete combat public ledger."
+    },
+    {
+      "id": "counter.ringing_card_starts_this_turn",
+      "source": "sts2_env/powers/remaining_c.py:RingingPower",
+      "kind": "number",
+      "evidence": [
+        "history_combat"
+      ],
+      "unit": "turn/card-play count",
+      "absence": "Missing required history => unavailable and blocks that mechanic.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "turns",
+      "justification": "Reconstruct public owner card-play starts and turn boundaries; native history is not assumed public without complete ledger."
+    },
+    {
+      "id": "counter.happy_flower_turn_phase",
+      "source": "sts2_env/relics/common.py:HappyFlower._turns_seen",
+      "kind": "number",
+      "evidence": [
+        "history_run"
+      ],
+      "unit": "turn/card-play count",
+      "absence": "Missing required history => unavailable and blocks that mechanic.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "turns",
+      "justification": "Reconstruct (public owner turn starts since acquisition) modulo 3; persists across combats. Combat-entry-only history is insufficient.",
+      "maximum": 2
+    },
+    {
+      "id": "counter.pen_nib_attack_phase",
+      "source": "sts2_env/relics/uncommon.py:PenNib._attacks_played",
+      "kind": "number",
+      "evidence": [
+        "history_run"
+      ],
+      "unit": "turn/card-play count",
+      "absence": "Missing required history => unavailable and blocks that mechanic.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "turns",
+      "justification": "Reconstruct public owner Attack plays since acquisition modulo 10; no reading _is_active. Pre/post-play timing must be retained; no paused in-flight play support.",
+      "maximum": 9
+    },
+    {
+      "id": "choice.mode",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:PendingCardChoice.is_multi",
+      "kind": "token",
+      "evidence": [
+        "display"
+      ],
+      "unit": "public prompt category",
+      "absence": "Unknown purpose remains OOV; no resolver/code introspection.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "choice_mode",
+      "allow_oov": false
+    },
+    {
+      "id": "choice.purpose",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:PendingCardChoice.purpose",
+      "kind": "token",
+      "evidence": [
+        "display"
+      ],
+      "unit": "public prompt category",
+      "absence": "Unknown purpose remains OOV; no resolver/code introspection.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "purpose",
+      "allow_oov": true
+    },
+    {
+      "id": "choice.source",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:Explicit visible prompt source annotation; unavailable/OOV if absent; never infer from resolver",
+      "kind": "token",
+      "evidence": [
+        "display"
+      ],
+      "unit": "public prompt category",
+      "absence": "Unknown purpose remains OOV; no resolver/code introspection.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "choice_source",
+      "allow_oov": true
+    },
+    {
+      "id": "choice.source_pile",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:CardChoiceOption.source_pile only where visible in chooser",
+      "kind": "token",
+      "evidence": [
+        "display"
+      ],
+      "unit": "public prompt category",
+      "absence": "Unknown purpose remains OOV; no resolver/code introspection.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "vocabulary": "pile",
+      "allow_oov": false
+    },
+    {
+      "id": "choice.active",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:CombatState.pending_choice is not None",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "flag",
+      "absence": "Inactive choice has known active=0 and zero candidate slots.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "choice.minimum",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:PendingCardChoice.min_choices",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "selection count",
+      "absence": "Inactive choice has known active=0 and zero candidate slots.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "choice_count"
+    },
+    {
+      "id": "choice.maximum",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:PendingCardChoice.max_choices",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "selection count",
+      "absence": "Inactive choice has known active=0 and zero candidate slots.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "choice_count"
+    },
+    {
+      "id": "choice.allow_skip",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:PendingCardChoice.allow_skip",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "flag",
+      "absence": "Inactive choice has known active=0 and zero candidate slots.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "choice.can_confirm",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:PendingCardChoice.can_confirm()",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "flag",
+      "absence": "Inactive choice has known active=0 and zero candidate slots.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "choice.selected",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:candidate index in PendingCardChoice.selected_indices",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "flag",
+      "absence": "Inactive choice has known active=0 and zero candidate slots.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "choice.toggle_eligible",
+      "source": "sts2_env/core/selection.py; sts2_env/core/combat.py:PendingCardChoice.can_toggle(i) for multi-select; native legal choice slot for single-select",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "flag",
+      "absence": "Inactive choice has known active=0 and zero candidate slots.",
+      "visibility": "Read only after public projection; native storage is a candidate source, not proof of visibility.",
+      "profile": "boolean"
+    },
+    {
+      "id": "build.settled_card_resolution",
+      "source": "Complete public card-play start/end event ledger at the current decision boundary; never private pending-play fields",
+      "kind": "number",
+      "evidence": [
+        "history_combat",
+        "history_run"
+      ],
+      "unit": "flag",
+      "absence": "Unavailable when complete public resolution history is missing.",
+      "visibility": "Only public play-start/end history; a pending chooser alone is not proof that a played card finished.",
+      "profile": "boolean"
+    },
+    {
+      "id": "power.list_known",
+      "source": "Complete current visible status list for this public owner; not native vars()/private statuses",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "flag",
+      "absence": "Known zero means source cannot establish complete public list, not an empty list. Unknown inventory/roster entries contribute no rows/counts/diagnostics.",
+      "visibility": "Completeness is established from the public source capability, before inspecting native values.",
+      "profile": "boolean"
+    },
+    {
+      "id": "inventory.known",
+      "source": "Complete owned public relic/potion inventory view; check before reading native inventory entries",
+      "kind": "number",
+      "evidence": [
+        "display",
+        "owned_inventory"
+      ],
+      "unit": "flag",
+      "absence": "Known zero means source cannot establish complete public list, not an empty list. Unknown inventory/roster entries contribute no rows/counts/diagnostics.",
+      "visibility": "Completeness is established from the public source capability, before inspecting native values.",
+      "profile": "boolean"
+    },
+    {
+      "id": "enemy.list_known",
+      "source": "Complete current displayed enemy roster; never count concealed/unspawned enemies",
+      "kind": "number",
+      "evidence": [
+        "display"
+      ],
+      "unit": "flag",
+      "absence": "Known zero means source cannot establish complete public list, not an empty list. Unknown inventory/roster entries contribute no rows/counts/diagnostics.",
+      "visibility": "Completeness is established from the public source capability, before inspecting native values.",
+      "profile": "boolean"
+    }
+  ],
+  "mechanics": {
+    "card": {
+      "STRIKE_IRONCLAD": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable"
+        ],
+        "source": "sts2_env/cards/ironclad.py:strike_ironclad and make_strike_ironclad",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "ATTACK",
+          "target": "ANY_ENEMY",
+          "printed_energy_cost": [
+            1,
+            1
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "DEFEND_IRONCLAD": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable"
+        ],
+        "source": "sts2_env/cards/ironclad.py:defend_ironclad and make_defend_ironclad",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "SKILL",
+          "target": "SELF",
+          "printed_energy_cost": [
+            1,
+            1
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "BASH": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "parameter.vulnerable_stacks"
+        ],
+        "source": "sts2_env/cards/ironclad.py:bash and make_bash",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [
+          "vulnerable_stacks"
+        ],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "ATTACK",
+          "target": "ANY_ENEMY",
+          "printed_energy_cost": [
+            2,
+            2
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "BODY_SLAM": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "build.block"
+        ],
+        "source": "sts2_env/cards/ironclad.py:body_slam and make_body_slam",
+        "notes": "Damage scales from current public owner block, not factory placeholder calc_base/extra_damage keys. Both boolean upgrades supported.",
+        "parameters": [],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "ATTACK",
+          "target": "ANY_ENEMY",
+          "printed_energy_cost": [
+            1,
+            0
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "PERFECTED_STRIKE": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "parameter.scaling_base",
+          "parameter.strike_damage_per",
+          "build.strike_count"
+        ],
+        "source": "sts2_env/cards/ironclad.py:perfected_strike and make_perfected_strike",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [
+          "scaling_base",
+          "strike_damage_per"
+        ],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "ATTACK",
+          "target": "ANY_ENEMY",
+          "printed_energy_cost": [
+            2,
+            2
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "RAMPAGE": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "parameter.progress_increment",
+          "card.combat_damage_progress"
+        ],
+        "source": "sts2_env/cards/ironclad.py:rampage and make_rampage",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [
+          "progress_increment"
+        ],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "ATTACK",
+          "target": "ANY_ENEMY",
+          "printed_energy_cost": [
+            1,
+            1
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "ARMAMENTS": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "parameter.upgrade_all"
+        ],
+        "source": "sts2_env/cards/ironclad.py:armaments and make_armaments",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [
+          "upgrade_all"
+        ],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "SKILL",
+          "target": "SELF",
+          "printed_energy_cost": [
+            1,
+            1
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "POMMEL_STRIKE": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "parameter.draw_count"
+        ],
+        "source": "sts2_env/cards/ironclad.py:pommel_strike and make_pommel_strike",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [
+          "draw_count"
+        ],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "ATTACK",
+          "target": "ANY_ENEMY",
+          "printed_energy_cost": [
+            1,
+            1
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "SHRUG_IT_OFF": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "parameter.draw_count"
+        ],
+        "source": "sts2_env/cards/ironclad.py:shrug_it_off and make_shrug_it_off",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [
+          "draw_count"
+        ],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "SKILL",
+          "target": "SELF",
+          "printed_energy_cost": [
+            1,
+            1
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "TRUE_GRIT": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "parameter.exhaust_count"
+        ],
+        "source": "sts2_env/cards/ironclad.py:true_grit and make_true_grit",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [
+          "exhaust_count"
+        ],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "SKILL",
+          "target": "SELF",
+          "printed_energy_cost": [
+            1,
+            1
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "TWIN_STRIKE": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "parameter.hit_count"
+        ],
+        "source": "sts2_env/cards/ironclad.py:twin_strike and make_twin_strike",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [
+          "hit_count"
+        ],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "ATTACK",
+          "target": "ANY_ENEMY",
+          "printed_energy_cost": [
+            1,
+            1
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      },
+      "WHIRLWIND": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable"
+        ],
+        "source": "sts2_env/cards/ironclad.py:whirlwind and make_whirlwind",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "ATTACK",
+          "target": "ALL_ENEMIES",
+          "printed_energy_cost": [
+            0,
+            0
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": true,
+          "x_star": false
+        }
+      },
+      "SWORD_BOOMERANG": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.identity",
+          "card.type",
+          "card.target",
+          "card.upgrade_level",
+          "card.printed_energy_cost",
+          "card.printed_star_cost",
+          "card.keywords",
+          "card.tags",
+          "card.modifiers",
+          "card.parameters",
+          "card.current_damage",
+          "card.current_block",
+          "card.x_energy",
+          "card.x_star",
+          "card.unplayable",
+          "parameter.hit_count"
+        ],
+        "source": "sts2_env/cards/ironclad.py:sword_boomerang and make_sword_boomerang",
+        "notes": "Both boolean upgrades; public parameters/current modifiers must be complete. Future random targets/results remain unobserved.",
+        "parameters": [
+          "hit_count"
+        ],
+        "requirements_scope": "Required facts certify one public mechanic fragment, not complete state support; card-role and all attached modifier/dependency profiles must also pass.",
+        "static_public": {
+          "card_type": "ATTACK",
+          "target": "RANDOM_ENEMY",
+          "printed_energy_cost": [
+            1,
+            1
+          ],
+          "printed_star_cost": [
+            0,
+            0
+          ],
+          "x_energy": false,
+          "x_star": false
+        }
+      }
+    },
+    "modifier": {
+      "affliction:bound": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/base.py:affliction/affliction_amount; powers/remaining_c.py:RingingPower/TangledPower",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "affliction:entangled": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/base.py:affliction/affliction_amount; powers/remaining_c.py:RingingPower/TangledPower",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "affliction:ringing": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/base.py:affliction/affliction_amount; powers/remaining_c.py:RingingPower/TangledPower",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:Corrupted": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:Favored": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:Goopy": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:Instinct": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:Nimble": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:RoyallyApproved": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:Sharp": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:SoulsPower": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:Steady": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      },
+      "enchantment:TezcatarasEmber": {
+        "status": "reviewed_conditional",
+        "required": [
+          "card.modifier_amount"
+        ],
+        "source": "sts2_env/cards/enchantments.py:static application and additive/multiplicative public effects",
+        "notes": "Keep every public label/amount, current cost and keyword consequence; multiple listed modifiers require separate rows and full public signature, not summation by card ID."
+      }
+    },
+    "relic": {
+      "BURNING_BLOOD": {
+        "status": "reviewed_conditional",
+        "required": [
+          "relic.identity",
+          "relic.count"
+        ],
+        "source": "sts2_env/relics/starter.py or common.py:named class",
+        "notes": "No private readiness counter in reviewed class; capture resulting visible powers. No blanket native enabled/used-up defaults."
+      },
+      "BLACK_BLOOD": {
+        "status": "reviewed_conditional",
+        "required": [
+          "relic.identity",
+          "relic.count"
+        ],
+        "source": "sts2_env/relics/starter.py or common.py:named class",
+        "notes": "No private readiness counter in reviewed class; capture resulting visible powers. No blanket native enabled/used-up defaults."
+      },
+      "BRONZE_SCALES": {
+        "status": "reviewed_conditional",
+        "required": [
+          "relic.identity",
+          "relic.count"
+        ],
+        "source": "sts2_env/relics/starter.py or common.py:named class",
+        "notes": "No private readiness counter in reviewed class; capture resulting visible powers. No blanket native enabled/used-up defaults."
+      },
+      "VAJRA": {
+        "status": "reviewed_conditional",
+        "required": [
+          "relic.identity",
+          "relic.count"
+        ],
+        "source": "sts2_env/relics/starter.py or common.py:named class",
+        "notes": "No private readiness counter in reviewed class; capture resulting visible powers. No blanket native enabled/used-up defaults."
+      },
+      "ODDLY_SMOOTH_STONE": {
+        "status": "reviewed_conditional",
+        "required": [
+          "relic.identity",
+          "relic.count"
+        ],
+        "source": "sts2_env/relics/starter.py or common.py:named class",
+        "notes": "No private readiness counter in reviewed class; capture resulting visible powers. No blanket native enabled/used-up defaults."
+      },
+      "STRIKE_DUMMY": {
+        "status": "reviewed_conditional",
+        "required": [
+          "relic.identity",
+          "relic.count"
+        ],
+        "source": "sts2_env/relics/starter.py or common.py:named class",
+        "notes": "No private readiness counter in reviewed class; capture resulting visible powers. No blanket native enabled/used-up defaults."
+      },
+      "HAPPY_FLOWER": {
+        "status": "reviewed_conditional",
+        "required": [
+          "relic.identity",
+          "relic.count",
+          "counter.happy_flower_turn_phase"
+        ],
+        "source": "sts2_env/relics/common.py:HappyFlower",
+        "notes": "Run-wide public turn-cycle witness required."
+      },
+      "PEN_NIB": {
+        "status": "reviewed_conditional",
+        "required": [
+          "relic.identity",
+          "relic.count",
+          "counter.pen_nib_attack_phase",
+          "build.settled_card_resolution"
+        ],
+        "source": "sts2_env/relics/uncommon.py:PenNib",
+        "notes": "Run-wide public Attack count and a settled decision boundary required; private _is_active is excluded.",
+        "required_values": {
+          "build.settled_card_resolution": 1
+        }
+      }
+    },
+    "potion": {
+      "BlockPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "BloodPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "DexterityPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "EnergyPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "ExplosiveAmpoule": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "FirePotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "FlexPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "SpeedPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "StarPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "StrengthPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "SwiftPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "VulnerablePotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "WeakPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      },
+      "AttackPotion": {
+        "status": "reviewed_conditional",
+        "required": [
+          "potion.identity",
+          "potion.target",
+          "potion.usage",
+          "potion.slot_available",
+          "potion.occupied"
+        ],
+        "source": "sts2_env/potions/all.py and effects.py:named registration/effect",
+        "notes": "Identity is static effect semantics; generated options become public only after native presentation. Resulting buffs/choices/cards must pass their own profiles; no charges."
+      }
+    },
+    "power": {
+      "STRENGTH": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "DEXTERITY": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "VULNERABLE": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "WEAK": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "FRAIL": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "ARTIFACT": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "FLEX_POTION": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "SPEED_POTION": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "THORNS": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "MINION": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount"
+        ],
+        "source": "sts2_env/powers/common.py, turn_effects.py, damage_reactions.py or monster.py:named power",
+        "notes": "Visible amount only; native applier/skip_next_tick/ignore_next_instance are not serialized. No claim of complete Markov state."
+      },
+      "SLOW": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount",
+          "counter.slow_display_percent"
+        ],
+        "source": "sts2_env/powers/remaining_b.py or remaining_c.py:named power",
+        "notes": "Public counter witness required; no direct private-field extraction."
+      },
+      "JUGGLING": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount",
+          "counter.juggling_attacks_this_turn"
+        ],
+        "source": "sts2_env/powers/remaining_b.py or remaining_c.py:named power",
+        "notes": "Public counter witness required; no direct private-field extraction."
+      },
+      "RINGING": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount",
+          "counter.ringing_card_starts_this_turn"
+        ],
+        "source": "sts2_env/powers/remaining_b.py or remaining_c.py:named power",
+        "notes": "Public counter witness required; no direct private-field extraction."
+      },
+      "ILLUSION": {
+        "status": "reviewed_conditional",
+        "required": [
+          "power.identity",
+          "power.amount",
+          "enemy.phase"
+        ],
+        "source": "sts2_env/powers/monster.py:IllusionPower",
+        "notes": "Only visible current revival state; no follow_up_state_id or AI state. Unavailable phase blocks support."
+      }
+    }
+  },
+  "signature": {
+    "components": [
+      "card_tokens",
+      "card_values",
+      "card_valid",
+      "card_keyword_ids",
+      "card_tag_ids",
+      "card_modifier_ids",
+      "card_modifier_values",
+      "card_modifier_valid",
+      "card_parameter_ids",
+      "card_parameter_values",
+      "card_parameter_valid"
+    ],
+    "rule": "Construct keys from exact unscaled public descriptors before tokenization/scaling/float32 rounding: canonical public names, every value and validity, modifier amount, keyword/tag and named effect parameter. Never merge by ID/upgrade alone, float32 equality, OOV equality, native instance_id, object address or concealed order.",
+    "unrepresented": "Different visible effects with equal represented signatures are unsupported. Public copy provenance affecting permanence but not represented is unsupported."
+  },
+  "draw_rule": "Admit no hidden draw identity, descriptor, row key, size contribution or metadata. A complete publicly known unordered multiset may be admitted; otherwise only already-public total draw size and independently public ledger summaries are available.",
+  "ordering": {
+    "card": "Canonical identity plus complete public signature; no row order from native draw arrays.",
+    "relic": "Canonical public identity plus complete public readiness/counter signature; no merging different instance state.",
+    "hand": "Native displayed slot order.",
+    "candidate": "Exactly displayed prompt order; row i maps to action i+1. If native option order is not the visible order, unsupported.",
+    "enemy": "Native displayed enemy slot order.",
+    "potion": "Inventory slot index, preserving holes.",
+    "power": "Per public owner, canonical power name; no hidden status entries."
+  },
+  "unknown_semantics": "PAD=0, OOV=1, NONE=2. A known identity does not imply mechanic support. OOV public objects retain OOV for inspectability but make support unsupported; no silent canonical-name collapse.",
+  "unsupported": [
+    "Private RNG/seeds, future choices/outcomes, ordered concealed draws and AI state identifiers/transition graphs.",
+    "Unreviewed public card/effect/modifier/relic/power mechanics, including Momentum/Vigorous readiness until individually mapped.",
+    "Arbitrary vars(), effect_vars/combat_vars reflection, private trigger flags or speculative effective-cost hook execution.",
+    "Partial draw-identity disclosure admitted as a complete multiset; native-only counter values without approved public evidence.",
+    "Extra characters' or Act 2/3 mechanics not in the reviewed profiles; identity vocabulary membership is not coverage.",
+    "Mid-resolution/interrupted public records missing a required source; public per-copy provenance or transformations absent from the signature.",
+    "Multiplayer/ally ownership, orbs, summons/pets and strategic room/reward/shop/event decisions are not certified by this single-player combat contract."
+  ],
+  "protocol": {
+    "isolated": "PPO owns ordinary combat, potion actions and every native combat pending choice in both arms.",
+    "full_run": "Strategic controller and declared rule-owned native choices stay fixed; a later explicit inference bridge must declare ownership per decision.",
+    "support": "Same catalog, source criteria, limits and failure accounting in M0/M1; no outcome-dependent filtering.",
+    "provenance": "No learning/seed allocation in this milestone. Preserve native same-manager progression, resources, RNG, replay evidence and frozen baselines; no reset/reconstruction authorization."
+  },
+  "reserved_interfaces": {
+    "personal_value_model": {
+      "enabled": false
+    },
+    "community_statistics": {
+      "enabled": false
+    }
+  },
+  "limits": {
+    "card_rows": 256,
+    "hand": 10,
+    "enemies": 5,
+    "intents": 3,
+    "potions": 9,
+    "candidates": 114,
+    "relic_rows": 64,
+    "powers_per_owner": 32,
+    "modifiers_per_card": 4,
+    "parameters_per_card": 8,
+    "keywords_per_card": 8,
+    "tags_per_card": 8,
+    "counters_per_power": 4,
+    "counters_per_relic": 4
+  },
+  "card_roles": {
+    "hand": "For playable non-X costs require exact public effective energy/star values; X or unplayable costs use flags and invalid numeric placeholders, not negative sentinels.",
+    "other": "Candidate/deck/pile effective costs may be unavailable when no current public cost exists. Printed baseline and current public costs are distinct.",
+    "completeness": "A missing descriptor component is unavailable, not empty. Every actually displayed modifier/effect must be represented. Required missing public components block state eligibility."
+  },
+  "whole_state_gate": "Complete public hand and enemy roster, relic/potion inventories, and status lists for every present owner are required for supported learning states. Incomplete inventory/roster emits no entries; incomplete public status views may retain only individually public entries for inspection, but never certify absence or eligibility. Padding owners keep known=0."
+}

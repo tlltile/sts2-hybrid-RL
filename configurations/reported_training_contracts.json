@@ -1,0 +1,93 @@
+{
+  "scope": "Reporting contract only; no executable origin schedule or fresh training authorization",
+  "card": {
+    "ppo": {
+      "clip_range": 0.2,
+      "entropy_coefficient": 0.01,
+      "epochs": 4,
+      "gae_lambda": 1.0,
+      "gamma": 1.0,
+      "gradient_cap": 0.5,
+      "learning_rate": 0.0003,
+      "max_card_transitions": 4096,
+      "minibatch_size": 64,
+      "runs_per_rollout": 64,
+      "target_kl": 0.03,
+      "value_coefficient": 0.5
+    },
+    "reward": {
+      "boss_clear": 1,
+      "death": -1,
+      "gae_lambda": 1.0,
+      "gamma": 1.0,
+      "intermediate": 0,
+      "timeout": -1,
+      "unsupported": null
+    },
+    "observation_actions": {
+      "actions": 17,
+      "candidate_slots": 16,
+      "features": 2810,
+      "schema": "public-card-selection-1",
+      "skip": 16
+    },
+    "budget": {
+      "checkpoints": 15,
+      "development_eval_runs": 2176,
+      "max_combat_turns": 200,
+      "max_native_decisions_per_run": 2000,
+      "passes_per_root": 16,
+      "runs_per_rollout": 64,
+      "training_runs": 6144,
+      "unique_development_eval_origins": 128,
+      "unique_training_origins": 128,
+      "updates_per_root": 32
+    }
+  },
+  "compact": {
+    "budget": 200704,
+    "ppo": {
+      "batch_size": 256,
+      "clip_range": 0.2,
+      "clip_range_vf": null,
+      "ent_coef": 0.01,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "learning_rate": 0.0003,
+      "max_grad_norm": 0.5,
+      "n_envs": 4,
+      "n_epochs": 10,
+      "n_steps": 512,
+      "normalize_advantage": true,
+      "target_kl": null,
+      "vf_coef": 0.5
+    },
+    "task": {
+      "actions": 115,
+      "activation": "Tanh",
+      "build": 57,
+      "build_initialization": "zero first-layer columns",
+      "build_version": "compact-native-recipes-v1",
+      "fidelity_repairs": [
+        "combat-deck-isolation-v1",
+        "native-victory-healing-v1"
+      ],
+      "observation_shape": [
+        482
+      ],
+      "optimizer": "fresh Adam",
+      "policy_hidden": {
+        "pi": [
+          256,
+          256
+        ],
+        "vf": [
+          256,
+          256
+        ]
+      },
+      "tactical": 425,
+      "task_version": "ironclad-a0-controlled-compact-v1"
+    }
+  }
+}

@@ -1,0 +1,900 @@
+{
+  "schema": "combat-build-aware-v1",
+  "contract_revision": 2,
+  "status": "provisional contract; runtime disabled pending source/vocabulary review",
+  "runtime_enabled": false,
+  "dtype": "float32",
+  "legacy_size": 217,
+  "action_schema": "run-prefix-115-v1",
+  "action_size": 115,
+  "legacy_contract": {
+    "interface": "RunNativeCombatEnv incoming observation, shape (217,), float32",
+    "upstream": "np.clip(encode_observation(combat), -1.0, 10.0).astype(np.float32)",
+    "copy": "copy incoming values byte-for-byte; never recompute or rescale"
+  },
+  "visibility": {
+    "order": [
+      "public_projection",
+      "row_creation",
+      "aggregation",
+      "ordering",
+      "capacity_checks",
+      "diagnostics"
+    ],
+    "noninterference": "Equal public projections must produce equal vectors, support decisions and all schema metadata. Never inspect hidden values to form keys, counts or diagnostics.",
+    "draw_policy": "No draw identity rows unless the entire identity/modifier multiset is publicly known; otherwise use only public draw total from legacy and set draw_multiset_known=0."
+  },
+  "identity_encoding": {
+    "kind": "fixed_binary",
+    "width": 14,
+    "code_bits": 12,
+    "bit_order": "least-significant first",
+    "layout": [
+      "unknown",
+      "none",
+      "code_bit_0..11"
+    ],
+    "registered_codes": [
+      1,
+      4095
+    ],
+    "padding": "all zero",
+    "unknown": "unknown=1; all other bits zero",
+    "none": "none=1; all other bits zero",
+    "assignment": "explicit per-namespace canonical-name-to-code table; no hashing, enum ordinals, runtime allocation or scalar IDs",
+    "namespaces": [
+      "card",
+      "monster",
+      "relic",
+      "potion"
+    ],
+    "tables_status": "not populated; must be sealed before encoder development",
+    "revision_policy": "append unused codes without changing existing codes; pin tables/hash; overflow needs a new schema"
+  },
+  "categories": {
+    "card_type": [
+      "UNKNOWN",
+      "NONE",
+      "ATTACK",
+      "SKILL",
+      "POWER",
+      "STATUS",
+      "CURSE",
+      "QUEST"
+    ],
+    "card_target": [
+      "UNKNOWN",
+      "NONE",
+      "SELF",
+      "ANY_ENEMY",
+      "ALL_ENEMIES",
+      "RANDOM_ENEMY",
+      "ANY_ALLY",
+      "ALL_ALLIES"
+    ],
+    "potion_target": [
+      "UNKNOWN",
+      "NONE",
+      "SELF",
+      "ANY_ENEMY",
+      "ALL_ENEMIES",
+      "ANY_PLAYER"
+    ],
+    "pile": [
+      "UNKNOWN",
+      "NONE",
+      "DRAW",
+      "HAND",
+      "DISCARD",
+      "EXHAUST",
+      "PLAY",
+      "DECK"
+    ],
+    "choice_mode": [
+      "UNKNOWN",
+      "NONE",
+      "SINGLE",
+      "MULTI"
+    ],
+    "purpose": [
+      "UNKNOWN",
+      "NONE",
+      "upgrade",
+      "remove",
+      "discard",
+      "exhaust",
+      "transform",
+      "duplicate",
+      "enchant",
+      "obtain",
+      "other"
+    ],
+    "intent": [
+      "UNKNOWN",
+      "NONE",
+      "ATTACK",
+      "MULTI_ATTACK",
+      "DEFEND",
+      "BUFF",
+      "DEBUFF",
+      "DEBUFF_STRONG",
+      "SLEEP",
+      "SUMMON",
+      "ESCAPE",
+      "STATUS_CARD",
+      "STUN",
+      "HEAL",
+      "DEATH_BLOW",
+      "CARD_DEBUFF"
+    ],
+    "enchantment": [
+      "UNKNOWN",
+      "NONE",
+      "Sharp",
+      "Nimble"
+    ],
+    "encounter": [
+      "UNKNOWN",
+      "NONE",
+      "HALLWAY",
+      "ELITE",
+      "BOSS"
+    ],
+    "act": [
+      "UNKNOWN",
+      "NONE",
+      "ACT1",
+      "ACT2",
+      "ACT3"
+    ]
+  },
+  "numeric_profiles": {
+    "hp": {
+      "scale": 100,
+      "signed": false,
+      "unit": "HP"
+    },
+    "cost": {
+      "scale": 5,
+      "signed": false,
+      "unit": "energy or stars"
+    },
+    "damage_block": {
+      "scale": 50,
+      "signed": false,
+      "unit": "displayed points"
+    },
+    "modifier_points": {
+      "scale": 50,
+      "signed": true,
+      "unit": "delta points versus unmodified catalog card at same upgrade"
+    },
+    "modifier_cost": {
+      "scale": 5,
+      "signed": true,
+      "unit": "permanent delta energy or stars versus catalog"
+    },
+    "amount": {
+      "scale": 10,
+      "signed": false,
+      "unit": "enchantment stacks"
+    },
+    "count": {
+      "scale": 20,
+      "signed": false,
+      "unit": "cards or relic instances"
+    },
+    "choice_count": {
+      "scale": 114,
+      "signed": false,
+      "unit": "selections"
+    },
+    "floor": {
+      "scale": 50,
+      "signed": false,
+      "unit": "floor"
+    },
+    "stacks_signed": {
+      "scale": 10,
+      "signed": true,
+      "unit": "power stacks"
+    },
+    "stacks": {
+      "scale": 10,
+      "signed": false,
+      "unit": "power stacks"
+    }
+  },
+  "numeric_contract": {
+    "formula": "x / (scale + abs(x))",
+    "range": "(-1,1); no clipping, running statistics or outcome-fitted scales",
+    "optional": "[transformed_value, valid]; unavailable=[0,0], known zero=[0,1]",
+    "required": "one transformed value; missing or nonfinite is unsupported",
+    "signed": "negative inputs allowed only for signed profiles; costs use separate X/unplayable flags, never negative cost sentinels",
+    "boolean": "one 0/1 value; optional public booleans use [value,valid]"
+  },
+  "capacities": {
+    "enemies": 5,
+    "intents_per_enemy": 3,
+    "hand": 10,
+    "candidates": 114,
+    "deck_rows": 64,
+    "relic_rows": 32,
+    "potions": 9
+  },
+  "templates": {
+    "modifier": [
+      {
+        "name": "damage_delta",
+        "encoding": "numeric",
+        "profile": "modifier_points",
+        "optional": false
+      },
+      {
+        "name": "block_delta",
+        "encoding": "numeric",
+        "profile": "modifier_points",
+        "optional": false
+      },
+      {
+        "name": "permanent_energy_delta",
+        "encoding": "numeric",
+        "profile": "modifier_cost",
+        "optional": false
+      },
+      {
+        "name": "permanent_star_delta",
+        "encoding": "numeric",
+        "profile": "modifier_cost",
+        "optional": false
+      },
+      {
+        "name": "enchantment",
+        "encoding": "one_hot",
+        "category": "enchantment"
+      },
+      {
+        "name": "enchantment_amount",
+        "encoding": "numeric",
+        "profile": "amount",
+        "optional": false
+      }
+    ],
+    "card": [
+      {
+        "name": "present",
+        "encoding": "boolean"
+      },
+      {
+        "name": "card_id",
+        "encoding": "identity",
+        "namespace": "card"
+      },
+      {
+        "name": "upgraded",
+        "encoding": "boolean"
+      },
+      {
+        "name": "card_type",
+        "encoding": "one_hot",
+        "category": "card_type"
+      },
+      {
+        "name": "target_mode",
+        "encoding": "one_hot",
+        "category": "card_target"
+      },
+      {
+        "name": "printed_energy_cost",
+        "encoding": "numeric",
+        "profile": "cost",
+        "optional": false
+      },
+      {
+        "name": "printed_star_cost",
+        "encoding": "numeric",
+        "profile": "cost",
+        "optional": false
+      },
+      {
+        "name": "effective_energy_cost",
+        "encoding": "numeric",
+        "profile": "cost",
+        "optional": true
+      },
+      {
+        "name": "effective_star_cost",
+        "encoding": "numeric",
+        "profile": "cost",
+        "optional": true
+      },
+      {
+        "name": "x_energy",
+        "encoding": "boolean"
+      },
+      {
+        "name": "x_star",
+        "encoding": "boolean"
+      },
+      {
+        "name": "unplayable",
+        "encoding": "boolean"
+      },
+      {
+        "name": "displayed_damage",
+        "encoding": "numeric",
+        "profile": "damage_block",
+        "optional": true
+      },
+      {
+        "name": "displayed_block",
+        "encoding": "numeric",
+        "profile": "damage_block",
+        "optional": true
+      },
+      {
+        "template": "modifier"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "name": "legacy",
+      "size": 217,
+      "offset": 0
+    },
+    {
+      "name": "tactical",
+      "groups": [
+        {
+          "name": "player",
+          "rows": 1,
+          "fields": [
+            {
+              "name": "current_hp",
+              "encoding": "numeric",
+              "profile": "hp",
+              "optional": false
+            },
+            {
+              "name": "max_hp",
+              "encoding": "numeric",
+              "profile": "hp",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "name": "enemies",
+          "rows": 5,
+          "fields": [
+            {
+              "name": "present",
+              "encoding": "boolean"
+            },
+            {
+              "name": "monster_id",
+              "encoding": "identity",
+              "namespace": "monster"
+            },
+            {
+              "name": "current_hp",
+              "encoding": "numeric",
+              "profile": "hp",
+              "optional": false
+            },
+            {
+              "name": "max_hp",
+              "encoding": "numeric",
+              "profile": "hp",
+              "optional": false
+            },
+            {
+              "name": "intent0",
+              "encoding": "one_hot",
+              "category": "intent"
+            },
+            {
+              "name": "intent1",
+              "encoding": "one_hot",
+              "category": "intent"
+            },
+            {
+              "name": "intent2",
+              "encoding": "one_hot",
+              "category": "intent"
+            }
+          ]
+        }
+      ],
+      "offset": 217,
+      "size": 327
+    },
+    {
+      "name": "choice_selection",
+      "groups": [
+        {
+          "name": "header",
+          "rows": 1,
+          "fields": [
+            {
+              "name": "active",
+              "encoding": "boolean"
+            },
+            {
+              "name": "mode",
+              "encoding": "one_hot",
+              "category": "choice_mode"
+            },
+            {
+              "name": "purpose",
+              "encoding": "one_hot",
+              "category": "purpose"
+            },
+            {
+              "name": "minimum",
+              "encoding": "numeric",
+              "profile": "choice_count",
+              "optional": false
+            },
+            {
+              "name": "maximum",
+              "encoding": "numeric",
+              "profile": "choice_count",
+              "optional": false
+            },
+            {
+              "name": "allow_skip",
+              "encoding": "boolean"
+            },
+            {
+              "name": "can_confirm",
+              "encoding": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "candidates",
+          "rows": 114,
+          "fields": [
+            {
+              "template": "card"
+            },
+            {
+              "name": "source_pile",
+              "encoding": "one_hot",
+              "category": "pile"
+            },
+            {
+              "name": "selected",
+              "encoding": "boolean"
+            },
+            {
+              "name": "toggle_eligible",
+              "encoding": "boolean"
+            }
+          ]
+        }
+      ],
+      "offset": 544,
+      "size": 7316
+    },
+    {
+      "name": "deck",
+      "groups": [
+        {
+          "name": "header",
+          "rows": 1,
+          "fields": [
+            {
+              "name": "persistent_deck_known",
+              "encoding": "boolean"
+            },
+            {
+              "name": "discard_multiset_known",
+              "encoding": "boolean"
+            },
+            {
+              "name": "exhaust_multiset_known",
+              "encoding": "boolean"
+            },
+            {
+              "name": "draw_multiset_known",
+              "encoding": "boolean"
+            }
+          ]
+        },
+        {
+          "name": "multiset",
+          "rows": 64,
+          "fields": [
+            {
+              "name": "present",
+              "encoding": "boolean"
+            },
+            {
+              "name": "card_id",
+              "encoding": "identity",
+              "namespace": "card"
+            },
+            {
+              "name": "upgraded",
+              "encoding": "boolean"
+            },
+            {
+              "template": "modifier"
+            },
+            {
+              "name": "persistent_count",
+              "encoding": "numeric",
+              "profile": "count",
+              "optional": false
+            },
+            {
+              "name": "discard_count",
+              "encoding": "numeric",
+              "profile": "count",
+              "optional": false
+            },
+            {
+              "name": "exhaust_count",
+              "encoding": "numeric",
+              "profile": "count",
+              "optional": false
+            },
+            {
+              "name": "public_draw_count",
+              "encoding": "numeric",
+              "profile": "count",
+              "optional": false
+            }
+          ]
+        }
+      ],
+      "offset": 7860,
+      "size": 1860
+    },
+    {
+      "name": "hand",
+      "groups": [
+        {
+          "name": "cards",
+          "rows": 10,
+          "fields": [
+            {
+              "template": "card"
+            }
+          ]
+        }
+      ],
+      "offset": 9720,
+      "size": 540
+    },
+    {
+      "name": "relics",
+      "groups": [
+        {
+          "name": "inventory",
+          "rows": 32,
+          "fields": [
+            {
+              "name": "present",
+              "encoding": "boolean"
+            },
+            {
+              "name": "relic_id",
+              "encoding": "identity",
+              "namespace": "relic"
+            },
+            {
+              "name": "count",
+              "encoding": "numeric",
+              "profile": "count",
+              "optional": false
+            }
+          ]
+        }
+      ],
+      "offset": 10260,
+      "size": 512
+    },
+    {
+      "name": "potions",
+      "groups": [
+        {
+          "name": "slots",
+          "rows": 9,
+          "fields": [
+            {
+              "name": "slot_available",
+              "encoding": "boolean"
+            },
+            {
+              "name": "occupied",
+              "encoding": "boolean"
+            },
+            {
+              "name": "potion_id",
+              "encoding": "identity",
+              "namespace": "potion"
+            },
+            {
+              "name": "target_mode",
+              "encoding": "one_hot",
+              "category": "potion_target"
+            }
+          ]
+        }
+      ],
+      "offset": 10772,
+      "size": 198
+    },
+    {
+      "name": "build_context",
+      "groups": [
+        {
+          "name": "header",
+          "rows": 1,
+          "fields": [
+            {
+              "name": "act",
+              "encoding": "one_hot",
+              "category": "act"
+            },
+            {
+              "name": "floor",
+              "encoding": "numeric",
+              "profile": "floor",
+              "optional": true
+            },
+            {
+              "name": "encounter_kind",
+              "encoding": "one_hot",
+              "category": "encounter"
+            }
+          ]
+        },
+        {
+          "name": "strength",
+          "rows": 6,
+          "fields": [
+            {
+              "name": "amount",
+              "encoding": "numeric",
+              "profile": "stacks_signed",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "dexterity",
+          "rows": 6,
+          "fields": [
+            {
+              "name": "amount",
+              "encoding": "numeric",
+              "profile": "stacks_signed",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "vulnerable",
+          "rows": 6,
+          "fields": [
+            {
+              "name": "amount",
+              "encoding": "numeric",
+              "profile": "stacks",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "weak",
+          "rows": 6,
+          "fields": [
+            {
+              "name": "amount",
+              "encoding": "numeric",
+              "profile": "stacks",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "frail",
+          "rows": 6,
+          "fields": [
+            {
+              "name": "amount",
+              "encoding": "numeric",
+              "profile": "stacks",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "artifact",
+          "rows": 6,
+          "fields": [
+            {
+              "name": "amount",
+              "encoding": "numeric",
+              "profile": "stacks",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "relic_enabled",
+          "rows": 32,
+          "fields": [
+            {
+              "name": "enabled",
+              "encoding": "optional_boolean"
+            }
+          ]
+        },
+        {
+          "name": "relic_is_used_up",
+          "rows": 32,
+          "fields": [
+            {
+              "name": "is_used_up",
+              "encoding": "optional_boolean"
+            }
+          ]
+        }
+      ],
+      "offset": 10970,
+      "size": 212
+    }
+  ],
+  "modifier_contract": {
+    "signature": [
+      "upgrade",
+      "damage_delta",
+      "block_delta",
+      "permanent_energy_delta",
+      "permanent_star_delta",
+      "enchantment",
+      "enchantment_amount"
+    ],
+    "sources": "Only public card text/stats and public enchantment labels/amounts; compare with sealed static catalog at same upgrade; never reflect effect_vars/combat_vars",
+    "supported": "NONE, Sharp or Nimble, at most one enchantment; additive public damage/block/permanent-cost deltas with unchanged other effects/keywords",
+    "unsupported": [
+      "multiple enchantments",
+      "any affliction",
+      "unrepresented public effect parameter, keyword, upgrade level beyond boolean, or per-card readiness",
+      "same signature but different public effects"
+    ],
+    "aggregation": "canonical card name plus complete public signature; never merge differing signatures"
+  },
+  "public_state_allowlist": [
+    {
+      "key": "STRENGTH",
+      "owners": [
+        "player",
+        "enemy"
+      ],
+      "slots": 6,
+      "source": "Creature.powers[PowerId.STRENGTH].amount after public status projection",
+      "unit": "stacks",
+      "profile": "stacks_signed",
+      "visibility": "only publicly displayed power amount",
+      "absence": "known zero only with complete public status list; otherwise invalid",
+      "capacity": "one player then five native enemy slots; padding enemy slots all zero"
+    },
+    {
+      "key": "DEXTERITY",
+      "owners": [
+        "player",
+        "enemy"
+      ],
+      "slots": 6,
+      "source": "Creature.powers[PowerId.DEXTERITY].amount after public status projection",
+      "unit": "stacks",
+      "profile": "stacks_signed",
+      "visibility": "only publicly displayed power amount",
+      "absence": "known zero only with complete public status list; otherwise invalid",
+      "capacity": "one player then five native enemy slots; padding enemy slots all zero"
+    },
+    {
+      "key": "VULNERABLE",
+      "owners": [
+        "player",
+        "enemy"
+      ],
+      "slots": 6,
+      "source": "Creature.powers[PowerId.VULNERABLE].amount after public status projection",
+      "unit": "stacks",
+      "profile": "stacks",
+      "visibility": "only publicly displayed power amount",
+      "absence": "known zero only with complete public status list; otherwise invalid",
+      "capacity": "one player then five native enemy slots; padding enemy slots all zero"
+    },
+    {
+      "key": "WEAK",
+      "owners": [
+        "player",
+        "enemy"
+      ],
+      "slots": 6,
+      "source": "Creature.powers[PowerId.WEAK].amount after public status projection",
+      "unit": "stacks",
+      "profile": "stacks",
+      "visibility": "only publicly displayed power amount",
+      "absence": "known zero only with complete public status list; otherwise invalid",
+      "capacity": "one player then five native enemy slots; padding enemy slots all zero"
+    },
+    {
+      "key": "FRAIL",
+      "owners": [
+        "player",
+        "enemy"
+      ],
+      "slots": 6,
+      "source": "Creature.powers[PowerId.FRAIL].amount after public status projection",
+      "unit": "stacks",
+      "profile": "stacks",
+      "visibility": "only publicly displayed power amount",
+      "absence": "known zero only with complete public status list; otherwise invalid",
+      "capacity": "one player then five native enemy slots; padding enemy slots all zero"
+    },
+    {
+      "key": "ARTIFACT",
+      "owners": [
+        "player",
+        "enemy"
+      ],
+      "slots": 6,
+      "source": "Creature.powers[PowerId.ARTIFACT].amount after public status projection",
+      "unit": "stacks",
+      "profile": "stacks",
+      "visibility": "only publicly displayed power amount",
+      "absence": "known zero only with complete public status list; otherwise invalid",
+      "capacity": "one player then five native enemy slots; padding enemy slots all zero"
+    },
+    {
+      "key": "enabled",
+      "owners": [
+        "relic"
+      ],
+      "slots": 32,
+      "source": "RelicInstance.enabled mapped only from publicly displayed readiness",
+      "unit": "boolean",
+      "visibility": "explicit visible state or sealed static always-enabled/never-used rule; native object access alone is insufficient",
+      "absence": "invalid for present relic without a public mapping; padding rows zero",
+      "capacity": "one per canonical relic row; duplicate same-ID relics with differing state unsupported"
+    },
+    {
+      "key": "is_used_up",
+      "owners": [
+        "relic"
+      ],
+      "slots": 32,
+      "source": "RelicInstance.is_used_up mapped only from publicly displayed readiness",
+      "unit": "boolean",
+      "visibility": "explicit visible state or sealed static always-enabled/never-used rule; native object access alone is insufficient",
+      "absence": "invalid for present relic without a public mapping; padding rows zero",
+      "capacity": "one per canonical relic row; duplicate same-ID relics with differing state unsupported"
+    }
+  ],
+  "unsupported_policy": "No truncation, silent omission or inventory/action mutation. After public projection, return schema error with no normal observation on capacity/required-field/unsupported-public-mechanic failure. Optional unavailable fields remain invalid. All diagnostics use public facts only; no hidden key, hidden count, seed, RNG or future state.",
+  "reserved_interfaces": {
+    "personal_value_model": {
+      "enabled": false,
+      "observation_dimensions": 0,
+      "inputs": [],
+      "outputs": []
+    },
+    "community_statistics": {
+      "enabled": false,
+      "observation_dimensions": 0,
+      "inputs": [],
+      "outputs": []
+    }
+  },
+  "proposed_observation_size": 11182
+}

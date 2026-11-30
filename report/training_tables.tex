@@ -1,0 +1,26 @@
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\captionof{table}{Phase~7G training diagnostics by root. Arrows compare the first and last eight-update blocks. Full update-level records are supplied without smoothing.}
+\label{tab:trainingdiag}
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+Metric &Root 1 &Root 2 &Root 3\\
+\midrule
+Episode return, first $\to$ last 8 & -0.91406 $\to$ -0.87109 & -0.92969 $\to$ -0.89453 & -0.93359 $\to$ -0.85156 \\
+Policy loss, first $\to$ last 8 & -0.001866 $\to$ -0.003809 & -0.000855 $\to$ -0.002452 & -0.001503 $\to$ -0.002749 \\
+Critic MSE, first $\to$ last 8 & 0.30946 $\to$ 0.23126 & 0.28650 $\to$ 0.18271 & 0.28774 $\to$ 0.27332 \\
+Entropy (nats), first $\to$ last 8 & 1.38488 $\to$ 1.16510 & 1.38537 $\to$ 1.23610 & 1.38397 $\to$ 1.14216 \\
+Mean approximate KL & 0.000730 & 0.000640 & 0.000622 \\
+Largest update-mean KL & 0.002597 & 0.002535 & 0.002748 \\
+Median pre-update EV & 0.004634 & 0.004025 & 0.005315 \\
+Undefined EV updates & 0 & 3 & 0 \\
+Skip share, first $\to$ last 8 & 25.42 $\to$ 8.23\% & 24.08 $\to$ 6.09\% & 25.83 $\to$ 15.30\% \\
+All-training Skip / decisions & 2,229/12,461 & 1,741/12,383 & 2,840/12,445 \\
+Training clears / episodes & 108/2,048 & 86/2,048 & 113/2,048 \\
+Optimizer steps & 856 & 840 & 848 \\
+KL early stops & 0 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{center}

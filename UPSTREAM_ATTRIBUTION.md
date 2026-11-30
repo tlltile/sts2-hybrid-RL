@@ -1,8 +1,15 @@
-# Upstream attribution
+# Upstream attribution and access boundaries
 
-The cached simulator origin is [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), revision `5d874e855ae1d0550d5c30416fadd7dbb0d133b7`. The cached tree has no verified upstream license grant. Slay the Spire 2 is the work of Mega Crit. The historical simulator reference is game v0.107.1.
+Upstream simulator: [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent).
+Retained cached base: 5d874e855ae1d0550d5c30416fadd7dbb0d133b7.
+The base is established by retained source provenance and local Git objects; it is not a claim about the remote's current head. Slay the Spire 2 belongs to Mega Crit.
 
-`frozen_source.json` records SHA-256 for every copied source path and classifies it against the cached upstream tree as upstream, modified upstream, or local addition. The main source is copied byte-for-byte from the Phase 7H source snapshot. Changes from upstream include the native Act 1 and reward interfaces, simulator corrections and training configuration. Local additions include Card PPO and its encoder and decision boundary, Arm D control, experiment scripts, and the submission launch and analysis entry points. `docs/CARDS_REFERENCE.md` is a required supplemental input copied from the retained checkout. Its hash is recorded separately from the archived Phase 7H source.
+This complete staged source includes inherited and modified upstream Python simulator infrastructure. Project additions include hybrid adapters and Arm D strategy, Card PPO representations/model/complete-episode collector and credit accounting, controlled combat/compact/diversity protocols, diagnostics and statistical analysis. Existing SB3-contrib implements Combat/Compact MaskablePPO; PyTorch supplies tensor/optimization facilities. No PPO invention or global architecture novelty is claimed.
 
-Gymnasium, Stable-Baselines3, sb3-contrib, NumPy and PyTorch are external dependencies. This candidate does not vendor their distributions. Preserve their applicable notices if a dependency distribution is bundled later.
+The student reports upstream academic/research-use permission and TA acceptance of academic use with attribution. The available retained records do **not** establish a verified blanket grant for public redistribution of the full upstream-derived source, game-derived schemas/reference data or weights. No legal conclusion or new blanket license is made. This remains a complete **local review candidate**, with a publication hold.
 
+Each included file has lineage and rights status in [the source inventory](SOURCE_INCLUSION_MANIFEST.md). “Project-added path” describes checkout lineage, not exclusive legal authorship. Schemas and effect implementations can contain game identities or derived semantics regardless of path lineage.
+
+Excluded from the proposed repository are decompiled C#, DLL/PCK/game assets, full research outputs and private ledgers. The external reference inventory is hashes/filenames, not a bundled reference corpus. Weights and the required reference Markdown are segregated in the instructor-access area, with separate access decisions required. Do not upload the parent staging directory.
+
+Frozen report sources/styles preserve their original notices. Third-party dependency notices apply independently. A future license for student-authored code must explicitly exclude third-party and game-derived material unless permission supports it.

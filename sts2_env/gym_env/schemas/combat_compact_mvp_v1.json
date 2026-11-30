@@ -1,0 +1,40 @@
+{
+  "schema": "combat-compact-mvp-v1",
+  "task": "ironclad-a0-controlled-compact-v1",
+  "vocabulary_revision": 1,
+  "dtype": "float32",
+  "actions": 115,
+  "dimensions": {"redacted_layout": 217, "header": 8, "hand": [10, 15], "enemies": [5, 10], "T": 425, "B": 57, "total": 482},
+  "header_fields": ["hp/100", "max_hp/100", "turn/20", "shrink_present", "intents_known", "draw_count_known", "effective_costs_known", "maximum_energy_known"],
+  "hand_fields": ["present", "identity_onehot[8]", "upgraded", "draw/5", "vulnerable/5", "hits/5", "uses_current_block", "effective_cost_known"],
+  "enemy_fields": ["present", "identity_onehot[7]", "hp/100", "max_hp/100"],
+  "build_zones": ["persistent", "discard", "exhaust"],
+  "build_zone_fields": ["known", "count/20", "oov_count/20", "identity_then_upgrade_histogram[16]/20"],
+  "redactions": ["all hand ordinal IDs", "draw count", "all enemy intent slots"],
+  "unknown": "zero placeholder plus known=0 for intentionally unavailable channels; padding has present=0; unknown identities/mechanics fail closed in BOTH arms",
+  "scaling": "217-layout populated fields retain historical divisors and clip[-1,10]; appended fields use fixed divisors, no clipping or running normalization; signed power amounts retain sign",
+  "capacities": {"persistent": 32, "public_combat_zone": 2048, "hand": 10, "enemies": 5, "potions": 0, "candidates": 0},
+  "cards": [
+    {"id":"STRIKE_IRONCLAD", "type":"ATTACK", "target":"ANY_ENEMY", "cost":[1,1], "damage":[6,9], "block":[0,0], "draw":[0,0], "vulnerable":[0,0], "hits":1, "block_damage":0, "keywords":[]},
+    {"id":"DEFEND_IRONCLAD", "type":"SKILL", "target":"SELF", "cost":[1,1], "damage":[0,0], "block":[5,8], "draw":[0,0], "vulnerable":[0,0], "hits":0, "block_damage":0, "keywords":[]},
+    {"id":"BASH", "type":"ATTACK", "target":"ANY_ENEMY", "cost":[2,2], "damage":[8,10], "block":[0,0], "draw":[0,0], "vulnerable":[2,3], "hits":1, "block_damage":0, "keywords":[]},
+    {"id":"POMMEL_STRIKE", "type":"ATTACK", "target":"ANY_ENEMY", "cost":[1,1], "damage":[9,10], "block":[0,0], "draw":[1,2], "vulnerable":[0,0], "hits":1, "block_damage":0, "keywords":[]},
+    {"id":"SHRUG_IT_OFF", "type":"SKILL", "target":"SELF", "cost":[1,1], "damage":[0,0], "block":[8,11], "draw":[1,1], "vulnerable":[0,0], "hits":0, "block_damage":0, "keywords":[]},
+    {"id":"TWIN_STRIKE", "type":"ATTACK", "target":"ANY_ENEMY", "cost":[1,1], "damage":[5,7], "block":[0,0], "draw":[0,0], "vulnerable":[0,0], "hits":2, "block_damage":0, "keywords":[]},
+    {"id":"BODY_SLAM", "type":"ATTACK", "target":"ANY_ENEMY", "cost":[1,0], "damage":[0,0], "block":[0,0], "draw":[0,0], "vulnerable":[0,0], "hits":1, "block_damage":1, "keywords":[]},
+    {"id":"SLIMED", "type":"STATUS", "target":"NONE", "cost":[1,1], "damage":[0,0], "block":[0,0], "draw":[1,1], "vulnerable":[0,0], "hits":0, "block_damage":0, "keywords":["exhaust"]}
+  ],
+  "enemies": ["SHRINKER_BEETLE", "FUZZY_WURM_CRAWLER", "NIBBIT", "LEAF_SLIME_S", "TWIG_SLIME_S", "LEAF_SLIME_M", "TWIG_SLIME_M"],
+  "player_powers": ["STRENGTH", "DEXTERITY", "VULNERABLE", "WEAK", "FRAIL", "ARTIFACT", "SHRINK"],
+  "enemy_powers": ["VULNERABLE", "STRENGTH"],
+  "relics": ["BURNING_BLOOD"],
+  "visibility_sources": {
+    "cards": "native persistent inventory and visible hand/discard/exhaust/play faces; corresponding decompiled Models.Cards classes",
+    "powers": "reviewed native status icons and amount; Shrink presence only, never its duration/applier; no non-status bookkeeping payloads",
+    "enemies": "native public creature roster, HP/block and status icons; decompiled Models.Monsters weak encounters",
+    "maximum_energy": "base_max_energy=3; admitted Burning Blood and powers have no maximum-energy modifier",
+    "costs": "reviewed fixed native card faces; no admitted cost hook or cost modifier",
+    "intents": "unavailable, never read AI/current_move or infer from turn history",
+    "draw": "unavailable, never access native draw container, including its length"
+  }
+}
