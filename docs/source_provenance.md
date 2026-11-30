@@ -1,24 +1,17 @@
-# Source provenance and current inventory
+# Source Provenance and Research Contributions
 
-The [machine-readable inventory](../provenance/source_inventory.json) provides original source labels and SHA256s, lineage, direct dependencies, execution boundaries and derived publication bindings. The [export manifest](../EXPORT_MANIFEST.json) binds current file bytes; it excludes itself to avoid a self-hash cycle.
+The [source inventory](../provenance/source_inventory.json) records file-level source identities, hashes, dependencies, and historical path mappings. [`EXPORT_MANIFEST.json`](../EXPORT_MANIFEST.json) records the current repository file hashes.
 
-The simulator and RL algorithms remain intact; origin-diversity modules and saved statistics have been physically relocated with explicit import/path-only source edits. Original-source and source-allowlist records are historical lineage, not a claim of independent authorship or current file layout. Current documentation migrations, compatibility paths and new files are described by the inventory's physical_migration metadata and [repository map](repository_map.md).
+## Source and Contribution Boundaries
 
-## Contribution boundaries
+- **Upstream environment:** the Python-native simulator and core infrastructure originate from [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), using retained base commit `5d874e855ae1d0550d5c30416fadd7dbb0d133b7`.
+- **Learning libraries:** Combat/Compact PPO use established SB3-contrib MaskablePPO; the Card PPO implementation uses PyTorch.
+- **Project work:** hybrid agent integration and strategic dispatch, candidate-aware card selection, complete-episode credit assignment, diagnostic experiments, matched comparisons, and saved-outcome analysis.
 
-- Python-native simulator and infrastructure: inherited from [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), retained upstream base 5d874e855ae1d0550d5c30416fadd7dbb0d133b7.
-- Combat/Compact PPO optimizer: established SB3-contrib MaskablePPO.
-- Project extensions: hybrid interfaces and Arm D integration; candidate-aware Card PPO and complete-episode credit accounting; controlled experiments, diagnostics and paired analysis.
-- PyTorch supplies tensor and optimization facilities. No new PPO algorithm or global candidate-scoring novelty is claimed.
+See [upstream attribution](../UPSTREAM_ATTRIBUTION.md) and the [architecture guide](architecture.md) for details.
 
-See [full upstream attribution](../UPSTREAM_ATTRIBUTION.md). No blanket license is applied over inherited or game-derived material.
+## Provenance and Reproduction
 
-## Historical fields versus current publication
+The relocated origin-diversity modules and statistics files retain source identity and migration records. [`provenance/path_migration.json`](../provenance/path_migration.json) and the [repository map](repository_map.md) document original-to-current paths and preservation checks.
 
-Original source hashes, protocol labels, original access assessments and prior delivery records are preserved as history. They are not current publication-status instructions. Separately retained checkpoints/reference corpora do not become publicly available merely because source code is published.
-
-The detailed generated Markdown per-file table was redundant with the JSON inventory and is no longer duplicated. Source hashes were preserved there. The redundant preparation receipt remains accessible in Git history; current technical scope is in [validation](validation.md).
-
-See [external inputs](external_inputs.md) and [environment](environment.md) for genuine runtime limitations.
-
-The original source allowlist retains historical research paths. It is not the current membership list: EXPORT_MANIFEST.json and current inventory keys identify the physical tree. The immutable historical statistics manifest and source hash fields are retained separately from active current-path bindings.
+Historical source hashes and experiment identifiers remain traceable, while the current export manifest binds the published file contents. See [validation](validation.md) for integrity checks and [reproducibility](reproducibility.md) for available research inputs.
