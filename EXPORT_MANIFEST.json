@@ -25,8 +25,8 @@
       "sha256": "6ded674b89becbd8ecd7d70688a5f6547a4d56efb42870cbfc84350b323bd971"
     },
     "docs/architecture.md": {
-      "bytes": 2746,
-      "sha256": "ecc0c1ab53b83be47ec2a0f4bba5ec7c220160460a78f1dced9ab62c6c66f859"
+      "bytes": 2856,
+      "sha256": "687898d0b0c949b8811f42c6f08d8402cf209291082a8f3008b8401284694420"
     },
     "docs/checkpoints.md": {
       "bytes": 1810,
@@ -53,8 +53,8 @@
       "sha256": "678e8e1431f270957b20851f9cfee63aee717f54f6604810e350eb468e91e40c"
     },
     "docs/repository_map.md": {
-      "bytes": 6826,
-      "sha256": "3498d5f13073dec137a11ac0ed6f374d0c5ede5827d84d0b94c14bf15d6d20cd"
+      "bytes": 6968,
+      "sha256": "11dca2b7ccba712a95baeeba5e919dfe718ef162cdbf280f24b216a8c14f1763"
     },
     "docs/reproducibility.md": {
       "bytes": 4490,
