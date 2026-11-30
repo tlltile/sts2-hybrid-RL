@@ -1,4 +1,4 @@
-# Experiment index
+# Experimental Studies and Evidence
 
 All paths below are repository-relative. The stable saved-statistics command for every row is:
 
@@ -14,7 +14,7 @@ It reads retained outcomes only. Implementations and historical configurations a
 | Independent card assessment: paired improvement over Fixed/Uniform? | [case collector](../sts2_env/gym_env/card_training_evaluation.py), [assessment orchestration](../scripts/card_reliability.py) | Predefined three roots, update 32; reported contracts; historical role contracts remain in source | [arm outcomes](../reproducibility/saved_statistics/data/phase7h_arms.csv), [paired tests](../reproducibility/saved_statistics/data/phase7h_paired.csv), [anonymous vectors](../reproducibility/saved_statistics/data/phase7h_clear_vectors.json), [conditional estimates](../reproducibility/saved_statistics/data/phase7h_root_mean_sensitivity.csv) | Main 4.3; Supplement C/D |
 | Origin diversity: does broader exposure change opened-development performance at equal budget? | [semantic interface](../experiments/origin_diversity/), canonical [contracts](../experiments/origin_diversity/contracts.py), [training](../experiments/origin_diversity/training.py), [recovery](../experiments/origin_diversity/recovery.py), [evaluation](../experiments/origin_diversity/evaluation.py) | Source-bound Sparse64/Sparse128 contracts; original owner/protocol inputs not public | [root metrics](../reproducibility/saved_statistics/data/phase8_root_metrics.csv), [conditions](../reproducibility/saved_statistics/data/phase8_condition_metrics.csv), [paired update 32](../reproducibility/saved_statistics/data/phase8_update32_paired.csv), [joint histogram](../reproducibility/saved_statistics/data/phase8_joint_histogram.json) | Main 4.4; Supplement C |
 
-## Interpretation and historical aliases
+## Interpretation and Evidence Identifiers
 
 HP findings are localized reused-validation gains, not demonstrated independent transfer. Compact M0/M1 equality does not establish feature irrelevance. Card and diversity findings remain inconclusive. Training diagnostics are adaptation evidence, not held-out performance or convergence.
 
