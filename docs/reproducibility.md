@@ -26,21 +26,14 @@ reproducibility/saved_statistics/artifact_manifest.json pins the exact 20 export
 
 run_agent.py and card_reference_cache.py are retained launch/reference helpers. They are not Quick Start commands in this package. In particular, run_agent.py --verify-models loads policies and was **not executed**.
 
-Live execution requires all of the following:
-
-1. The four final sanitized weights at the paths in models.json.
-2. The exact required docs/CARDS_REFERENCE.md bytes and the hash-pinned 579-record reference corpus or qualified local cache. Raw C# files and generated cache are excluded.
-3. The matching Python/platform/runtime from [ENVIRONMENT](environment.md).
-4. Applicable upstream/game-data/weights permission for the intended access scope.
-5. A separately authorized runtime check on an allowed development case; no reopened final panel.
-6. For non-default developer cases, the withheld development allowlist and corresponding authorization. No private allocation ledger is published here.
+Live execution requires the four checkpoints listed in [`models.json`](../models.json), the matching `docs/CARDS_REFERENCE.md` and reference corpus/cache, and a compatible runtime from [environment](environment.md). Some historical protocols also require experiment-specific manifests and evaluation inputs that are not included here.
 
 The launcher retains native endpoint and source checks. Its exported source pins and strategy-config raw-byte hash were rebound after LF-only normalization; original pins are documented. Policy tensors, model archives and algorithms were not changed. Inference equivalence of these derived bytes is not asserted without a runtime check.
 
 ## Historical Training and Experiment Provenance
 
-Training entry points and orchestration exist under scripts/ and experiments/origin_diversity/. They still require original per-study manifests, role ledgers, reference inputs, checkpoints/optimizer state and fresh authorized protocols. Consumed original manifests and protected/opened panels are not new-training recipes. The inference source snapshot does not establish exact historical rerun equivalence.
+Training entry points and orchestration exist under `scripts/` and `experiments/origin_diversity/`. Exact historical reruns require the original experiment manifests, reference inputs, model and optimizer states, and evaluation protocol records. The source repository alone does not reconstruct those runs.
 
-Saved-statistics validation performs no training, gameplay, evaluation, replay, policy loading or origin allocation. The [withheld-content register](external_inputs.md) describes missing access prerequisites.
+Saved-statistics validation performs no training, gameplay, evaluation, replay, policy loading or origin allocation. [External inputs](external_inputs.md) describes the additional runtime resources.
 
 Active diversity source is under experiments/origin_diversity/ and statistics under reproducibility/saved_statistics/. [Migration verification](repository_map.md) independently compares source and data with the original Git baseline. Original sealed source hashes are not rebound. Historical continuations require their original checkout and artifacts, including exact line-ending-sensitive native source pins. Current CLI help/import checks do not validate those unavailable run prerequisites.
