@@ -41,8 +41,8 @@
       "sha256": "f5fdbeb2ee8d853de63604c49cf071cfcd25cd7a0071746c88eceacee44a1bb9"
     },
     "docs/experiments.md": {
-      "bytes": 4473,
-      "sha256": "d0d61a2fd13666874e30a5b03d69cf49755d620ee390c39cb9539c1640ee0002"
+      "bytes": 4492,
+      "sha256": "e97baf09d1857a1bec0c04f40d49575c3b009876131e3d976d489dfefffeb52b"
     },
     "docs/external_inputs.md": {
       "bytes": 1916,
@@ -69,8 +69,8 @@
       "sha256": "09065847ef87c5e02c04143211bb272d479776014cb9d5f3f7168ae8e0ba565f"
     },
     "docs/validation.md": {
-      "bytes": 2195,
-      "sha256": "8d5a6b59caf63804dc6eb86b5fc7164efc7a647f638ce4cdd2dd9fada9e2e3e9"
+      "bytes": 3151,
+      "sha256": "6bc82c288dc24eb9d6a3a4ab4cd028c6378035fcf3cc069101d65ac04f6f797c"
     },
     "experiments/__init__.py": {
       "bytes": 71,
