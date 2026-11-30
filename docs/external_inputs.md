@@ -1,27 +1,25 @@
-# Excluded and access-dependent content
+# External Inputs and Public Research Materials
 
-The public repository contains source code, the frozen report and selected statistics evidence. The following materials are not bundled.
+This repository includes the Python-native simulator and research implementation, finalized report PDFs, experimental summaries, and selected saved-outcome evidence. Some inputs needed for live agent execution or exact historical experiment replay are not distributed.
 
-## External execution prerequisites
+## Additional Inputs for Agent Execution
 
-- Four final sanitized checkpoints: Combat V1 and all three Card update-32 roots. No best policy is selected. See [checkpoint interfaces](checkpoints.md).
-- Exact game-derived docs/CARDS_REFERENCE.md and the matching reference corpus or qualified cache.
-- Original source bindings and development allowlists required by some historical workflows.
-- The original Revision 3 source/evidence ZIP, whose case extracts and provenance contain origin identifiers and workstation paths.
+- **Trained policies:** Four sanitized final checkpoints—Combat V1 and the three predefined Card PPO update-32 roots—are recorded in [`models.json`](../models.json) but are not included. See [checkpoint interfaces](checkpoints.md).
+- **Game reference data:** The exact game-derived `docs/CARDS_REFERENCE.md` and matching reference corpus (or a compatible verified cache) are required for the frozen simulator workflows. These data are not bundled.
+- **Historical experiment state:** Certain training, evaluation, admission, and recovery workflows require original source bindings, development allowlists, origin/role assignments, RNG records, and protocol-specific artifacts that are not provided in this repository.
 
-These materials remain separate from the public repository. Their availability and applicable access conditions must be established separately. Their absence limits live execution, not inspection of published source.
+The public source and saved-statistics workflows remain inspectable without these materials. Their absence prevents claiming a verified fresh-install agent run or exact historical training reproduction. Applicable rights and access requirements for third-party game data and model artifacts must be respected.
 
-## Excluded content
+## Materials Not Distributed
 
-- Raw decompiled C#, DLL/PCK/game assets and C# bridge projects.
-- Credentials, environments, caches, temporary files and raw research output trees.
-- Private training/evaluation origin, role and RNG ledgers, complete case journals and unnecessary checkpoint histories.
-- Generated game-derived reference caches.
+The repository does not include raw decompiled C# sources, DLL/PCK or other game assets, or C# bridge build projects. Credentials, local environments, generated caches, raw experiment output trees, complete case journals, internal origin/role/RNG ledgers, and intermediate optimizer/checkpoint histories are also excluded.
 
-Historical evidence remains intact. Matching external references are required for faithful native execution.
+Some historical research archives contained source-case identifiers, workstation paths, or additional raw evidence. Public reporting instead uses selected, documented aggregate results and anonymized outcome data; those historical archives are not prerequisites for reading the published report.
 
-## Public reporting subset
+## Published Evidence and Provenance
 
-The frozen report retains its original course contact and illustrative origin examples. Public statistics use anonymous aligned outcomes, aggregate tables and all-root update metrics; raw origin allocations and final journals are not required.
+The published statistics preserve aligned anonymous outcomes, aggregate comparisons, and diagnostics for all three Card PPO roots. The [training update table](../reporting/training_updates.csv) excludes its original source-locator column while retaining the numeric observations; the corresponding provenance record documents that transformation.
 
-The training_updates.csv export omits only its original source-locator column. Original SHA256 and transformation remain recorded. Game identities and mechanics are credited in [upstream attribution](../UPSTREAM_ATTRIBUTION.md). No blanket license over third-party material is added.
+Current publication file identities are recorded in [`EXPORT_MANIFEST.json`](../EXPORT_MANIFEST.json), while [source provenance](source_provenance.md) retains original source identities and relevant historical transformations. See [reproducibility](reproducibility.md) for supported analyses and execution limits.
+
+The upstream simulator and game-related contributions are acknowledged in [upstream attribution](../UPSTREAM_ATTRIBUTION.md). Publication of this source repository does not grant a blanket license to separately owned game assets or other third-party materials.
