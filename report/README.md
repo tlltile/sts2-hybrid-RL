@@ -1,23 +1,22 @@
-# Final report and supplementary materials
+# Report and supplementary appendix
 
-## Final Report: primary course submission
+| Document | Role | Pages |
+|---|---|---|
+| [Final Report](EE6885_Final_Report.pdf) | Primary course report | 5 |
+| [Supplementary Appendix](EE6885_Supplementary_Appendix.pdf) | Supporting methodology, diagnostics, evidence, behavior and reproducibility (A-E) | 2 |
 
-[EE6885_Final_Report.pdf](EE6885_Final_Report.pdf) is the finalized Overleaf export supplied for this delivery. It has **five pages total**, in double-column ICML format. The main narrative ends with Conclusion on page 5; References and Member Contributions follow naturally on that page. No supplementary appendices are embedded.
+The main report is preserved byte-for-byte. References and Member Contributions follow Conclusion naturally on page 5; it contains no embedded supplementary appendices. The separate appendix and its [supplied LaTeX](source/EE6885_Supplementary_Appendix.tex) are exact copies of the finalized files.
 
-SHA256:
+## SHA256
 
-    fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994
+- Final Report: fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994
+- Supplementary Appendix: 71699acee429f61d50fb6849ebef4ddd8ff7b98d06c14d38d3a466e57896239e
+- Supplementary LaTeX: 8478f78ff464b887d4bf0e273decf45606f3069134a6d1776e051bbabec195bc
 
-Research results, statistical qualifications and attribution remain consistent with the frozen study. This delivery updates the report archive without editing the manuscript.
+## Source and evidence
 
-## Supplementary Appendix: pending
+[Source code](../sts2_env/), [reproduction instructions](../docs/reproducibility.md) and [results](../docs/results.md) are available independently of the PDFs.
 
-The final condensed supplementary PDF has not been identified in the supplied delivery. No older eight-page appendix is presented as its replacement. The report's Supplementary Appendix A-E references refer to supporting details whose condensed PDF is still pending.
+The retained main.tex and supplementary.tex, bibliography, styles, tables and figures are historical Revision 3 artifacts, not the exact editable source of the finalized Overleaf report or condensed appendix. They remain unchanged. The appendix's standalone supplied source is under source/ to avoid replacing historical files.
 
-## Source and reproducibility materials
-
-[Repository source code](../sts2_env/), [saved-statistics instructions](../REPRODUCIBILITY.md) and [results](../RESULTS.md) remain available independently of the report PDF.
-
-The retained [main.tex](main.tex), [supplementary.tex](supplementary.tex), bibliography, styles, tables and figures are historical Revision 3 source artifacts, preserved unchanged. They are not represented as the exact editable source of the final Overleaf export. The original full evidence ZIP is not bundled because it contains origin-linked extracts and workstation provenance paths.
-
-Overleaf is the authoritative editable manuscript source. GitHub is the public research repository and report archive. CourseWorks remains the intended formal report submission destination, subject to assignment instructions. This repository update does not update or verify the Overleaf cloud project or submit to CourseWorks.
+Overleaf remains the editable manuscript source. GitHub archives code, evidence and report deliveries. CourseWorks remains the intended formal submission destination, subject to assignment instructions.

@@ -1,0 +1,119 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[margin=0.78in,top=0.83in,bottom=0.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,hyperref}
+\usepackage{titlesec}
+\setlength{\columnsep}{0.24in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.3pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries\normalsize}{\thesubsection}{.5em}{}
+\renewcommand{\thesection}{\Alph{section}}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\begin{document}
+\twocolumn[{\begin{center}\Large\bfseries Supplementary Appendix\\[4pt]
+\normalsize Reinforcement Learning for Combat and Card Selection in Slay the Spire 2\\[3pt]
+\small Tongxuan Li --- Columbia University, ELEN E6885, Fall 2026\\[3pt]
+\footnotesize Companion to the five-page Final Report; supplementary analyses are not separate trials.\\[-1pt]
+\rule{\textwidth}{0.4pt}\end{center}\vspace{3pt}}]
+\section{Detailed PPO Methodology}
+\textbf{Scope.} Ironclad, Ascension 0, Act 1 in a frozen Python-native simulator. The hybrid routes combat to frozen Combat V1 PPO, eligible ordinary post-combat card rewards to candidate-aware Card PPO, and remaining map/rest/shop/event decisions to fixed strategy Arm D. Card decisions may span many native simulator steps. Combat and strategy stay fixed for Card PPO comparisons.
+
+\begin{table}[h]\centering\scriptsize
+\caption{Interfaces are distinct; identical action counts do not imply checkpoint compatibility.}
+\begin{tabularx}{\columnwidth}{@{}lrrX@{}}\toprule
+Policy & Obs. & Actions & Main content\\\midrule
+Combat V1 &217&115&Resources, hand/piles, enemies and intents\\
+Compact M0/M1 &482&115&425 tactical + 57 build features (zeroed in M0)\\
+Card PPO &2810&17&10 run + $583\!\times\!3$ deck + $297\!\times\!3$ relic + $16\!\times\!10$ offers; 16 slots + Skip\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{Card actor--critic.} The 36,453-parameter PyTorch model has card/relic/type/rarity embeddings of widths 16/8/4/3. An 82-input context MLP uses two 64-unit Tanh layers. A shared $93\to64\to1$ candidate scorer produces slot-aligned logits. Skip uses $93\to32\to1$ and the critic $93\to64\to1$, both conditioned on context and mean-pooled present offers. Invalid actions receive masked logits; zero-initialized final actor/Skip layers give uniform initial legal probabilities. This is a game-specific architecture, not claimed architectural novelty.
+
+\begin{table}[h]\centering\scriptsize
+\caption{Verified training configurations.}
+\begin{tabularx}{\columnwidth}{@{}lXX@{}}\toprule
+Parameter & Combat V1 / Compact & Card PPO\\\midrule
+Implementation & MaskablePPO (SB3) & PyTorch PPO\\
+Budget & V1: 100,352 initial + 100,352 HP; Compact: 200,704 decisions & 2,048 episodes; 32 updates\\
+Collection & 4 workers, 512 steps each & 64 full episodes/update; cap 4,096 transitions\\
+Epochs / minibatch & 10 / 256 & 4 / 64\\
+LR; clip & $3\times10^{-4}$; .2 & $3\times10^{-4}$; .2\\
+$\gamma/\lambda$ & .99/.95 & 1/1\\
+Value / entropy coef. & .5/.01 & .5/.01\\
+Gradient norm cap & .5 & .5\\
+Approx-KL stop & None & .03 per minibatch\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{Endpoints and credit.} Combat gives $+1$ for verified win and $-1$ for task loss/limits, zero otherwise. Card PPO gives $+1$ for genuine boss clear, $-1$ for supported terminal failure, zero until termination; no HP, floor, card-pick or Skip shaping. With $\gamma=\lambda=1$ and no bootstrap, every card action in a supported completed run receives its terminal Monte Carlo return; advantages are rollout normalized. Longer runs contribute more action terms. Unsupported/infrastructure outcomes abort the collection attempt, preserving partial evidence rather than converting it to loss or silently dropping/replacing a case. The hard transition cap also stops collection.
+
+\section{Training Diagnostics}
+Phase 7G comprises three independent scratch roots, each with 128 distinct origins repeated 16 times (2,048 complete episodes) over 32 PPO updates. These are repeated-origin training observations, \emph{not} held-out trials.
+
+\begin{table}[h]\centering\scriptsize
+\caption{First vs. last eight-update block, unless noted. All predefined roots retained.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Metric & Root 1 & Root 2 & Root 3\\\midrule
+Return (first) & $-.9141$ & $-.9297$ & $-.9336$\\
+Return (last) & $-.8711$ & $-.8945$ & $-.8516$\\
+Entropy (first) &1.3849&1.3854&1.3840\\
+Entropy (last) &1.1651&1.2361&1.1422\\
+Skip first $\to$ last (\%) &25.42$\to$8.23&24.08$\to$6.09&25.83$\to$15.30\\
+Median pre-update EV &.00463&.00403&.00532\\
+Mean approx. KL &.000730&.000640&.000622\\
+Training clears / 2048 &108&86&113\\
+Optimizer steps &856&840&848\\\bottomrule
+\end{tabular}\end{table}
+
+All roots recorded parameter updates; entropy/Skip changes indicate behavior adaptation but do not prove convergence. Zero recorded KL early stops do not show policy improvement. Root 2 pre-update explained variance was undefined on three constant-target updates (4, 6, 30), not zero. Final independent-panel critic EV for roots 1--3 was $+.005746,-.021925,+.005270$; corresponding MSE was $.352054,.059438,.309946$ and target variance $.339680,.057588,.309986$. Root 2's lower MSE coincides with much smaller target variance, not established better value discrimination. Weak critic EV is descriptive, not an identified cause of poor performance. Full adaptation figure appears in the main report.
+
+\section{Additional Experimental Evidence}
+\textbf{Matched HP continuation.} Three matched continuation pairs share an HP80 ancestor. The repeated 20-origin $\times$ 16-encounter $\times$ three-HP validation grid yields 960 cases/arm/root. Mean win rates were HP80 control 85.49\% vs mixed HP 89.51\% (gain +4.03 percentage points). Paired changes at HP80/60/40 were +.62/+1.77/+9.69 pp, but Overgrowth Crawlers at HP40 regressed $-11.67$ pp. This is reused hallway evidence, not independent natural-run efficacy.
+
+\textbf{Compact M0/M1 ceiling.} The eight-origin $\times$ six-build $\times$ four-weak-encounter panel has 192 variants per arm/root. Across three matched roots, both final models won 192/192 per root; Uniform legal random won 189/192. Initialization already reached 191/192 and 192/192 for roots 1--2, limiting sensitivity. This does not establish equivalence or irrelevance of build context.
+
+\textbf{Independent Card PPO.} Five frozen arms evaluated the same 100 compatible origins: PPO roots 1--3 cleared 10, 2, 8; Fixed and Uniform each cleared 4. All 500 runs completed (28 clears, 472 deaths). Two-sided exact paired McNemar tests were Holm-adjusted over six predefined contrasts:
+\begin{table}[h]\centering\scriptsize
+\caption{Card PPO versus controls: discordant wins/losses and exact paired tests.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Contrast & PPO-only / control-only & Exact $p$ & Holm $p$\\\midrule
+R1--Fixed &9/3&.1460&.7300\\
+R1--Uniform &8/2&.1094&.6562\\
+R2--Fixed &0/2&.5000&1.0000\\
+R2--Uniform &1/3&.6250&1.0000\\
+R3--Fixed &6/2&.2891&1.0000\\
+R3--Uniform &6/2&.2891&1.0000\\\bottomrule
+\end{tabular}\end{table}
+
+No adjusted comparison is significant. Equal-root PPO mean minus either control is +2.67 pp. Retained conditional joint-origin bootstrap intervals are $[-1.33,+6.00]$ pp vs Fixed and $[-1.00,+6.00]$ pp vs Uniform; they condition on fitted learners and do not quantify new-root variation. Compatible origins were selected by an outcome-independent deterministic metadata search, not probability sampled from all seeds.
+
+\textbf{Origin-diversity ablation.} Sparse64 (64 origins$\times$32 repeats) and Sparse128 (128$\times$16) each use 2,048 episodes/learner. At update 32, three roots totaled 33/384 vs 27/384 clears; Sparse128--Sparse64 = $-1.56$ pp, conditional joint-origin 95\% interval $[-4.95,+1.82]$ pp. Discordant Sparse128-only/Sparse64-only counts are 9/5, 5/11, 6/10 (Holm $p=.8479,.6303,.8479$). This reuses opened development origins; origin diversity and repetition both change. No reliable diversity benefit is established.
+
+\section{Card Selection Behavior}
+All 3,078 final-panel card decisions had three legal card offers plus legal Skip. Behavior occurs in policy-dependent reached states, not paired counterfactual card choices.
+\begin{table}[h]\centering\scriptsize
+\caption{Final-panel card acquisition and Skip behavior.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Arm & Card picks & Skip / decisions & First-pick Skip\\\midrule
+PPO R1 &577&42/619 (6.79\%)&8/100\\
+PPO R2 &592&24/616 (3.90\%)&4/100\\
+PPO R3 &546&80/626 (12.78\%)&15/100\\
+Fixed &589&17/606 (2.81\%)&0/100\\
+Uniform &470&141/611 (23.08\%)&22/100\\\bottomrule
+\end{tabular}\end{table}
+
+Retained trajectories include failures without Skip, a clear with Skip, and an early Skip followed by failure. These do not identify causal effects of Skip or particular card choices: acquisition changes persistent decks, downstream combat differs, and full fatal-action/draw traces were not retained. No pick bonus, Skip penalty, or Skip compensation was used.
+
+\section{Reproducibility Scope and Attribution}
+\textbf{E.1 Statistics recovery. Public repository:} \url{https://github.com/tlltile/sts2-hybrid-RL}. The public saved-statistics utility \texttt{python -I -B tools/reproduce\_statistics.py} verifies retained inputs and recomputes relevant summaries without executing gameplay, loading policy weights, training, or accessing reserved origins. Companion checks are \texttt{tools/verify\_package.py} and \texttt{tools/static\_dependencies.py}. For source lineage, frozen configurations, evidence inclusion and known exclusions, see the repository's \texttt{REPRODUCIBILITY.md}, \texttt{RESULTS.md}, \texttt{CHECKPOINTS.md}, \texttt{SOURCE\_INCLUSION\_MANIFEST.md}, and \texttt{UPSTREAM\_ATTRIBUTION.md}.
+
+\textbf{E.2 Recovery boundary.} Saved-statistics recovery is not an independently verified fresh end-to-end simulator/training/inference run. The public repo does not contain all checkpoint binaries or exact external reference inputs. The cited historical protocols, evidence hashes and analysis limitations must be respected; neither public availability nor checksum verification proves current Steam fidelity.
+
+\textbf{E.3 Upstream attribution.} The inherited Python-native simulator and existing RL environment originate from \url{https://github.com/zhiyue/sts2-rl-agent}, with retained upstream base \texttt{5d874e855ae1} (25 Oct. 2026). Hybrid decision integration, the candidate-aware card learner, complete-episode accounting and controlled experiments are project extensions. Combat PPO uses SB3-contrib; the card learner uses PyTorch. The original author has been contacted by email regarding this academic work. Project extensions are not claims of simulator authorship or PPO algorithm novelty.
+
+\textbf{E.4 Scientific limits.} The studies cover the frozen simulator, Ironclad A0 Act 1 and their specified populations. Small clear counts, three roots, shared/repeated origins, sparse delayed reward, partial observations and fixed downstream policies limit precision and causal inference. Neither a card-policy advantage nor convergence, current Steam-game fidelity or Act 2/3 generalization has been established.
+\end{document}

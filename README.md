@@ -1,31 +1,8 @@
 # Slay the Spire 2 Hybrid RL Agent
 
-## Project Overview
+A modular reinforcement learning research project for Ironclad, Ascension 0, Act 1 in a frozen Python-native Slay the Spire 2 simulator. Genuine living boss defeat is the endpoint. The contribution is task-specific implementation, hybrid integration and controlled empirical analysis using established PPO methods.
 
-An ELEN E6885 research project implementing and evaluating a modular hybrid reinforcement learning agent in a frozen Python-native Slay the Spire 2 simulator. The study covers Ironclad, Ascension 0, Act 1, with genuine living boss defeat as the endpoint.
-
-## Architecture
-
-Frozen Combat V1 handles tactical combat (217 observation values, 115 masked actions). Candidate-aware Card PPO handles eligible ordinary single-pick Act 1 hallway/elite card rewards. Fixed Arm D handles route, rest, shop, event and other strategic decisions. Native simulator transitions connect these boundaries.
-
-Card PPO uses public run/deck/relic context, shared candidate scoring and a separate learned Skip decision. A transition can span multiple native actions. Complete-episode collection assigns terminal Monte Carlo targets with gamma=lambda=1. Compact M0/M1 use a separate 482-value representation and do not replace Combat V1. See [contracts](CONTRACTS.md).
-
-## Research Contributions
-
-- Modular integration with separate combat, card-reward and strategy responsibilities.
-- Task-specific Card PPO representation, PyTorch learner, complete-episode collection and terminal-credit accounting.
-- Controlled Combat PPO, HP continuation, Compact Combat and training-origin diversity experiments.
-- Independent paired evaluation, diagnostics and evidence-grounded analysis of inconclusive findings.
-
-Combat/Compact PPO use established SB3-contrib MaskablePPO. No new PPO optimization algorithm or proven architectural superiority is claimed.
-
-## Experimental Results
-
-Card PPO's three predefined roots cleared **10/100, 2/100 and 8/100** runs; Fixed and Uniform each cleared **4/100**. No statistically significant paired improvement remained after Holm correction. All roots are retained; no best root is selected.
-
-Mixed HP showed localized gains on reused hallway validation cases, with encounter regressions and no demonstrated independent Act 1 transfer. Compact M0/M1 reached a near-ceiling task; equal performance does not establish general irrelevance of build features. Card entropy and Skip frequencies changed, while critic explained variance remained near zero: adaptation, not convergence. See [results](RESULTS.md).
-
-## Reproducibility and Quick Start
+## Workflow A: reproduce saved statistics
 
 From the repository root with Python 3.12:
 
@@ -33,45 +10,55 @@ From the repository root with Python 3.12:
     python -I -B tools/verify_package.py
     python -I -B tools/static_dependencies.py
 
-These commands use only the standard library. No game, GPU, simulator installation or checkpoint is needed. Evidence integrity remains enabled.
+These standard-library commands verify evidence bytes, reconstruct supported statistics and inspect Python syntax/import paths. They do not run gameplay, load checkpoints or reproduce training. Conditional bootstrap estimates retained by this workflow are labeled explicitly; [reproducibility](docs/reproducibility.md) explains the optional NumPy recomputation.
 
-| Tier | Support |
+## Workflow B: understand and extend the agent
+
+Simulator transitions connect three decision owners:
+
+| Component | Implementation | Responsibility |
+|---|---|---|
+| Combat PPO V1 | [native combat adapter](sts2_env/gym_env/run_native_combat.py), [training](scripts/train_combat.py) | Frozen 217-value tactical policy; 115 masked actions |
+| Candidate-aware Card PPO | [model](sts2_env/gym_env/card_ppo_model.py), [collector/PPO](sts2_env/gym_env/card_ppo.py), [controller](sts2_env/gym_env/card_selection_controller.py) | Eligible ordinary Act 1 hallway/elite card rewards; shared candidate scoring and separate Skip |
+| Strategic controller | [Arm D](sts2_env/gym_env/state_aware_shop_event.py), [dispatch](sts2_env/gym_env/matched_strategy_evaluation_v2.py) | Route, rest, shop, event and other strategic choices |
+| Evaluation | [card case collection](sts2_env/gym_env/card_training_evaluation.py), [experiment index](docs/experiments.md) | Separate historical protocols and saved-result analysis |
+
+A card transition can cover many native decisions. Complete-episode collection gives terminal Monte Carlo targets with gamma=lambda=1. Compact Combat M0/M1 are separate 482-value experimental policies; they do not replace V1 in the hybrid.
+
+Start with [architecture and contracts](docs/architecture.md), then [experiment navigation](docs/experiments.md) and [extension guidance](docs/development.md). The descriptive [origin-diversity interface](experiments/origin_diversity/) returns the original, source-bound backend modules without duplicating their implementations.
+
+Source inspection and saved-statistics reproduction are supported. Fresh-install training/inference is **unverified**: public checkpoint binaries, exact external references and some historical protocol inputs are absent. See [environment](docs/environment.md), [checkpoint interfaces](docs/checkpoints.md) and [external inputs](docs/external_inputs.md). No live-agent quick start is claimed.
+
+## Research findings
+
+Card PPO's three predefined roots cleared **10/100, 2/100 and 8/100**; Fixed and Uniform each cleared **4/100**. No statistically significant paired improvement remained after Holm correction. All roots are retained; no best root is selected.
+
+Mixed HP produced localized improvements on reused hallway cases with regressions and no established independent Act 1 transfer. Compact M0/M1 reached a near-ceiling task. Card entropy/Skip changes support adaptation, not convergence; critic explained variance remained near zero. See [results](docs/results.md).
+
+## Reports
+
+- [Final Report](report/EE6885_Final_Report.pdf): primary course report, five pages including References and Member Contributions.
+- [Supplementary Appendix](report/EE6885_Supplementary_Appendix.pdf): two-page supporting document, Appendices A-E.
+- [Report source and archive notes](report/README.md).
+
+Overleaf is the editable manuscript source; GitHub archives research and report deliveries. CourseWorks remains the intended formal submission destination, subject to the assignment instructions.
+
+## Repository map
+
+| Directory | Purpose |
 |---|---|
-| 1: source inspection | Complete package, scripts, configurations and tests; static checks do not establish runtime compatibility. |
-| 2: saved statistics | Independently executable reconstruction; retained conditional estimates are explicitly labeled. |
-| 3: live inference/training | Unverified on a fresh installation; public weights and required external reference inputs are absent. |
-
-See [reproducibility](REPRODUCIBILITY.md), [environment](ENVIRONMENT.md), [checkpoints](CHECKPOINTS.md) and [validation](VALIDATION.md).
-
-## Project Structure
-
-| Path | Contents |
-|---|---|
-| [sts2_env/](sts2_env/) | Simulator infrastructure and project-specific RL/strategy integration |
-| [scripts/](scripts/), [phase8/](phase8/) | Training, experimental protocols and orchestration |
+| [sts2_env/](sts2_env/) | Inherited simulator and project-specific RL, observations, rewards and strategy |
+| [experiments/](experiments/) | Descriptive experiment navigation and semantic interfaces |
+| [scripts/](scripts/), [phase8/](phase8/) | Canonical research implementations and source-bound orchestration |
 | [configurations/](configurations/), [tests/](tests/) | Reporting contracts and source tests |
-| [tools/](tools/), [release/](release/), [reporting/](reporting/) | Non-gameplay reproduction and selected evidence |
-| [provenance/](provenance/) | Source lineage and publication inventory |
-| [report/](report/) | Frozen Revision 3 manuscript, figures and bibliography |
+| [tools/](tools/), [release/](release/), [reporting/](reporting/) | Stable reproduction commands and hash-pinned saved evidence |
+| [docs/](docs/) | Method, environment, reproduction and provenance guides |
+| [provenance/](provenance/), [report/](report/) | Source lineage, inventories and academic artifacts |
 
-See the [source inclusion guide](SOURCE_INCLUSION_MANIFEST.md).
+[Path mapping and retained identifiers](docs/repository_map.md) explain compatibility paths. Scientific evidence keeps its original protocol keys.
 
-## Final Report
+## Attribution and limitations
 
-The [Final Report](report/EE6885_Final_Report.pdf) is the primary course report: the finalized Overleaf PDF, with five pages total and no embedded appendices. The condensed Supplementary Appendix, containing supporting experimental details, is pending. Source code and saved-statistics reproduction are available elsewhere in this repository. See [report archive notes](report/README.md). Research results and conclusions remain frozen.
+The simulator originates from [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), whose stated purpose is research and education. I contacted the original author by email. Combat/Compact PPO use SB3-contrib MaskablePPO; Card PPO uses PyTorch. Thanks to Mega Crit and its community modding support. See the preserved [attribution and acknowledgments](UPSTREAM_ATTRIBUTION.md).
 
-Overleaf is the authoritative editable source; GitHub archives report deliveries. CourseWorks remains the intended formal submission destination, subject to the assignment instructions.
-
-The report builds on Sutton and Barto (2018), PPO, GAE, invalid-action masking, curriculum learning and Deep Sets. Full metadata is in the [bibliography](report/example_paper.bib). Shared scoring/pooling is conceptual background, not an exact Deep Sets implementation.
-
-## Upstream Attribution and Acknowledgments
-
-The simulator and environment originate from [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), whose stated purpose is research and education. I contacted the original author by email regarding this project's use and extensions. Combat PPO uses SB3-contrib; Card PPO uses PyTorch.
-
-Thanks to Mega Crit for Slay the Spire 2 and support for community modding, including [Steam Workshop](https://steamcommunity.com/workshop/about/?appid=2868840&l=english). See [attribution and acknowledgments](UPSTREAM_ATTRIBUTION.md).
-
-## Limitations
-
-Results concern the retained simulator/version scope, not verified fidelity to the current Steam release. Sparse delayed feedback, partial observation, repeated origins, three independent Card PPO roots and limited evaluation precision constrain interpretation. Fatal combat histories are incomplete. No controlled hyperparameter sweep, candidate-architecture ablation or causal effect of individual card/Skip choices was established.
-
-Saved-statistics reproduction is independent of gameplay. Checkpoints, external reference corpora and private origin ledgers are not bundled; fresh-install training/inference remains unverified. See [excluded content](WITHHELD_CONTENT.md).
+Sparse delayed rewards, partial observation, repeated origins, only three Card PPO roots and limited evaluation precision constrain interpretation. Fatal combat histories are incomplete; no candidate-architecture ablation, controlled hyperparameter sweep or causal effect of individual card/Skip choices was established. Results concern the frozen simulator, not verified current Steam fidelity. No new PPO algorithm or architectural superiority is claimed. Research foundations and citations remain in the [report bibliography](report/example_paper.bib).
