@@ -1,6 +1,6 @@
 # Architecture and research contracts
 
-The dispatch structure has three owners: frozen Combat V1 for tactical combat, Card PPO for eligible ordinary encounter-generated single-pick Act 1 hallway/elite rewards, and fixed Arm D strategy for route/rest/shop/event/other choices. Native simulator transitions execute all actions. See [the unchanged architecture/report](../report/EE6885_Final_Report.pdf).
+The dispatch structure has three owners: frozen Combat V1 for tactical combat, Card PPO for eligible ordinary encounter-generated single-pick Act 1 hallway/elite rewards, and fixed Arm D strategy for route/rest/shop/event/other choices. Native simulator transitions execute all actions. See [Final Report](../report/EE6885_Final_Report.pdf).
 
 | Concern | Implementation |
 |---|---|
@@ -21,4 +21,4 @@ A card transition can include many native combat/strategy decisions before the n
 
 Masked actions ensure legality, not strategy or Markov sufficiency. The card observation is partial. Separate candidate scoring/Skip are task-specific adaptations using established ideas, not proven architectural superiority.
 
-[configurations/reported_training_contracts.json](../configurations/reported_training_contracts.json) is a reporting reduction, not an executable seed schedule or authorization for new training. Full experimental settings and limitations remain in Revision 3 Appendices A-E.
+[configurations/reported_training_contracts.json](../configurations/reported_training_contracts.json) is a reporting reduction, not an executable seed schedule or authorization for new training. The [reported training contracts](../configurations/reported_training_contracts.json) summarize the experimental configurations but do not provide an executable training schedule. Detailed methodology, experimental settings, and limitations are documented in the [Final Report](../report/EE6885_Final_Report.pdf) and [Supplementary Appendix](../report/EE6885_Supplementary_Appendix.pdf).
