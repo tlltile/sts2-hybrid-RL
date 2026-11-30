@@ -13,7 +13,25 @@ Historical source mappings and integrity records are retained to support traceab
 | scripts | Research entry points and original version-specific protocol helpers |
 | docs, report, reporting, tests, tools | Guides, academic artifacts, diagnostics, tests and stable checks |
 
-## Complete physical path mapping
+## Independent preservation verification
+
+[Migration records](../provenance/path_migration.json) pin the baseline commit, original/current SHA256s and reversible source-layout edits for all 29 moved files. Exact moves preserve bytes. Edited modules differ only by import/module/source-path references and launcher root depth.
+
+    python -I -B tools/verify_migration.py --git-baseline
+
+This independently compares restored originals with actual Git objects from baseline 12c0ee4c597eac1ec87d229ccdd2824f9f691480. Regenerated inventory hashes alone are not the preservation proof. Package integrity also runs file-only migration checks.
+
+## Historical execution contracts remain strict
+
+Original source hashes, owner ledgers, sealed manifests and checkpoint formats are not rewritten. Historical checks do not automatically accept migrated code or remapped hashes. Replaying an original sealed run requires its original Git checkout and external artifacts; current source is not a newly authorized continuation of those runs.
+
+Exact restrictions include development_reuse.Authority.assert_live/authorize_plan source bindings; recovery_state authenticated_child_metadata/authenticate_parent bindings and fixed parent hashes; event_admission.EventCatalog.load original catalog/G1/owner hashes; combat_admission.CombatAuthority._verify_source_runtime immutable native source pins; and launcher snapshot membership/hash checks. These checks still fail closed.
+
+A baseline normalization issue is explicit: the combat guard pins CRLF versions of run_manager.py, combat.py and rng.py, while public copies use LF. Production pins are unchanged. The drift test proves public bytes are rejected and validates its nominal fixture only after checking immutable original hashes.
+
+The original statistics manifest remains exact at provenance/historical_statistics_manifest.json. Its current-path counterpart is reproducibility/saved_statistics/artifact_manifest.json; saved data and result computation are unchanged.
+
+## Historical Source Mapping
 
 | Original path | Current path | Preservation |
 |---|---|---|
@@ -50,21 +68,3 @@ Historical source mappings and integrity records are retained to support traceab
 The former lazy alias initializer was removed; the relocated package now contains the real modules. Imports, module CLI strings, launcher repository-root discovery, source-path references in new protocol construction, test imports/fixtures and package discovery use current locations.
 
 Evidence file basenames and JSON/CSV/statistical keys retain scientific identifiers. No phase-named directories remain. Earlier phase5/S2D/S2F test/script names and protocol constants distinguish different historical runs.
-
-## Independent preservation verification
-
-[Migration records](../provenance/path_migration.json) pin the baseline commit, original/current SHA256s and reversible source-layout edits for all 29 moved files. Exact moves preserve bytes. Edited modules differ only by import/module/source-path references and launcher root depth.
-
-    python -I -B tools/verify_migration.py --git-baseline
-
-This independently compares restored originals with actual Git objects from baseline 12c0ee4c597eac1ec87d229ccdd2824f9f691480. Regenerated inventory hashes alone are not the preservation proof. Package integrity also runs file-only migration checks.
-
-## Historical execution contracts remain strict
-
-Original source hashes, owner ledgers, sealed manifests and checkpoint formats are not rewritten. Historical checks do not automatically accept migrated code or remapped hashes. Replaying an original sealed run requires its original Git checkout and external artifacts; current source is not a newly authorized continuation of those runs.
-
-Exact restrictions include development_reuse.Authority.assert_live/authorize_plan source bindings; recovery_state authenticated_child_metadata/authenticate_parent bindings and fixed parent hashes; event_admission.EventCatalog.load original catalog/G1/owner hashes; combat_admission.CombatAuthority._verify_source_runtime immutable native source pins; and launcher snapshot membership/hash checks. These checks still fail closed.
-
-A baseline normalization issue is explicit: the combat guard pins CRLF versions of run_manager.py, combat.py and rng.py, while public copies use LF. Production pins are unchanged. The drift test proves public bytes are rejected and validates its nominal fixture only after checking immutable original hashes.
-
-The original statistics manifest remains exact at provenance/historical_statistics_manifest.json. Its current-path counterpart is reproducibility/saved_statistics/artifact_manifest.json; saved data and result computation are unchanged.
