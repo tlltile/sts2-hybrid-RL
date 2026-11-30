@@ -1,6 +1,10 @@
 # Frozen results and recovery
 
-Revision 3 is authoritative. No experiment, policy inference, evaluation or model selection was conducted to prepare this package.
+# Experimental Results
+
+This document summarizes the experimental findings of the Slay the Spire 2 Hybrid RL Agent, including combat policy training, card-selection learning, independent evaluations, and controlled ablation studies.
+
+All reported results were obtained using the frozen Python-native simulator and are documented in the [Final Report](../report/EE6885_Final_Report.pdf) and [Supplementary Appendix](../report/EE6885_Supplementary_Appendix.pdf). The accompanying statistics tools allow readers to reproduce supported analyses from the preserved experimental evidence.
 
 | Study | Retained result | Scope |
 |---|---|---|
