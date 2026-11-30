@@ -57,16 +57,16 @@
       "sha256": "11dca2b7ccba712a95baeeba5e919dfe718ef162cdbf280f24b216a8c14f1763"
     },
     "docs/reproducibility.md": {
-      "bytes": 4906,
-      "sha256": "ebb9f0e3178f1884d65c6918562683420293d3b38c38ea0450457fc58f288046"
+      "bytes": 4436,
+      "sha256": "4186268d230c9097d9ac83a179fc1b0b6ac3f51effdb1b4215c43412efb1efcf"
     },
     "docs/results.md": {
-      "bytes": 2894,
-      "sha256": "db46563e1ed196772d4265b33ec7d7579d5029d14f9750d45246d4c80adc7ee6"
+      "bytes": 2734,
+      "sha256": "a64f9a6b71b2d56c498b82b06c415aa2691974aee9fab4e2b4e69c945c7d53da"
     },
     "docs/source_provenance.md": {
-      "bytes": 2612,
-      "sha256": "09065847ef87c5e02c04143211bb272d479776014cb9d5f3f7168ae8e0ba565f"
+      "bytes": 1595,
+      "sha256": "0dcbc7f6a8caa2c2426ff13db987ff8f52488c1393dd3f4f47c2aafb8b4b574e"
     },
     "docs/validation.md": {
       "bytes": 3151,
@@ -129,8 +129,8 @@
       "sha256": "ecee86c6c79f53416939bc18c52b32da17dec5ea946768a9c5c28cf69b1af34d"
     },
     "models.json": {
-      "bytes": 2225,
-      "sha256": "1bc64c05d146ec788f8805e66e9cf62b03bcef8ba09387dce853a6b24e57dfe1"
+      "bytes": 2240,
+      "sha256": "b9ed694541eb3538e246ce85eca69047a6f2b7e6e0bd88fab17ef571cc6407da"
     },
     "provenance/historical_statistics_manifest.json": {
       "bytes": 3441,
@@ -149,16 +149,16 @@
       "sha256": "31020ba292db0db2e05b4bb0b729f8af9389a0f32c703e2645afe77bb8c55417"
     },
     "provenance/source_inventory.json": {
-      "bytes": 607673,
-      "sha256": "918357363468d66f614aaf46029d0619be93cee45a61ab69a46a5078cb53022f"
+      "bytes": 530228,
+      "sha256": "a588a5d96024076613c5cb74de604e3168d11b87a8381197c0a31befec1f7e3a"
     },
     "pyproject.toml": {
       "bytes": 826,
       "sha256": "a8ec0e9779dbbc2473eab76594b457ae29c07bab6cefc83a4980c449f74eaaf4"
     },
     "README.md": {
-      "bytes": 6234,
-      "sha256": "602d551f69ccae422f86b9028cba8e9d0a6a0369b35c2c098451fa85e3c566e9"
+      "bytes": 6107,
+      "sha256": "91693e5df01e4a3a8f298ff865b46aff3a60c6231f6dc485923d90972e97edb6"
     },
     "report/algorithm.sty": {
       "bytes": 2223,
@@ -2085,8 +2085,8 @@
       "sha256": "f1df2ae51a96425ca46365d34376f9c377eaf6b631aca2e6d543842a71d6663c"
     },
     "UPSTREAM_ATTRIBUTION.md": {
-      "bytes": 2352,
-      "sha256": "1d28a1969d975443726ec23c6ee8f56e8f67e945e5bfb110f27bde82ea0318be"
+      "bytes": 1359,
+      "sha256": "c2ca32bd8c3b32ad005f1ebc6e5fbba8c99d14092492c63fa9967971b1c8933e"
     },
     "uv.lock": {
       "bytes": 260081,
