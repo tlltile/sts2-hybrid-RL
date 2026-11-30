@@ -19,4 +19,4 @@ The main report is preserved byte-for-byte. References and Member Contributions 
 
 The retained main.tex and supplementary.tex, bibliography, styles, tables and figures are historical Revision 3 artifacts, not the exact editable source of the finalized Overleaf report or condensed appendix. They remain unchanged. The appendix's standalone supplied source is under source/ to avoid replacing historical files.
 
-Overleaf remains the editable manuscript source. GitHub archives code, evidence and report deliveries. CourseWorks remains the intended formal submission destination, subject to assignment instructions.
+The editable LaTeX manuscripts are maintained in Overleaf. This repository contains the finalized research reports, source code, experimental evidence, and reproducibility documentation.
