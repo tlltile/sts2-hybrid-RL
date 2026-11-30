@@ -1,6 +1,8 @@
-# Physical functional organization
+# Repository Structure and Research Organization
 
-The phase-named implementation and release directories have been removed. There are no compatibility packages or duplicate implementations at those locations.
+This document provides an overview of the repository's functional organization, including agent implementations, experimental workflows, reproducibility tools, and research artifacts.
+
+Historical source mappings and integrity records are retained to support traceability and reproducibility.
 
 | Area | Responsibility |
 |---|---|
