@@ -1,28 +1,45 @@
-# Validation and integrity
+# Validation and Integrity
 
-From the repository root:
+This guide describes the checks supported by the published repository, the additional source-migration test suite, and the limits of what those checks establish. Saved-statistics reproduction and static integrity checks do not require loading the trained policies.
 
-    python -I -B tools/reproduce_statistics.py
-    python -I -B tools/verify_package.py
-    python -I -B tools/static_dependencies.py
-    python -I -B tools/verify_migration.py --git-baseline
+## Saved-Statistics and Integrity Checks
 
-The first three established entry points remain stable. Git history is required only for the independent baseline comparison. All evidence integrity checks remain enabled; historical and current manifest identities are separate.
+Run from the repository root with Python 3.12:
 
-## Migration fixtures
+```bash
+python -I -B tools/reproduce_statistics.py
+python -I -B tools/verify_package.py
+python -I -B tools/static_dependencies.py
+```
 
-With the recorded development/Torch dependencies:
+These commands reconstruct supported statistics from preserved outcomes, check the current export manifest and research source bindings, and inspect Python syntax/import paths. They do not execute gameplay, train models, or load checkpoints.
 
-    python -I -B tools/run_migration_tests.py
+For a separate comparison against the original source baseline, with the required Git history available:
 
-This reviewed non-gameplay suite includes the previous 16 focused checks, additional synthetic admission/recovery/launcher tests and migration-proof tests. It prints every unrun group/reason and every selected test ID. Runtime tripwires reject checkpoint loading, native RNG construction, model inference and Adam steps. Ten event-catalog tests require non-public historical catalog/G1/owner inputs. Six other tests require checkpoint loading and are prohibited in this validation. These tests are not represented as passed.
+```bash
+python -I -B tools/verify_migration.py --git-baseline
+```
 
-The published LF/native-source mismatch predates the migration. The combat fixture explicitly proves production drift rejection, then uses temporary source bytes that must exactly match the unchanged immutable hashes. No production pin or verification condition is relaxed.
+The historical statistics manifest and the current export manifest describe different file layouts; their hashes are not interchangeable.
 
-## Scientific preservation
+## Non-Gameplay Migration Tests
 
-Both final PDFs, model metadata, all simulator/agent algorithms, configuration values, saved outcomes and statistical computation are unchanged. The relocated statistics backend is byte-identical. Moved orchestration source edits are restricted to import/module/path references and repository-root depth.
+With the recorded development and Torch dependencies installed:
 
-Static checks and synthetic fixtures do not establish full end-to-end runtime equivalence. Historical sealed protocols need the original revision and artifacts; missing public weights/references remain [execution limitations](reproducibility.md).
+```bash
+python -I -B tools/run_migration_tests.py
+```
 
-Current hashes are in EXPORT_MANIFEST.json. Original hashes and reversible migration records are verified against baseline Git objects independently. The [physical path map](repository_map.md) records every move.
+This suite includes focused interface tests, synthetic admission/recovery/launcher checks, and migration-preservation tests. It reports selected test IDs and unrun groups with their reasons. Runtime tripwires prevent checkpoint loading, native RNG construction, model inference, and Adam optimization steps.
+
+Ten event-catalog tests require unavailable historical catalog/G1/owner inputs. Six checkpoint-loading tests are excluded from this non-gameplay validation. Neither group should be counted as passing.
+
+A known LF/CRLF source-byte discrepancy predates the directory migration. The combat fixture verifies that mismatched production source bytes are rejected and uses temporary fixture bytes matched against the original immutable hashes; it does not weaken production guards.
+
+## Scientific Integrity and Execution Limits
+
+The directory migration preserved the reported simulator/agent algorithms, saved experimental outcomes, model metadata, and statistical computations. The statistics backend was moved without byte changes; edits to relocated orchestration modules were limited to imports, paths, and repository-root handling. The finalized report PDFs are preserved separately from subsequent documentation revisions.
+
+Current file hashes are recorded in [`EXPORT_MANIFEST.json`](../EXPORT_MANIFEST.json). Original source identities and reversible migration edits are documented in the [repository map](repository_map.md) and [provenance records](../provenance/path_migration.json).
+
+Static checks and synthetic fixtures do not establish a working fresh installation, full-agent inference, exact training reproduction, or equivalence to the latest Steam version. Historical sealed protocols require their original revision and inputs. Public checkpoints and other reference resources remain outside the repository, as detailed in [reproducibility](reproducibility.md) and [external inputs](external_inputs.md).
