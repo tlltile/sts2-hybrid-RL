@@ -55,10 +55,10 @@ The editable LaTeX manuscripts are maintained in Overleaf. This repository provi
 | [docs/](docs/) | Method, environment, reproduction and provenance guides |
 | [provenance/](provenance/), [report/](report/) | Source lineage, inventories and academic artifacts |
 
-[Path mapping and retained identifiers](docs/repository_map.md) explain compatibility paths. Scientific evidence keeps its original protocol keys.
+For a detailed overview of the codebase and experiment implementations, see the [Repository Map](docs/repository_map.md) and [Experiment Index](docs/experiments.md). Historical experiment identifiers are preserved in the research evidence for traceability. Scientific evidence keeps its original protocol keys.
 
 ## Attribution and limitations
 
 The simulator originates from [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), whose stated purpose is research and education. I contacted the original author by email. Combat/Compact PPO use SB3-contrib MaskablePPO; Card PPO uses PyTorch. Thanks to Mega Crit and its community modding support. See the preserved [attribution and acknowledgments](UPSTREAM_ATTRIBUTION.md).
 
-Sparse delayed rewards, partial observation, repeated origins, only three Card PPO roots and limited evaluation precision constrain interpretation. Fatal combat histories are incomplete; no candidate-architecture ablation, controlled hyperparameter sweep or causal effect of individual card/Skip choices was established. Results concern the frozen simulator, not verified current Steam fidelity. No new PPO algorithm or architectural superiority is claimed. Research foundations and citations remain in the [report bibliography](report/example_paper.bib).
+Sparse delayed rewards, partial observation, repeated origins, only three Card PPO roots and limited evaluation precision constrain interpretation. Fatal combat histories are incomplete; no candidate-architecture ablation, controlled hyperparameter sweep or causal effect of individual card/Skip choices was established. The experiments were conducted using a frozen version of the Python-native *Slay the Spire 2* simulator. This environment was not updated to follow subsequent Steam releases, so its game mechanics, card balance, and other gameplay details may differ from the latest official version. Research foundations and citations remain in the [report bibliography](report/example_paper.bib).
