@@ -10,7 +10,7 @@ The optional NumPy-only workflow is:
 
 It requires NumPy. It recomputes the three core tables, Wilson intervals, paired tests and the original conditional analysis resamples. It does not load a model or start native simulation. The standard-library workflow retains Phase 7H intervals with an explicit label instead.
 
-release/phase9c_v1/artifact_manifest.json pins the exact 20 exported script/data files. All derived text uses UTF-8 without BOM and LF; immutable report artifacts retain original bytes. .gitattributes disables Git content conversion for every exported path. Hashes and byte lengths refer to the derived export, not the original historical files. Provenance inventories retain original SHA256s. Integrity checks are enabled in every advertised statistics command.
+reproducibility/saved_statistics/artifact_manifest.json pins the exact 20 exported script/data files. All derived text uses UTF-8 without BOM and LF; immutable report artifacts retain original bytes. .gitattributes disables Git content conversion for every exported path. Hashes and byte lengths refer to the derived export, not the original historical files. Provenance inventories retain original SHA256s. Integrity checks are enabled in every advertised statistics command.
 
 ## Tier 1: complete source inspection
 
@@ -35,6 +35,10 @@ The launcher retains native endpoint and source checks. Its exported source pins
 
 ## Historical training
 
-Training entry points and orchestration exist under scripts/ and phase8/. They still require original per-study manifests, role ledgers, reference inputs, checkpoints/optimizer state and fresh authorized protocols. Consumed original manifests and protected/opened panels are not new-training recipes. The inference source snapshot does not establish exact historical rerun equivalence.
+Training entry points and orchestration exist under scripts/ and experiments/origin_diversity/. They still require original per-study manifests, role ledgers, reference inputs, checkpoints/optimizer state and fresh authorized protocols. Consumed original manifests and protected/opened panels are not new-training recipes. The inference source snapshot does not establish exact historical rerun equivalence.
 
 Saved-statistics validation performs no training, gameplay, evaluation, replay, policy loading or origin allocation. The [withheld-content register](external_inputs.md) describes missing access prerequisites.
+
+## Physical layout and historical sealed runs
+
+Active diversity source is under experiments/origin_diversity/ and statistics under reproducibility/saved_statistics/. [Migration verification](repository_map.md) independently compares source and data with the original Git baseline. Original sealed source hashes are not rebound. Historical continuations require their original checkout and artifacts, including exact line-ending-sensitive native source pins. Current CLI help/import checks do not validate those unavailable run prerequisites.

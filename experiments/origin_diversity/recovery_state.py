@@ -7,8 +7,8 @@ from dataclasses import asdict, dataclass, field
 import hashlib
 from pathlib import Path
 
-from phase8.diversity_contract_v1 import CHECKPOINTS, LEARNERS, digest, require, tensor_identity
-from phase8.development_reuse_v1 import inventory, load, runtime, sha
+from experiments.origin_diversity.contracts import CHECKPOINTS, LEARNERS, digest, require, tensor_identity
+from experiments.origin_diversity.development_reuse import inventory, load, runtime, sha
 
 VERSION = 'phase8-parent-child-recovery-state-1'
 PARENT_SHA = '3556c57422c6c3359512c5829a913d011cbc322049af60116638d9abd1c97c3b'
@@ -30,7 +30,7 @@ def authenticated_child_metadata(root: Path, release: dict, baseline: dict) -> d
     seal = load(directory/'seal.json'); plan = load(manifest)
     require(seal['manifest_sha256'] == release['manifest_sha256'] and plan['version'] == VERSION and
             plan['parent_manifest_sha256'] == PARENT_SHA, 'Child release parent/version')
-    required_sources = ('phase8/event_admission_v2.py', 'phase8/recovery_state_v1.py', 'phase8/development_wave_v2.py')
+    required_sources = ('experiments/origin_diversity/event_admission.py', 'experiments/origin_diversity/recovery_state.py', 'experiments/origin_diversity/development_wave.py')
     require(all(plan['source_bindings'].get(n) == sha(root/n) for n in required_sources), 'Child contract source identity')
     require(all((root/n).resolve().is_relative_to(root) and sha(root/n) == h
                 for n, h in plan['source_bindings'].items()), 'Child source drift/unsafe path')

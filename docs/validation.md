@@ -5,27 +5,24 @@ From the repository root:
     python -I -B tools/reproduce_statistics.py
     python -I -B tools/verify_package.py
     python -I -B tools/static_dependencies.py
+    python -I -B tools/verify_migration.py --git-baseline
 
-These checks reconstruct supported saved statistics, enforce evidence and export hashes, and inspect Python syntax/local module paths. They do not prove fresh-install simulator compatibility.
+The first three established entry points remain stable. Git history is required only for the independent baseline comparison. All evidence integrity checks remain enabled; historical and current manifest identities are separate.
 
-## Structural checks
+## Migration fixtures
 
-The semantic experiment interface is checked with:
+With the recorded development/Torch dependencies:
 
-    python -I -B tests/test_experiment_navigation.py
+    python -I -B tools/run_migration_tests.py
 
-It tests lazy imports, canonical module identity, deterministic exposure-index fixtures and package discovery. Existing synthetic metadata-contract tests exercise the unchanged backend. They do not load policy checkpoints, train or evaluate gameplay. Full simulator/fixture tests are outside these non-gameplay checks.
+This reviewed non-gameplay suite includes the previous 16 focused checks, additional synthetic admission/recovery/launcher tests and migration-proof tests. It prints every unrun group/reason and every selected test ID. Runtime tripwires reject checkpoint loading, native RNG construction, model inference and Adam steps. Ten event-catalog tests require non-public historical catalog/G1/owner inputs. Six other tests require checkpoint loading and are prohibited in this validation. These tests are not represented as passed.
 
-All canonical research source files, archived statistics scripts/evidence, model metadata, configuration contracts and the main report remain byte-identical across this organization update. The static checker includes the new experiments namespace. Original import identities, source-bound paths and protocol keys remain unchanged.
+The published LF/native-source mismatch predates the migration. The combat fixture explicitly proves production drift rejection, then uses temporary source bytes that must exactly match the unchanged immutable hashes. No production pin or verification condition is relaxed.
 
-## Reporting artifacts
+## Scientific preservation
 
-The [five-page Final Report](../report/EE6885_Final_Report.pdf) and [two-page Supplementary Appendix](../report/EE6885_Supplementary_Appendix.pdf) remain separate. Their hashes and source notes are in [report documentation](../report/README.md). The appendix PDF and supplied LaTeX are copied exactly.
+Both final PDFs, model metadata, all simulator/agent algorithms, configuration values, saved outcomes and statistical computation are unchanged. The relocated statistics backend is byte-identical. Moved orchestration source edits are restricted to import/module/path references and repository-root depth.
 
-The statistics manifest binds 20 files. Current publication files are bound by EXPORT_MANIFEST.json. Derived text uses UTF-8/LF; supplied scientific artifacts preserve exact bytes; .gitattributes prevents Git content conversion.
+Static checks and synthetic fixtures do not establish full end-to-end runtime equivalence. Historical sealed protocols need the original revision and artifacts; missing public weights/references remain [execution limitations](reproducibility.md).
 
-## Limits
-
-Passing static/import/fixture checks is not full behavioral equivalence or end-to-end training reproduction. Public checkpoint binaries and exact external references are absent. All three Card PPO roots and inconclusive findings are retained. See [reproducibility](reproducibility.md) and [external inputs](external_inputs.md).
-
-Source provenance preserves historical protocol identifiers and original-source bindings. Those records describe their original contexts, rather than current release approval states. See [path mapping](repository_map.md).
+Current hashes are in EXPORT_MANIFEST.json. Original hashes and reversible migration records are verified against baseline Git objects independently. The [physical path map](repository_map.md) records every move.

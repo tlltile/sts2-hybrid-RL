@@ -9,10 +9,10 @@ from contextlib import contextmanager
 from pathlib import Path
 from types import MappingProxyType
 
-from phase8.diversity_contract_v1 import CHECKPOINTS, LEARNERS, ValidatedStudy, digest, require
-from phase8.development_reuse_v1 import Ticket, load, sha
-from phase8.event_admission_v2 import VERSION as ADMISSION_VERSION
-from phase8.recovery_state_v1 import structure_digest
+from experiments.origin_diversity.contracts import CHECKPOINTS, LEARNERS, ValidatedStudy, digest, require
+from experiments.origin_diversity.development_reuse import Ticket, load, sha
+from experiments.origin_diversity.event_admission import VERSION as ADMISSION_VERSION
+from experiments.origin_diversity.recovery_state import structure_digest
 
 VERSION = 'phase8-complete-deferred-development-wave-2'
 LABEL = 'exploratory-opened-development-not-independent-final'

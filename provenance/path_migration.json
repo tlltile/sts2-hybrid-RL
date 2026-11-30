@@ -1,0 +1,496 @@
+{
+  "baseline_commit": "12c0ee4c597eac1ec87d229ccdd2824f9f691480",
+  "records": {
+    "phase8/__init__.py": {
+      "new_path": "experiments/origin_diversity/__init__.py",
+      "original_sha256": "cae47824fe3b432d9aa297832c3c1cde6fea17027348f55883bdd2b49b7ea371",
+      "sha256": "cae47824fe3b432d9aa297832c3c1cde6fea17027348f55883bdd2b49b7ea371",
+      "original_bytes": 83,
+      "bytes": 83,
+      "kind": "exact",
+      "hunks": []
+    },
+    "phase8/combat_admission_v1.py": {
+      "new_path": "experiments/origin_diversity/combat_admission.py",
+      "original_sha256": "e72b6ee90faa6a52243f5c874958724b02109832c8cee5efc26094afe78354e6",
+      "sha256": "6b2e822097de2231d2b06949c5de7b9ba43b0f0bb2a74814e4431ae58f431a2c",
+      "original_bytes": 11616,
+      "bytes": 11664,
+      "kind": "mechanical-source-migration",
+      "hunks": [
+        {
+          "start": 329,
+          "end": 576,
+          "before": "ZnJvbSBwaGFzZTguZGV2ZWxvcG1lbnRfcmV1c2VfdjEgaW1wb3J0IFRpY2tldCwgZXhhY3RfY29uc3RydWN0b3JfZ3VhcmQsIHJ1bnRpbWUsIHNoYQpmcm9tIHBoYXNlOC5kaXZlcnNpdHlfY29udHJhY3RfdjEgaW1wb3J0IHJlcXVpcmUKZnJvbSBwaGFzZTguZXZlbnRfYWRtaXNzaW9uX3YyIGltcG9ydCBFdmVudEF1dGhvcml0eSwgVEFCTEVfU0hBCg==",
+          "after": "ZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmRldmVsb3BtZW50X3JldXNlIGltcG9ydCBUaWNrZXQsIGV4YWN0X2NvbnN0cnVjdG9yX2d1YXJkLCBydW50aW1lLCBzaGEKZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmNvbnRyYWN0cyBpbXBvcnQgcmVxdWlyZQpmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZXZlbnRfYWRtaXNzaW9uIGltcG9ydCBFdmVudEF1dGhvcml0eSwgVEFCTEVfU0hBCg=="
+        }
+      ]
+    },
+    "phase8/development_evaluator_v1.py": {
+      "new_path": "experiments/origin_diversity/evaluation.py",
+      "original_sha256": "e10be13c46bfa5b7e46d5572a022345dcf5805c31ce558da86f0875dc1039999",
+      "sha256": "1c510ad8da15753095b630927a8a1b70a650cd3c0bfcee420bee94126e56e19a",
+      "original_bytes": 8452,
+      "bytes": 8481,
+      "kind": "mechanical-source-migration",
+      "hunks": [
+        {
+          "start": 306,
+          "end": 467,
+          "before": "ZnJvbSBwaGFzZTguZGl2ZXJzaXR5X2NvbnRyYWN0X3YxIGltcG9ydCByZXF1aXJlLExFQVJORVJTLENIRUNLUE9JTlRTLEVWQUxVQVRPUl9WRVJTSU9OCmZyb20gcGhhc2U4LmRldmVsb3BtZW50X3JldXNlX3YxIGltcG9ydCBzaGEK",
+          "after": "ZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmNvbnRyYWN0cyBpbXBvcnQgcmVxdWlyZSxMRUFSTkVSUyxDSEVDS1BPSU5UUyxFVkFMVUFUT1JfVkVSU0lPTgpmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZGV2ZWxvcG1lbnRfcmV1c2UgaW1wb3J0IHNoYQo="
+        }
+      ]
+    },
+    "phase8/development_reuse_v1.py": {
+      "new_path": "experiments/origin_diversity/development_reuse.py",
+      "original_sha256": "cf3b0aa4b92568e957992244463bb1c2faa123c5d7abe2353a5cb0ee07443502",
+      "sha256": "0c6ce69b5db379b30b05f8fd3121b9f5135816a7381d5427c91b410efebaa87a",
+      "original_bytes": 16418,
+      "bytes": 16428,
+      "kind": "mechanical-source-migration",
+      "hunks": [
+        {
+          "start": 671,
+          "end": 811,
+          "before": "ZnJvbSBwaGFzZTguZGl2ZXJzaXR5X2NvbnRyYWN0X3YxIGltcG9ydCByZXF1aXJlLGRpZ2VzdCxldmFsdWF0aW9uX293bmVyLFZhbGlkYXRlZFN0dWR5LHZhbGlkYXRlX3N0dWR5LEZST1pFTl9LRVlTLHRyYWluaW5nX293bmVyCg==",
+          "after": "ZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmNvbnRyYWN0cyBpbXBvcnQgcmVxdWlyZSxkaWdlc3QsZXZhbHVhdGlvbl9vd25lcixWYWxpZGF0ZWRTdHVkeSx2YWxpZGF0ZV9zdHVkeSxGUk9aRU5fS0VZUyx0cmFpbmluZ19vd25lcgo="
+        }
+      ]
+    },
+    "phase8/development_wave_v2.py": {
+      "new_path": "experiments/origin_diversity/development_wave.py",
+      "original_sha256": "e5d5901d4f3c831d9b126fce23a311fefc9e34ffb3574148655000919360814b",
+      "sha256": "af405ed2a43fcf60328ef5fcecfe0e7db02e166227ad62888f6f95964c700901",
+      "original_bytes": 11043,
+      "bytes": 11110,
+      "kind": "mechanical-source-migration",
+      "hunks": [
+        {
+          "start": 364,
+          "end": 706,
+          "before": "ZnJvbSBwaGFzZTguZGl2ZXJzaXR5X2NvbnRyYWN0X3YxIGltcG9ydCBDSEVDS1BPSU5UUywgTEVBUk5FUlMsIFZhbGlkYXRlZFN0dWR5LCBkaWdlc3QsIHJlcXVpcmUKZnJvbSBwaGFzZTguZGV2ZWxvcG1lbnRfcmV1c2VfdjEgaW1wb3J0IFRpY2tldCwgbG9hZCwgc2hhCmZyb20gcGhhc2U4LmV2ZW50X2FkbWlzc2lvbl92MiBpbXBvcnQgVkVSU0lPTiBhcyBBRE1JU1NJT05fVkVSU0lPTgpmcm9tIHBoYXNlOC5yZWNvdmVyeV9zdGF0ZV92MSBpbXBvcnQgc3RydWN0dXJlX2RpZ2VzdAo=",
+          "after": "ZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmNvbnRyYWN0cyBpbXBvcnQgQ0hFQ0tQT0lOVFMsIExFQVJORVJTLCBWYWxpZGF0ZWRTdHVkeSwgZGlnZXN0LCByZXF1aXJlCmZyb20gZXhwZXJpbWVudHMub3JpZ2luX2RpdmVyc2l0eS5kZXZlbG9wbWVudF9yZXVzZSBpbXBvcnQgVGlja2V0LCBsb2FkLCBzaGEKZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmV2ZW50X2FkbWlzc2lvbiBpbXBvcnQgVkVSU0lPTiBhcyBBRE1JU1NJT05fVkVSU0lPTgpmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkucmVjb3Zlcnlfc3RhdGUgaW1wb3J0IHN0cnVjdHVyZV9kaWdlc3QK"
+        }
+      ]
+    },
+    "phase8/diversity_contract_v1.py": {
+      "new_path": "experiments/origin_diversity/contracts.py",
+      "original_sha256": "bce18b666cf4dc24faddd2a3ea1fc906961970373cf3f077de85a8e4d7f2de81",
+      "sha256": "bce18b666cf4dc24faddd2a3ea1fc906961970373cf3f077de85a8e4d7f2de81",
+      "original_bytes": 6910,
+      "bytes": 6910,
+      "kind": "exact",
+      "hunks": []
+    },
+    "phase8/diversity_launcher_v1.py": {
+      "new_path": "experiments/origin_diversity/training.py",
+      "original_sha256": "3b86a69e558ea4da4402311e8db7ee0fd9ce779661fc814f170ac7eee4d0eb06",
+      "sha256": "a6f3d742326d32b546d24e0fe95a86bc7c6b37c2c6fab13a35801d18b6b71663",
+      "original_bytes": 22061,
+      "bytes": 22098,
+      "kind": "mechanical-source-migration",
+      "hunks": [
+        {
+          "start": 416,
+          "end": 457,
+          "before": "Uk9PVD1QYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50c1sxXQo=",
+          "after": "Uk9PVD1QYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50c1syXQo="
+        },
+        {
+          "start": 515,
+          "end": 669,
+          "before": "ZnJvbSBwaGFzZTggaW1wb3J0IGRpdmVyc2l0eV9jb250cmFjdF92MSBhcyBkCmZyb20gcGhhc2U4LmRldmVsb3BtZW50X3JldXNlX3YxIGltcG9ydCBBdXRob3JpdHksRGlzY292ZXJ5Q2xhc3NpZmllcixzaGEsbG9hZAo=",
+          "after": "ZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5IGltcG9ydCBjb250cmFjdHMgYXMgZApmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZGV2ZWxvcG1lbnRfcmV1c2UgaW1wb3J0IEF1dGhvcml0eSxEaXNjb3ZlcnlDbGFzc2lmaWVyLHNoYSxsb2FkCg=="
+        },
+        {
+          "start": 15408,
+          "end": 15488,
+          "before": "ICAgICAgICBmcm9tIHBoYXNlOC5kZXZlbG9wbWVudF9ldmFsdWF0b3JfdjEgaW1wb3J0IGV2YWx1YXRlX2NoZWNrcG9pbnQK",
+          "after": "ICAgICAgICBmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZXZhbHVhdGlvbiBpbXBvcnQgZXZhbHVhdGVfY2hlY2twb2ludAo="
+        }
+      ]
+    },
+    "phase8/event_admission_v2.py": {
+      "new_path": "experiments/origin_diversity/event_admission.py",
+      "original_sha256": "32e16dba70d67af68cbb6a230170ab659b9c280a1267feeb6adecc137bb6f2ba",
+      "sha256": "c7bd56525eb2e419a450c51c326a1af8d32f8f953128ebf5d3ee71f3e3824a84",
+      "original_bytes": 8470,
+      "bytes": 8537,
+      "kind": "mechanical-source-migration",
+      "hunks": [
+        {
+          "start": 409,
+          "end": 573,
+          "before": "ZnJvbSBwaGFzZTguZGl2ZXJzaXR5X2NvbnRyYWN0X3YxIGltcG9ydCByZXF1aXJlCmZyb20gcGhhc2U4LmRldmVsb3BtZW50X3JldXNlX3YxIGltcG9ydCBBdXRob3JpdHksIGV4YWN0X2NvbnN0cnVjdG9yX2d1YXJkLCBsb2FkLCBzaGEK",
+          "after": "ZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmNvbnRyYWN0cyBpbXBvcnQgcmVxdWlyZQpmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZGV2ZWxvcG1lbnRfcmV1c2UgaW1wb3J0IEF1dGhvcml0eSwgZXhhY3RfY29uc3RydWN0b3JfZ3VhcmQsIGxvYWQsIHNoYQo="
+        },
+        {
+          "start": 6758,
+          "end": 6848,
+          "before": "ICAgICAgICBmcm9tIHBoYXNlOC5kZXZlbG9wbWVudF93YXZlX3YyIGltcG9ydCBhdXRob3JpemVfY2FzZV9jb250cmFjdAo=",
+          "after": "ICAgICAgICBmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZGV2ZWxvcG1lbnRfd2F2ZSBpbXBvcnQgYXV0aG9yaXplX2Nhc2VfY29udHJhY3QK"
+        },
+        {
+          "start": 7000,
+          "end": 7079,
+          "before": "ICAgICAgICBmcm9tIHBoYXNlOC5kZXZlbG9wbWVudF93YXZlX3YyIGltcG9ydCBpc3N1ZV90aWNrZXQK",
+          "after": "ICAgICAgICBmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZGV2ZWxvcG1lbnRfd2F2ZSBpbXBvcnQgaXNzdWVfdGlja2V0Cg=="
+        }
+      ]
+    },
+    "phase8/recovery_launcher_v1.py": {
+      "new_path": "experiments/origin_diversity/recovery.py",
+      "original_sha256": "e21ced00b385cd3f76e0e52d5b07db17f3b873c3903b3867949828f3b71709e9",
+      "sha256": "08f3a9d2920f24ab9746ddc04076755ee6aa27aac264123409771355cb9219ff",
+      "original_bytes": 28271,
+      "bytes": 28374,
+      "kind": "mechanical-source-migration",
+      "hunks": [
+        {
+          "start": 457,
+          "end": 500,
+          "before": "Uk9PVCA9IFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnRzWzFdCg==",
+          "after": "Uk9PVCA9IFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnRzWzJdCg=="
+        },
+        {
+          "start": 560,
+          "end": 1032,
+          "before": "ZnJvbSBwaGFzZTggaW1wb3J0IGRpdmVyc2l0eV9jb250cmFjdF92MSBhcyBkCmZyb20gcGhhc2U4IGltcG9ydCByZWNvdmVyeV9zdGF0ZV92MSBhcyByCmZyb20gcGhhc2U4IGltcG9ydCBkZXZlbG9wbWVudF93YXZlX3YyIGFzIHcKZnJvbSBwaGFzZTguZXZlbnRfYWRtaXNzaW9uX3YyIGltcG9ydCBFdmVudENhdGFsb2csIEV2ZW50QXV0aG9yaXR5LCBFVklERU5DRSwgRVZJREVOQ0VfU0hBCmZyb20gcGhhc2U4LmRldmVsb3BtZW50X3JldXNlX3YxIGltcG9ydCBBdXRob3JpdHksIGxvYWQsIHNoYQpmcm9tIHBoYXNlOC5kaXZlcnNpdHlfbGF1bmNoZXJfdjEgaW1wb3J0IHdyaXRlLCBlcnJvcl9yZWNvcmQsIHZlcmlmeV9zbmFwc2hvdCwgbWVyZ2VfcnVudGltZQo=",
+          "after": "ZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5IGltcG9ydCBjb250cmFjdHMgYXMgZApmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkgaW1wb3J0IHJlY292ZXJ5X3N0YXRlIGFzIHIKZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5IGltcG9ydCBkZXZlbG9wbWVudF93YXZlIGFzIHcKZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmV2ZW50X2FkbWlzc2lvbiBpbXBvcnQgRXZlbnRDYXRhbG9nLCBFdmVudEF1dGhvcml0eSwgRVZJREVOQ0UsIEVWSURFTkNFX1NIQQpmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZGV2ZWxvcG1lbnRfcmV1c2UgaW1wb3J0IEF1dGhvcml0eSwgbG9hZCwgc2hhCmZyb20gZXhwZXJpbWVudHMub3JpZ2luX2RpdmVyc2l0eS50cmFpbmluZyBpbXBvcnQgd3JpdGUsIGVycm9yX3JlY29yZCwgdmVyaWZ5X3NuYXBzaG90LCBtZXJnZV9ydW50aW1lCg=="
+        },
+        {
+          "start": 24565,
+          "end": 24633,
+          "before": "ICAgIGZyb20gcGhhc2U4LmRldmVsb3BtZW50X2V2YWx1YXRvcl92MSBpbXBvcnQgbmF0aXZlX2Nhc2UK",
+          "after": "ICAgIGZyb20gZXhwZXJpbWVudHMub3JpZ2luX2RpdmVyc2l0eS5ldmFsdWF0aW9uIGltcG9ydCBuYXRpdmVfY2FzZQo="
+        }
+      ]
+    },
+    "phase8/recovery_state_v1.py": {
+      "new_path": "experiments/origin_diversity/recovery_state.py",
+      "original_sha256": "3f4f1a4f5dd816fc7ed4d93324beff19ececd4481532369cfdbd125ac92469c3",
+      "sha256": "25457798a2d7dbf73437dda0339723f7c9e7f70246369cc1377653427ab0b029",
+      "original_bytes": 18379,
+      "bytes": 18465,
+      "kind": "mechanical-source-migration",
+      "hunks": [
+        {
+          "start": 252,
+          "end": 448,
+          "before": "ZnJvbSBwaGFzZTguZGl2ZXJzaXR5X2NvbnRyYWN0X3YxIGltcG9ydCBDSEVDS1BPSU5UUywgTEVBUk5FUlMsIGRpZ2VzdCwgcmVxdWlyZSwgdGVuc29yX2lkZW50aXR5CmZyb20gcGhhc2U4LmRldmVsb3BtZW50X3JldXNlX3YxIGltcG9ydCBpbnZlbnRvcnksIGxvYWQsIHJ1bnRpbWUsIHNoYQo=",
+          "after": "ZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmNvbnRyYWN0cyBpbXBvcnQgQ0hFQ0tQT0lOVFMsIExFQVJORVJTLCBkaWdlc3QsIHJlcXVpcmUsIHRlbnNvcl9pZGVudGl0eQpmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZGV2ZWxvcG1lbnRfcmV1c2UgaW1wb3J0IGludmVudG9yeSwgbG9hZCwgcnVudGltZSwgc2hhCg=="
+        },
+        {
+          "start": 1855,
+          "end": 2032,
+          "before": "ICAgIHJlcXVpcmVkX3NvdXJjZXMgPSAoJ3BoYXNlOC9ldmVudF9hZG1pc3Npb25fdjIucHknLCAncGhhc2U4L3JlY292ZXJ5X3N0YXRlX3YxLnB5JywgJ3BoYXNlOC9kZXZlbG9wbWVudF93YXZlX3YyLnB5JykK",
+          "after": "ICAgIHJlcXVpcmVkX3NvdXJjZXMgPSAoJ2V4cGVyaW1lbnRzL29yaWdpbl9kaXZlcnNpdHkvZXZlbnRfYWRtaXNzaW9uLnB5JywgJ2V4cGVyaW1lbnRzL29yaWdpbl9kaXZlcnNpdHkvcmVjb3Zlcnlfc3RhdGUucHknLCAnZXhwZXJpbWVudHMvb3JpZ2luX2RpdmVyc2l0eS9kZXZlbG9wbWVudF93YXZlLnB5JykK"
+        }
+      ]
+    },
+    "phase8/replacement_wave_v1.py": {
+      "new_path": "experiments/origin_diversity/replacement_wave.py",
+      "original_sha256": "630e482c77099358cf6593b7bc9c618608af9006051fc88c5e091cba6bbab061",
+      "sha256": "13f79cc0ad4d2482032dc2030a8ccebe8c1597c8627c9a1d8e9b61330a06c41c",
+      "original_bytes": 29193,
+      "bytes": 29380,
+      "kind": "mechanical-source-migration",
+      "hunks": [
+        {
+          "start": 221,
+          "end": 980,
+          "before": "ZnJvbSBwaGFzZTggaW1wb3J0IGRldmVsb3BtZW50X3dhdmVfdjIgYXMgd2F2ZQpmcm9tIHBoYXNlOC5jb21iYXRfYWRtaXNzaW9uX3YxIGltcG9ydCBDb21iYXRBdXRob3JpdHksIFZFUlNJT04gYXMgQ09NQkFUX1ZFUlNJT04KZnJvbSBwaGFzZTguZGV2ZWxvcG1lbnRfZXZhbHVhdG9yX3YxIGltcG9ydCB3cml0ZQpmcm9tIHBoYXNlOC5kZXZlbG9wbWVudF9yZXVzZV92MSBpbXBvcnQgQXV0aG9yaXR5LCBUaWNrZXQsIGNvbnN0cnVjdG9yX2lkZW50aXR5LCBpbnZlbnRvcnksIGxvYWQsIHJ1bnRpbWUsIHNoYQpmcm9tIHBoYXNlOC5kaXZlcnNpdHlfY29udHJhY3RfdjEgaW1wb3J0IENIRUNLUE9JTlRTLCBMRUFSTkVSUywgVmFsaWRhdGVkU3R1ZHksIGRpZ2VzdCwgcmVxdWlyZQpmcm9tIHBoYXNlOC5kaXZlcnNpdHlfbGF1bmNoZXJfdjEgaW1wb3J0IGVycm9yX3JlY29yZCwgdmVyaWZ5X3NuYXBzaG90CmZyb20gcGhhc2U4LmV2ZW50X2FkbWlzc2lvbl92MiBpbXBvcnQgRVZJREVOQ0UsIEVWSURFTkNFX1NIQSwgRXZlbnRDYXRhbG9nLCBWRVJTSU9OIGFzIEVWRU5UX1ZFUlNJT04KZnJvbSBwaGFzZTgucmVjb3Zlcnlfc3RhdGVfdjEgaW1wb3J0IEZPUkVOU0lDX1NIQSwgUEFSRU5UX1NIQSwgUEFSRU5UX1NFQUxfU0hBCg==",
+          "after": "ZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5IGltcG9ydCBkZXZlbG9wbWVudF93YXZlIGFzIHdhdmUKZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmNvbWJhdF9hZG1pc3Npb24gaW1wb3J0IENvbWJhdEF1dGhvcml0eSwgVkVSU0lPTiBhcyBDT01CQVRfVkVSU0lPTgpmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZXZhbHVhdGlvbiBpbXBvcnQgd3JpdGUKZnJvbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LmRldmVsb3BtZW50X3JldXNlIGltcG9ydCBBdXRob3JpdHksIFRpY2tldCwgY29uc3RydWN0b3JfaWRlbnRpdHksIGludmVudG9yeSwgbG9hZCwgcnVudGltZSwgc2hhCmZyb20gZXhwZXJpbWVudHMub3JpZ2luX2RpdmVyc2l0eS5jb250cmFjdHMgaW1wb3J0IENIRUNLUE9JTlRTLCBMRUFSTkVSUywgVmFsaWRhdGVkU3R1ZHksIGRpZ2VzdCwgcmVxdWlyZQpmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkudHJhaW5pbmcgaW1wb3J0IGVycm9yX3JlY29yZCwgdmVyaWZ5X3NuYXBzaG90CmZyb20gZXhwZXJpbWVudHMub3JpZ2luX2RpdmVyc2l0eS5ldmVudF9hZG1pc3Npb24gaW1wb3J0IEVWSURFTkNFLCBFVklERU5DRV9TSEEsIEV2ZW50Q2F0YWxvZywgVkVSU0lPTiBhcyBFVkVOVF9WRVJTSU9OCmZyb20gZXhwZXJpbWVudHMub3JpZ2luX2RpdmVyc2l0eS5yZWNvdmVyeV9zdGF0ZSBpbXBvcnQgRk9SRU5TSUNfU0hBLCBQQVJFTlRfU0hBLCBQQVJFTlRfU0VBTF9TSEEK"
+        },
+        {
+          "start": 981,
+          "end": 1024,
+          "before": "Uk9PVCA9IFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnRzWzFdCg==",
+          "after": "Uk9PVCA9IFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnRzWzJdCg=="
+        },
+        {
+          "start": 8462,
+          "end": 8583,
+          "before": "ICAgIGZvciBuYW1lIGluICgicGhhc2U4L2NvbWJhdF9hZG1pc3Npb25fdjEucHkiLCAicGhhc2U4L3JlcGxhY2VtZW50X3dhdmVfdjEucHkiLAo=",
+          "after": "ICAgIGZvciBuYW1lIGluICgiZXhwZXJpbWVudHMvb3JpZ2luX2RpdmVyc2l0eS9jb21iYXRfYWRtaXNzaW9uLnB5IiwgImV4cGVyaW1lbnRzL29yaWdpbl9kaXZlcnNpdHkvcmVwbGFjZW1lbnRfd2F2ZS5weSIsCg=="
+        },
+        {
+          "start": 20296,
+          "end": 20413,
+          "before": "ICAgICAgICAgICAgICAgICAgICAgICAgIGYnIi52ZW52XFxTY3JpcHRzXFxweXRob24uZXhlIiAtQiAtbSBwaGFzZTgucmVwbGFjZW1lbnRfd2F2ZV92MSB7bW9kZX0gJwo=",
+          "after": "ICAgICAgICAgICAgICAgICAgICAgICAgIGYnIi52ZW52XFxTY3JpcHRzXFxweXRob24uZXhlIiAtQiAtbSBleHBlcmltZW50cy5vcmlnaW5fZGl2ZXJzaXR5LnJlcGxhY2VtZW50X3dhdmUge21vZGV9ICcK"
+        },
+        {
+          "start": 23032,
+          "end": 23104,
+          "before": "ICAgICAgICBmcm9tIHBoYXNlOC5kZXZlbG9wbWVudF9ldmFsdWF0b3JfdjEgaW1wb3J0IG5hdGl2ZV9jYXNlCg==",
+          "after": "ICAgICAgICBmcm9tIGV4cGVyaW1lbnRzLm9yaWdpbl9kaXZlcnNpdHkuZXZhbHVhdGlvbiBpbXBvcnQgbmF0aXZlX2Nhc2UK"
+        }
+      ]
+    },
+    "release/phase9c_v1/artifact_manifest.json": {
+      "new_path": "provenance/historical_statistics_manifest.json",
+      "original_sha256": "2d4cddbbcd65bf2a25493c060a19c1b700fd10af2178d4031d0d5da6a522f770",
+      "sha256": "2d4cddbbcd65bf2a25493c060a19c1b700fd10af2178d4031d0d5da6a522f770",
+      "original_bytes": 3441,
+      "bytes": 3441,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/hp_paired_by_hp.csv": {
+      "new_path": "reproducibility/saved_statistics/data/hp_paired_by_hp.csv",
+      "original_sha256": "f50c667cb7fa80a594bb256d156717d204b53ce8b20cc26abde151bc16ae4a24",
+      "sha256": "f50c667cb7fa80a594bb256d156717d204b53ce8b20cc26abde151bc16ae4a24",
+      "original_bytes": 1807,
+      "bytes": 1807,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/hp_per_seed.csv": {
+      "new_path": "reproducibility/saved_statistics/data/hp_per_seed.csv",
+      "original_sha256": "addbb44e2a9d0b4b080911a1f3dfc9f7f0d3360b62d0a8af76b1ff40a47484fd",
+      "sha256": "addbb44e2a9d0b4b080911a1f3dfc9f7f0d3360b62d0a8af76b1ff40a47484fd",
+      "original_bytes": 1673,
+      "bytes": 1673,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/learning_curve_mean.svg": {
+      "new_path": "reproducibility/saved_statistics/data/learning_curve_mean.svg",
+      "original_sha256": "8de07f74984860b7374c54291468f442f093323cd2b30844bf33404e4eae639e",
+      "sha256": "8de07f74984860b7374c54291468f442f093323cd2b30844bf33404e4eae639e",
+      "original_bytes": 2123,
+      "bytes": 2123,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/learning_curve_roots.svg": {
+      "new_path": "reproducibility/saved_statistics/data/learning_curve_roots.svg",
+      "original_sha256": "551b4278323d3586a6a35082df531f31bdbd63e2b314234dff18720077f1c456",
+      "sha256": "551b4278323d3586a6a35082df531f31bdbd63e2b314234dff18720077f1c456",
+      "original_bytes": 5375,
+      "bytes": 5375,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase5.json": {
+      "new_path": "reproducibility/saved_statistics/data/phase5.json",
+      "original_sha256": "2b6bff0514bb3108f020f10471041d0aa9980547f5e71cf7e7549ad520a79939",
+      "sha256": "2b6bff0514bb3108f020f10471041d0aa9980547f5e71cf7e7549ad520a79939",
+      "original_bytes": 2109,
+      "bytes": 2109,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase6r_learning.csv": {
+      "new_path": "reproducibility/saved_statistics/data/phase6r_learning.csv",
+      "original_sha256": "578beac268293e789ae02978f453103a0d4ba7e89dceb01eff37532ee45f3d23",
+      "sha256": "578beac268293e789ae02978f453103a0d4ba7e89dceb01eff37532ee45f3d23",
+      "original_bytes": 1655,
+      "bytes": 1655,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase6r_panels.csv": {
+      "new_path": "reproducibility/saved_statistics/data/phase6r_panels.csv",
+      "original_sha256": "d759ff6f8574fbb8b0469677627adb791d4b18b1fd48349e5982d6cc7ea05c0a",
+      "sha256": "d759ff6f8574fbb8b0469677627adb791d4b18b1fd48349e5982d6cc7ea05c0a",
+      "original_bytes": 1828,
+      "bytes": 1828,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase7h_arms.csv": {
+      "new_path": "reproducibility/saved_statistics/data/phase7h_arms.csv",
+      "original_sha256": "3c2fa7af2b06656e918bf1e43cc5fa84f743f01d2f38090d743691d4e47fd798",
+      "sha256": "3c2fa7af2b06656e918bf1e43cc5fa84f743f01d2f38090d743691d4e47fd798",
+      "original_bytes": 1500,
+      "bytes": 1500,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase7h_clear_vectors.json": {
+      "new_path": "reproducibility/saved_statistics/data/phase7h_clear_vectors.json",
+      "original_sha256": "b9c03c08db1104bf525b8fc14ea194bfcb3c460698b4deb1bcd9528e14485342",
+      "sha256": "b9c03c08db1104bf525b8fc14ea194bfcb3c460698b4deb1bcd9528e14485342",
+      "original_bytes": 4757,
+      "bytes": 4757,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase7h_paired.csv": {
+      "new_path": "reproducibility/saved_statistics/data/phase7h_paired.csv",
+      "original_sha256": "5d6e9fb5a3d41c8620e29b97d5db8a01ce42c207f965de18c4c54683b99a5122",
+      "sha256": "5d6e9fb5a3d41c8620e29b97d5db8a01ce42c207f965de18c4c54683b99a5122",
+      "original_bytes": 521,
+      "bytes": 521,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase7h_root_mean_sensitivity.csv": {
+      "new_path": "reproducibility/saved_statistics/data/phase7h_root_mean_sensitivity.csv",
+      "original_sha256": "756d0aee44518908e2b3dee0d7e7965584a86d181dca188a2e16051248b3bd51",
+      "sha256": "756d0aee44518908e2b3dee0d7e7965584a86d181dca188a2e16051248b3bd51",
+      "original_bytes": 421,
+      "bytes": 421,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase8_condition_metrics.csv": {
+      "new_path": "reproducibility/saved_statistics/data/phase8_condition_metrics.csv",
+      "original_sha256": "bb63fdc8223e7de0d0ecd93cfa6bfd2c2b39dda5ab8be7b52c11db4458b05b59",
+      "sha256": "bb63fdc8223e7de0d0ecd93cfa6bfd2c2b39dda5ab8be7b52c11db4458b05b59",
+      "original_bytes": 1416,
+      "bytes": 1416,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase8_joint_histogram.json": {
+      "new_path": "reproducibility/saved_statistics/data/phase8_joint_histogram.json",
+      "original_sha256": "4219717e8709de5adf97afc094047caeeba03f17d9fb0bf5da730fc1fde193bc",
+      "sha256": "4219717e8709de5adf97afc094047caeeba03f17d9fb0bf5da730fc1fde193bc",
+      "original_bytes": 58,
+      "bytes": 58,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase8_root_metrics.csv": {
+      "new_path": "reproducibility/saved_statistics/data/phase8_root_metrics.csv",
+      "original_sha256": "c8b0b113452313167260915790f923e4c04ab9769e4dbb919c65625e12a5d72f",
+      "sha256": "c8b0b113452313167260915790f923e4c04ab9769e4dbb919c65625e12a5d72f",
+      "original_bytes": 3522,
+      "bytes": 3522,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase8_update32_joint.json": {
+      "new_path": "reproducibility/saved_statistics/data/phase8_update32_joint.json",
+      "original_sha256": "53b28c5cbf8f92ae161465c67ce0a5d6b3cb6e5470d19dd1e1a31b46e7f150e9",
+      "sha256": "53b28c5cbf8f92ae161465c67ce0a5d6b3cb6e5470d19dd1e1a31b46e7f150e9",
+      "original_bytes": 169,
+      "bytes": 169,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/data/phase8_update32_paired.csv": {
+      "new_path": "reproducibility/saved_statistics/data/phase8_update32_paired.csv",
+      "original_sha256": "e33bd41d0ddb7d9b386ab578484eec87ee98c48966b09c28af408aafb2bd8d4d",
+      "sha256": "e33bd41d0ddb7d9b386ab578484eec87ee98c48966b09c28af408aafb2bd8d4d",
+      "original_bytes": 416,
+      "bytes": 416,
+      "kind": "exact",
+      "hunks": []
+    },
+    "release/phase9c_v1/reproduce.py": {
+      "new_path": "reproducibility/saved_statistics/reproduce.py",
+      "original_sha256": "b1fa8567ba321a91ab11e89dc85d6f9169cb2bc9d09646225c70cf1c508335d0",
+      "sha256": "b1fa8567ba321a91ab11e89dc85d6f9169cb2bc9d09646225c70cf1c508335d0",
+      "original_bytes": 5593,
+      "bytes": 5593,
+      "kind": "exact",
+      "hunks": []
+    }
+  },
+  "retired_alias_initializer": {
+    "path": "experiments/origin_diversity/__init__.py",
+    "sha256": "61b676139af625b1404d17903fdaddf0602543e39972fa5dc23dd81b18a9bfe7",
+    "reason": "The former alias facade is replaced by the real migrated package initializer."
+  },
+  "historical_protocol_policy": "Original hashes and records are not rebound or accepted as current execution authority. Original sealed protocols require their original checkout; existing guards fail closed on migrated bytes. Migration verification establishes source/layout preservation only.",
+  "mechanical_rules": [
+    [
+      "phase8/combat_admission_v1.py",
+      "experiments/origin_diversity/combat_admission.py"
+    ],
+    [
+      "phase8/development_evaluator_v1.py",
+      "experiments/origin_diversity/evaluation.py"
+    ],
+    [
+      "phase8/development_reuse_v1.py",
+      "experiments/origin_diversity/development_reuse.py"
+    ],
+    [
+      "phase8/development_wave_v2.py",
+      "experiments/origin_diversity/development_wave.py"
+    ],
+    [
+      "phase8/diversity_contract_v1.py",
+      "experiments/origin_diversity/contracts.py"
+    ],
+    [
+      "phase8/diversity_launcher_v1.py",
+      "experiments/origin_diversity/training.py"
+    ],
+    [
+      "phase8/event_admission_v2.py",
+      "experiments/origin_diversity/event_admission.py"
+    ],
+    [
+      "phase8/recovery_launcher_v1.py",
+      "experiments/origin_diversity/recovery.py"
+    ],
+    [
+      "phase8/recovery_state_v1.py",
+      "experiments/origin_diversity/recovery_state.py"
+    ],
+    [
+      "phase8/replacement_wave_v1.py",
+      "experiments/origin_diversity/replacement_wave.py"
+    ],
+    [
+      "phase8.",
+      "experiments.origin_diversity."
+    ],
+    [
+      "from phase8 import ",
+      "from experiments.origin_diversity import "
+    ],
+    [
+      "diversity_contract_v1",
+      "contracts"
+    ],
+    [
+      "diversity_launcher_v1",
+      "training"
+    ],
+    [
+      "development_evaluator_v1",
+      "evaluation"
+    ],
+    [
+      "development_reuse_v1",
+      "development_reuse"
+    ],
+    [
+      "development_wave_v2",
+      "development_wave"
+    ],
+    [
+      "event_admission_v2",
+      "event_admission"
+    ],
+    [
+      "combat_admission_v1",
+      "combat_admission"
+    ],
+    [
+      "recovery_state_v1",
+      "recovery_state"
+    ],
+    [
+      "recovery_launcher_v1",
+      "recovery"
+    ],
+    [
+      "replacement_wave_v1",
+      "replacement_wave"
+    ],
+    [
+      "release/phase9c_v1/",
+      "reproducibility/saved_statistics/"
+    ]
+  ],
+  "root_depth_adjustment": "Moved launcher ROOT parents[1] -> parents[2]"
+}

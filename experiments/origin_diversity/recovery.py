@@ -15,14 +15,14 @@ import sys
 import time
 import traceback
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
-from phase8 import diversity_contract_v1 as d
-from phase8 import recovery_state_v1 as r
-from phase8 import development_wave_v2 as w
-from phase8.event_admission_v2 import EventCatalog, EventAuthority, EVIDENCE, EVIDENCE_SHA
-from phase8.development_reuse_v1 import Authority, load, sha
-from phase8.diversity_launcher_v1 import write, error_record, verify_snapshot, merge_runtime
+from experiments.origin_diversity import contracts as d
+from experiments.origin_diversity import recovery_state as r
+from experiments.origin_diversity import development_wave as w
+from experiments.origin_diversity.event_admission import EventCatalog, EventAuthority, EVIDENCE, EVIDENCE_SHA
+from experiments.origin_diversity.development_reuse import Authority, load, sha
+from experiments.origin_diversity.training import write, error_record, verify_snapshot, merge_runtime
 
 VERSION = 'sealed-card-diversity-parent-child-launcher-1'
 PROTOCOL = ROOT/'output/phase8e_recovery_protocol_v1'
@@ -352,7 +352,7 @@ def wave_opened(plan,parent,authority,study,owners,bindings,manifest_sha):
     import torch
     from sts2_env.gym_env.card_ppo_model import CardActorCritic,ModelConfig,policy_digest
     from sts2_env.gym_env.card_training_evaluation import collect_case
-    from phase8.development_evaluator_v1 import native_case
+    from experiments.origin_diversity.evaluation import native_case
     from scripts import card_reliability as q
     torch.set_num_threads(1); output=OUTPUT/'development_wave';output.mkdir(exist_ok=False)
     ledger=w.WaveLedger(study.evaluation,readiness_verified=True);caught=None;combat=None;model=None;active=None

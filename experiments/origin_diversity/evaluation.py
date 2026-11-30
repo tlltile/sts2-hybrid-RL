@@ -7,8 +7,8 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 
-from phase8.diversity_contract_v1 import require,LEARNERS,CHECKPOINTS,EVALUATOR_VERSION
-from phase8.development_reuse_v1 import sha
+from experiments.origin_diversity.contracts import require,LEARNERS,CHECKPOINTS,EVALUATOR_VERSION
+from experiments.origin_diversity.development_reuse import sha
 
 def write(path,value):
     with Path(path).open('x',encoding='utf-8') as f:json.dump(value,f,indent=2,sort_keys=True,allow_nan=False);f.write('\n')

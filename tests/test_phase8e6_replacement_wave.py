@@ -5,8 +5,8 @@ from types import MappingProxyType, SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
-from phase8 import replacement_wave_v1 as replacement
-from phase8.diversity_contract_v1 import CHECKPOINTS, LEARNERS
+from experiments.origin_diversity import replacement_wave as replacement
+from experiments.origin_diversity.contracts import CHECKPOINTS, LEARNERS
 from tests import test_phase8e5_combat_admission as fixture
 from tests.test_phase8e5_combat_admission import Manager, NATIVE, ORIGIN, Rng, SITES, named_seed
 
@@ -42,7 +42,7 @@ class ReplacementTests(TestCase):
         self.assertEqual(len({row["assignment_id"] for row in rows}), 3840)
 
     def test_replacement_ticket_reaches_combat_guard_with_original_owner(self):
-        from phase8.development_evaluator_v1 import native_case
+        from experiments.origin_diversity.evaluation import native_case
         from scripts import card_reliability as reliability
         from sts2_env.core import rng
         from sts2_env.gym_env import compact_ppo_protocol

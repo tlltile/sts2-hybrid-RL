@@ -1,0 +1,47 @@
+{
+  "selected_classes": {
+    "test_phase8d2_contracts": [
+      "ContractTests",
+      "ReuseTests",
+      "DiscoveryTests",
+      "EvaluatorTests"
+    ],
+    "test_phase8d3_launcher": [
+      "LauncherTests"
+    ],
+    "test_phase8e2_contracts": [
+      "StateTests",
+      "WaveTests"
+    ],
+    "test_phase8e3_recovery": [
+      "LauncherTests"
+    ],
+    "test_phase8e5_combat_admission": [
+      "AdmissionTests"
+    ],
+    "test_phase8e6_replacement_wave": [
+      "ReplacementTests"
+    ],
+    "test_experiment_navigation": [
+      "ExperimentNavigationTests"
+    ],
+    "test_source_migration": [
+      "MigrationTests"
+    ]
+  },
+  "not_run": {
+    "test_phase8e2_contracts.EventTests": "10 metadata tests require non-public source-bound event catalog, G1 manifest and owner ledger; original hashes are intentionally not rebound.",
+    "test_phase8e2_contracts.ActualParentTests": "3 tests load actual historical policy checkpoint state (prohibited).",
+    "test_phase8e3_recovery.ActualStateTests": "2 tests load checkpoint/RNG-state files (prohibited).",
+    "test_phase8e3_recovery.LauncherTests.test_real_checkpoint_reader_accepts_zero_card_init_and_rejects_wrong_pair": "1 test deserializes a checkpoint (prohibited)."
+  },
+  "baseline_source_pin_issue": {
+    "paths": [
+      "sts2_env/run/run_manager.py",
+      "sts2_env/core/combat.py",
+      "sts2_env/core/rng.py",
+      "sts2_env/gym_env/compact_ppo_protocol.py"
+    ],
+    "finding": "Three CRLF pins differ from public LF files at baseline; production pins unchanged. Fixture now asserts public drift rejection and verifies exact immutable reference-byte hashes in a temporary directory."
+  }
+}

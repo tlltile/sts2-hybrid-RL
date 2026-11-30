@@ -5,9 +5,9 @@ from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
-from phase8.combat_admission_v1 import COMBAT, MANAGER, CombatAuthority, INT_MAX, _Sites, _code_at
-from phase8.development_reuse_v1 import Authority, Ticket, constructor_identity
-from phase8.development_wave_v2 import WaveLedger, slots
+from experiments.origin_diversity.combat_admission import COMBAT, MANAGER, CombatAuthority, INT_MAX, _Sites, _code_at
+from experiments.origin_diversity.development_reuse import Authority, Ticket, constructor_identity
+from experiments.origin_diversity.development_wave import WaveLedger, slots
 
 ORIGIN = 12293738
 NATIVE = 906741555
@@ -167,17 +167,37 @@ class AdmissionTests(TestCase):
 
     def test_source_and_runtime_drift_fail_before_guard_installation(self):
         a, t, owners, _, journal = self.fixture()
-        with patch("phase8.combat_admission_v1.runtime", return_value={}):
+        with patch("experiments.origin_diversity.combat_admission.runtime", return_value={}):
             with self.assertRaisesRegex(ValueError, "runtime drift"):
                 with a.guard(t, owners, journal, Rng, named_seed, a.forbidden):
                     self.fail("Guard opened despite runtime drift")
         a, t, owners, _, journal = self.fixture()
-        with patch("phase8.combat_admission_v1.runtime", return_value=a.evidence["runtime"]):
-            a._verify_source_runtime()
-            with patch("phase8.combat_admission_v1.sha", return_value="drift"):
-                with self.assertRaisesRegex(ValueError, "source drift"):
-                    with a.guard(t, owners, journal, Rng, named_seed, a.forbidden):
-                        self.fail("Guard opened despite source drift")
+        # The historical guard pins original source bytes, not the public LF export.
+        # Explicitly prove current export drift is rejected; do not rebind production pins.
+        from experiments.origin_diversity.combat_admission import SOURCE_SHA256
+        import hashlib
+        import tempfile
+        with patch("experiments.origin_diversity.combat_admission.runtime", return_value=a.evidence["runtime"]):
+            self.assertTrue(any(sha != hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+                                for path, sha in SOURCE_SHA256.items()))
+            with self.assertRaisesRegex(ValueError, "source drift"):
+                a._verify_source_runtime()
+            # Temporary read-only source fixtures must match the immutable hashes exactly.
+            with tempfile.TemporaryDirectory() as directory:
+                for path, expected in SOURCE_SHA256.items():
+                    raw = (ROOT / path).read_bytes()
+                    crlf = raw.replace(bytes([13, 10]), bytes([10])).replace(bytes([10]), bytes([13, 10]))
+                    pinned = raw if hashlib.sha256(raw).hexdigest() == expected else crlf
+                    self.assertEqual(hashlib.sha256(pinned).hexdigest(), expected)
+                    target = Path(directory) / path
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(pinned)
+                a.root = Path(directory)
+                a._verify_source_runtime()
+                with patch("experiments.origin_diversity.combat_admission.sha", return_value="drift"):
+                    with self.assertRaisesRegex(ValueError, "source drift"):
+                        with a.guard(t, owners, journal, Rng, named_seed, a.forbidden):
+                            self.fail("Guard opened despite source drift")
         self.assertEqual(Rng.calls, [])
 
     def test_frozen_bytecode_has_expected_call_lines(self):

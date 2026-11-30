@@ -19,7 +19,7 @@ from numbers import Integral
 import threading
 from types import MappingProxyType
 
-from phase8.diversity_contract_v1 import require,digest,evaluation_owner,ValidatedStudy,validate_study,FROZEN_KEYS,training_owner
+from experiments.origin_diversity.contracts import require,digest,evaluation_owner,ValidatedStudy,validate_study,FROZEN_KEYS,training_owner
 
 VERSION='phase8-exact-owned-development-reuse-1'
 DISCOVERY_VERSION='capacity-hypothesis-input-role-1'

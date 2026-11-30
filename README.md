@@ -25,7 +25,7 @@ Simulator transitions connect three decision owners:
 
 A card transition can cover many native decisions. Complete-episode collection gives terminal Monte Carlo targets with gamma=lambda=1. Compact Combat M0/M1 are separate 482-value experimental policies; they do not replace V1 in the hybrid.
 
-Start with [architecture and contracts](docs/architecture.md), then [experiment navigation](docs/experiments.md) and [extension guidance](docs/development.md). The descriptive [origin-diversity interface](experiments/origin_diversity/) returns the original, source-bound backend modules without duplicating their implementations.
+Start with [architecture and contracts](docs/architecture.md), then [experiment navigation](docs/experiments.md) and [extension guidance](docs/development.md). The [origin-diversity package](experiments/origin_diversity/) physically groups the contracts, training/evaluation orchestration, admission and recovery implementations.
 
 Source inspection and saved-statistics reproduction are supported. Fresh-install training/inference is **unverified**: public checkpoint binaries, exact external references and some historical protocol inputs are absent. See [environment](docs/environment.md), [checkpoint interfaces](docs/checkpoints.md) and [external inputs](docs/external_inputs.md). No live-agent quick start is claimed.
 
@@ -49,9 +49,9 @@ Overleaf is the editable manuscript source; GitHub archives research and report 
 |---|---|
 | [sts2_env/](sts2_env/) | Inherited simulator and project-specific RL, observations, rewards and strategy |
 | [experiments/](experiments/) | Descriptive experiment navigation and semantic interfaces |
-| [scripts/](scripts/), [phase8/](phase8/) | Canonical research implementations and source-bound orchestration |
+| [scripts/](scripts/), [experiments/origin_diversity/](experiments/origin_diversity/) | Research entry points and origin-diversity implementations |
 | [configurations/](configurations/), [tests/](tests/) | Reporting contracts and source tests |
-| [tools/](tools/), [release/](release/), [reporting/](reporting/) | Stable reproduction commands and hash-pinned saved evidence |
+| [tools/](tools/), [reproducibility/](reproducibility/), [reporting/](reporting/) | Stable reproduction commands and hash-pinned saved evidence |
 | [docs/](docs/) | Method, environment, reproduction and provenance guides |
 | [provenance/](provenance/), [report/](report/) | Source lineage, inventories and academic artifacts |
 

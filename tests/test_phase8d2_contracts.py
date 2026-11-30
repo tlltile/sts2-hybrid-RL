@@ -12,9 +12,9 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from phase8 import diversity_contract_v1 as d
-from phase8 import development_reuse_v1 as r
-from phase8 import development_evaluator_v1 as e
+from experiments.origin_diversity import contracts as d
+from experiments.origin_diversity import development_reuse as r
+from experiments.origin_diversity import evaluation as e
 
 class FakeRng:
     calls=[]

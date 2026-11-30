@@ -1,0 +1,88 @@
+{
+  "policy": "Exact exported bytes; UTF-8 LF",
+  "original_manifest_sha256": "a73f07de5db15861d15cf9a6ae88c68df8d6ea961f3144b46fac2756bea04ca2",
+  "bundled_files": {
+    "reproducibility/saved_statistics/data/hp_paired_by_hp.csv": {
+      "bytes": 1807,
+      "sha256": "f50c667cb7fa80a594bb256d156717d204b53ce8b20cc26abde151bc16ae4a24"
+    },
+    "reproducibility/saved_statistics/data/hp_per_seed.csv": {
+      "bytes": 1673,
+      "sha256": "addbb44e2a9d0b4b080911a1f3dfc9f7f0d3360b62d0a8af76b1ff40a47484fd"
+    },
+    "reproducibility/saved_statistics/data/learning_curve_mean.svg": {
+      "bytes": 2123,
+      "sha256": "8de07f74984860b7374c54291468f442f093323cd2b30844bf33404e4eae639e"
+    },
+    "reproducibility/saved_statistics/data/learning_curve_roots.svg": {
+      "bytes": 5375,
+      "sha256": "551b4278323d3586a6a35082df531f31bdbd63e2b314234dff18720077f1c456"
+    },
+    "reproducibility/saved_statistics/data/phase5.json": {
+      "bytes": 2109,
+      "sha256": "2b6bff0514bb3108f020f10471041d0aa9980547f5e71cf7e7549ad520a79939"
+    },
+    "reproducibility/saved_statistics/data/phase6r_learning.csv": {
+      "bytes": 1655,
+      "sha256": "578beac268293e789ae02978f453103a0d4ba7e89dceb01eff37532ee45f3d23"
+    },
+    "reproducibility/saved_statistics/data/phase6r_panels.csv": {
+      "bytes": 1828,
+      "sha256": "d759ff6f8574fbb8b0469677627adb791d4b18b1fd48349e5982d6cc7ea05c0a"
+    },
+    "reproducibility/saved_statistics/data/phase7h_arms.csv": {
+      "bytes": 1500,
+      "sha256": "3c2fa7af2b06656e918bf1e43cc5fa84f743f01d2f38090d743691d4e47fd798"
+    },
+    "reproducibility/saved_statistics/data/phase7h_clear_vectors.json": {
+      "bytes": 4757,
+      "sha256": "b9c03c08db1104bf525b8fc14ea194bfcb3c460698b4deb1bcd9528e14485342"
+    },
+    "reproducibility/saved_statistics/data/phase7h_paired.csv": {
+      "bytes": 521,
+      "sha256": "5d6e9fb5a3d41c8620e29b97d5db8a01ce42c207f965de18c4c54683b99a5122"
+    },
+    "reproducibility/saved_statistics/data/phase7h_root_mean_sensitivity.csv": {
+      "bytes": 421,
+      "sha256": "756d0aee44518908e2b3dee0d7e7965584a86d181dca188a2e16051248b3bd51"
+    },
+    "reproducibility/saved_statistics/data/phase8_condition_metrics.csv": {
+      "bytes": 1416,
+      "sha256": "bb63fdc8223e7de0d0ecd93cfa6bfd2c2b39dda5ab8be7b52c11db4458b05b59"
+    },
+    "reproducibility/saved_statistics/data/phase8_joint_histogram.json": {
+      "bytes": 58,
+      "sha256": "4219717e8709de5adf97afc094047caeeba03f17d9fb0bf5da730fc1fde193bc"
+    },
+    "reproducibility/saved_statistics/data/phase8_root_metrics.csv": {
+      "bytes": 3522,
+      "sha256": "c8b0b113452313167260915790f923e4c04ab9769e4dbb919c65625e12a5d72f"
+    },
+    "reproducibility/saved_statistics/data/phase8_update32_joint.json": {
+      "bytes": 169,
+      "sha256": "53b28c5cbf8f92ae161465c67ce0a5d6b3cb6e5470d19dd1e1a31b46e7f150e9"
+    },
+    "reproducibility/saved_statistics/data/phase8_update32_paired.csv": {
+      "bytes": 416,
+      "sha256": "e33bd41d0ddb7d9b386ab578484eec87ee98c48966b09c28af408aafb2bd8d4d"
+    },
+    "reproducibility/saved_statistics/reproduce.py": {
+      "bytes": 5593,
+      "sha256": "b1fa8567ba321a91ab11e89dc85d6f9169cb2bc9d09646225c70cf1c508335d0"
+    },
+    "reporting/final_values.csv": {
+      "bytes": 752,
+      "sha256": "0e3c40e66a045de6db80f178cf02e42c88ea336c9af2acf223f3f2245aeb1bb3"
+    },
+    "reporting/training_summary.json": {
+      "bytes": 3197,
+      "sha256": "4024852eccf6c93d04382775d8d88f4860317e6ca3ca9be52c94aba8f4b602b7"
+    },
+    "reporting/training_updates.csv": {
+      "bytes": 14623,
+      "sha256": "b5c215743bdea2ef4ccda97e37892e77522b71f4d39626588a48e408a7c04980"
+    }
+  },
+  "migration_baseline_commit": "12c0ee4c597eac1ec87d229ccdd2824f9f691480",
+  "historical_export_manifest_sha256": "2d4cddbbcd65bf2a25493c060a19c1b700fd10af2178d4031d0d5da6a522f770"
+}

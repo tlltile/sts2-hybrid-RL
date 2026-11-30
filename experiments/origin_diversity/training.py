@@ -14,10 +14,10 @@ import time
 import traceback
 import zipfile
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
-from phase8 import diversity_contract_v1 as d
-from phase8.development_reuse_v1 import Authority,DiscoveryClassifier,sha,load
+from experiments.origin_diversity import contracts as d
+from experiments.origin_diversity.development_reuse import Authority,DiscoveryClassifier,sha,load
 
 PROTOCOL=ROOT/'output/phase8d_diversity_protocol_v1'
 OUTPUT=ROOT/'output/phase8d_diversity_training_v1'
@@ -220,7 +220,7 @@ def launch_opened_learner(plan,expected,name,directory,complete):
         from sts2_env.gym_env.card_ppo_model import ModelConfig,policy_digest
         from sts2_env.gym_env.card_ppo_accounting import snapshot,summarize
         from scripts import card_reliability as q
-        from phase8.development_evaluator_v1 import evaluate_checkpoint
+        from experiments.origin_diversity.evaluation import evaluate_checkpoint
         learner=next(r for r in plan['learners'] if r['name']==name);initial=plan['initializations'][int(name[-1])-1]
         trainer=CardPPO(init_seed=initial['seed'],action_seed=learner['action_seed'],minibatch_seed=learner['minibatch_seed'],
             config=PPOConfig(**plan['frozen']['ppo']),model_config=ModelConfig(**plan['frozen']['model']),

@@ -11,8 +11,8 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from phase8 import diversity_launcher_v1 as l
-from phase8 import diversity_contract_v1 as d
+from experiments.origin_diversity import training as l
+from experiments.origin_diversity import contracts as d
 
 class LauncherTests(unittest.TestCase):
     def setUp(self):

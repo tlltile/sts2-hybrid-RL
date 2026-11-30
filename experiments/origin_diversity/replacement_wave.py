@@ -7,16 +7,16 @@ from pathlib import Path
 from types import MappingProxyType
 import zipfile
 
-from phase8 import development_wave_v2 as wave
-from phase8.combat_admission_v1 import CombatAuthority, VERSION as COMBAT_VERSION
-from phase8.development_evaluator_v1 import write
-from phase8.development_reuse_v1 import Authority, Ticket, constructor_identity, inventory, load, runtime, sha
-from phase8.diversity_contract_v1 import CHECKPOINTS, LEARNERS, ValidatedStudy, digest, require
-from phase8.diversity_launcher_v1 import error_record, verify_snapshot
-from phase8.event_admission_v2 import EVIDENCE, EVIDENCE_SHA, EventCatalog, VERSION as EVENT_VERSION
-from phase8.recovery_state_v1 import FORENSIC_SHA, PARENT_SHA, PARENT_SEAL_SHA
+from experiments.origin_diversity import development_wave as wave
+from experiments.origin_diversity.combat_admission import CombatAuthority, VERSION as COMBAT_VERSION
+from experiments.origin_diversity.evaluation import write
+from experiments.origin_diversity.development_reuse import Authority, Ticket, constructor_identity, inventory, load, runtime, sha
+from experiments.origin_diversity.contracts import CHECKPOINTS, LEARNERS, ValidatedStudy, digest, require
+from experiments.origin_diversity.training import error_record, verify_snapshot
+from experiments.origin_diversity.event_admission import EVIDENCE, EVIDENCE_SHA, EventCatalog, VERSION as EVENT_VERSION
+from experiments.origin_diversity.recovery_state import FORENSIC_SHA, PARENT_SHA, PARENT_SEAL_SHA
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 VERSION = "phase8e6-replacement-development-wave-1"
 PROTOCOL = ROOT / "output/phase8e6_replacement_protocol_v1"
 OUTPUT = ROOT / "output/phase8e6_replacement_wave_v1"
@@ -147,7 +147,7 @@ def source_bindings(recovery, catalog):
         if name.startswith("sts2_env/"):
             require(sources.get(name, expected) == expected, "Event source binding conflict")
             sources[name] = expected
-    for name in ("phase8/combat_admission_v1.py", "phase8/replacement_wave_v1.py",
+    for name in ("experiments/origin_diversity/combat_admission.py", "experiments/origin_diversity/replacement_wave.py",
                  "tests/test_phase8e6_replacement_wave.py", "tests/test_phase8e5_combat_admission.py"):
         sources[name] = sha(ROOT / name)
     for name, expected in sources.items():
@@ -349,7 +349,7 @@ def wrappers(manifest_sha, seal_sha):
                        ("DEVELOPMENT_WAVE.cmd", "--execute-development-wave")):
         with (PROTOCOL / name).open("x", encoding="ascii", newline="") as stream:
             stream.write(f'@echo off\r\ncd /d "{ROOT}" || exit /b 1\r\n'
-                         f'".venv\\Scripts\\python.exe" -B -m phase8.replacement_wave_v1 {mode} '
+                         f'".venv\\Scripts\\python.exe" -B -m experiments.origin_diversity.replacement_wave {mode} '
                          f'--manifest-sha256 {manifest_sha} --seal-sha256 {seal_sha}\r\n'
                          'exit /b %ERRORLEVEL%\r\n')
 
@@ -393,7 +393,7 @@ def collect_opened(plan, bindings, owners, authority, study):
     error = None
     try:
         import torch
-        from phase8.development_evaluator_v1 import native_case
+        from experiments.origin_diversity.evaluation import native_case
         from scripts import card_reliability as reliability
         from sts2_env.gym_env.card_ppo_model import CardActorCritic, ModelConfig, policy_digest
         from sts2_env.gym_env.card_training_evaluation import collect_case

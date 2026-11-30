@@ -14,11 +14,11 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import torch
-from phase8 import event_admission_v2 as e
-from phase8 import recovery_state_v1 as r
-from phase8 import development_wave_v2 as w
-from phase8 import diversity_contract_v1 as d
-from phase8.development_reuse_v1 import Authority, Ticket, constructor_identity, inventory, sha
+from experiments.origin_diversity import event_admission as e
+from experiments.origin_diversity import recovery_state as r
+from experiments.origin_diversity import development_wave as w
+from experiments.origin_diversity import contracts as d
+from experiments.origin_diversity.development_reuse import Authority, Ticket, constructor_identity, inventory, sha
 
 
 class FakeRng:
@@ -247,7 +247,7 @@ class StateTests(NoExecutionTests):
 
     def test_future_metadata_requires_exact_external_release_and_never_reclassifies_old(self):
         root = self.parent.root; directory = root/'output/phase8e_synthetic_protocol'; directory.mkdir(parents=True)
-        names = ('phase8/event_admission_v2.py', 'phase8/recovery_state_v1.py', 'phase8/development_wave_v2.py')
+        names = ('experiments/origin_diversity/event_admission.py', 'experiments/origin_diversity/recovery_state.py', 'experiments/origin_diversity/development_wave.py')
         for name in names:
             path = root/name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes((ROOT/name).read_bytes())
         source = {name: sha(root/name) for name in names}

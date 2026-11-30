@@ -1,48 +1,68 @@
-# Repository structure and compatibility map
+# Physical functional organization
+
+The phase-named implementation and release directories have been removed. There are no compatibility packages or duplicate implementations at those locations.
 
 | Area | Responsibility |
 |---|---|
-| sts2_env/core, run, content packages | Inherited simulator mechanics, with retained project modifications |
-| sts2_env/gym_env | Separate Combat, Compact, Card PPO and strategy contracts |
-| scripts | Training, evaluation, diagnostics and original protocol entry points |
-| experiments/origin_diversity | Descriptive lazy access to canonical diversity/admission/recovery modules |
-| phase8 | Canonical source-bound diversity/admission/recovery implementation |
-| configurations | Reported training contracts; no executable seed allocation |
-| tools | Stable saved-statistics, inventory and static checks |
-| release/phase9c_v1 | Immutable byte-bound evidence and compact statistical backend |
-| reporting | All-root training diagnostics and retained critic summaries |
-| tests | Source tests plus non-gameplay interface checks |
-| docs | Current method, reproduction, environment, provenance and extension guides |
-| provenance | Original lineage/hash fields and derived publication inventory |
-| report | Separate five-page report and two-page appendix; historical and supplied sources |
+| experiments/origin_diversity | Contracts, training/evaluation orchestration, constructor/event admission and authenticated recovery |
+| reproducibility/saved_statistics | Standard-library analysis backend, current manifest and original saved inputs |
+| provenance | Original source identities, immutable historical statistics manifest and explicit migration records |
+| sts2_env | Inherited simulator and separate Combat/Card/Compact/strategy implementations |
+| scripts | Research entry points and original version-specific protocol helpers |
+| docs, report, reporting, tests, tools | Guides, academic artifacts, diagnostics, tests and stable checks |
 
-## Document migration
+## Complete physical path mapping
 
-| Former path | Current guide | Compatibility |
+| Original path | Current path | Preservation |
 |---|---|---|
-| CHECKPOINTS.md | docs/checkpoints.md | Stable root redirect retained |
-| CONTRACTS.md | docs/architecture.md | Incoming links updated |
-| ENVIRONMENT.md | docs/environment.md | Incoming links updated |
-| REPRODUCIBILITY.md | docs/reproducibility.md | Stable root redirect retained |
-| RESULTS.md | docs/results.md | Stable root redirect retained |
-| SOURCE_INCLUSION_MANIFEST.md | docs/source_provenance.md | Stable root redirect retained |
-| VALIDATION.md | docs/validation.md | Incoming links updated |
-| WITHHELD_CONTENT.md | docs/external_inputs.md | Incoming links updated |
+| phase8/__init__.py | experiments/origin_diversity/__init__.py | exact |
+| phase8/combat_admission_v1.py | experiments/origin_diversity/combat_admission.py | mechanical-source-migration |
+| phase8/development_evaluator_v1.py | experiments/origin_diversity/evaluation.py | mechanical-source-migration |
+| phase8/development_reuse_v1.py | experiments/origin_diversity/development_reuse.py | mechanical-source-migration |
+| phase8/development_wave_v2.py | experiments/origin_diversity/development_wave.py | mechanical-source-migration |
+| phase8/diversity_contract_v1.py | experiments/origin_diversity/contracts.py | exact |
+| phase8/diversity_launcher_v1.py | experiments/origin_diversity/training.py | mechanical-source-migration |
+| phase8/event_admission_v2.py | experiments/origin_diversity/event_admission.py | mechanical-source-migration |
+| phase8/recovery_launcher_v1.py | experiments/origin_diversity/recovery.py | mechanical-source-migration |
+| phase8/recovery_state_v1.py | experiments/origin_diversity/recovery_state.py | mechanical-source-migration |
+| phase8/replacement_wave_v1.py | experiments/origin_diversity/replacement_wave.py | mechanical-source-migration |
+| release/phase9c_v1/artifact_manifest.json | provenance/historical_statistics_manifest.json | exact |
+| release/phase9c_v1/data/hp_paired_by_hp.csv | reproducibility/saved_statistics/data/hp_paired_by_hp.csv | exact |
+| release/phase9c_v1/data/hp_per_seed.csv | reproducibility/saved_statistics/data/hp_per_seed.csv | exact |
+| release/phase9c_v1/data/learning_curve_mean.svg | reproducibility/saved_statistics/data/learning_curve_mean.svg | exact |
+| release/phase9c_v1/data/learning_curve_roots.svg | reproducibility/saved_statistics/data/learning_curve_roots.svg | exact |
+| release/phase9c_v1/data/phase5.json | reproducibility/saved_statistics/data/phase5.json | exact |
+| release/phase9c_v1/data/phase6r_learning.csv | reproducibility/saved_statistics/data/phase6r_learning.csv | exact |
+| release/phase9c_v1/data/phase6r_panels.csv | reproducibility/saved_statistics/data/phase6r_panels.csv | exact |
+| release/phase9c_v1/data/phase7h_arms.csv | reproducibility/saved_statistics/data/phase7h_arms.csv | exact |
+| release/phase9c_v1/data/phase7h_clear_vectors.json | reproducibility/saved_statistics/data/phase7h_clear_vectors.json | exact |
+| release/phase9c_v1/data/phase7h_paired.csv | reproducibility/saved_statistics/data/phase7h_paired.csv | exact |
+| release/phase9c_v1/data/phase7h_root_mean_sensitivity.csv | reproducibility/saved_statistics/data/phase7h_root_mean_sensitivity.csv | exact |
+| release/phase9c_v1/data/phase8_condition_metrics.csv | reproducibility/saved_statistics/data/phase8_condition_metrics.csv | exact |
+| release/phase9c_v1/data/phase8_joint_histogram.json | reproducibility/saved_statistics/data/phase8_joint_histogram.json | exact |
+| release/phase9c_v1/data/phase8_root_metrics.csv | reproducibility/saved_statistics/data/phase8_root_metrics.csv | exact |
+| release/phase9c_v1/data/phase8_update32_joint.json | reproducibility/saved_statistics/data/phase8_update32_joint.json | exact |
+| release/phase9c_v1/data/phase8_update32_paired.csv | reproducibility/saved_statistics/data/phase8_update32_paired.csv | exact |
+| release/phase9c_v1/reproduce.py | reproducibility/saved_statistics/reproduce.py | exact |
 
-STAGING_VALIDATION.md was a redundant preparation receipt and is removed from the active tree. Its bytes remain in Git history. The detailed generated Markdown source table was consolidated into the machine-readable inventory plus the [source guide](source_provenance.md); original source hashes remain available there.
+The former lazy alias initializer was removed; the relocated package now contains the real modules. Imports, module CLI strings, launcher repository-root discovery, source-path references in new protocol construction, test imports/fixtures and package discovery use current locations.
 
-## Source paths intentionally preserved
+Evidence file basenames and JSON/CSV/statistical keys retain scientific identifiers. No phase-named directories remain. Earlier phase5/S2D/S2F test/script names and protocol constants distinguish different historical runs.
 
-No canonical research source file was moved. The [semantic module map](../experiments/origin_diversity/) exposes descriptive attribute names over the same backend objects. This preserves code filenames, import identity, source-binding checks and checkpoint/protocol references.
+## Independent preservation verification
 
-Historical source-bound paths cannot be renamed safely by editing documentation alone: admission/recovery contracts contain path and source-hash checks. Rebinding those contracts would change the scientific execution prerequisites. Semantic access and navigation are used instead.
+[Migration records](../provenance/path_migration.json) pin the baseline commit, original/current SHA256s and reversible source-layout edits for all 29 moved files. Exact moves preserve bytes. Edited modules differ only by import/module/source-path references and launcher root depth.
 
-The archived statistics backend is kept at its original location because its manifest binds exact paths and bytes. The three public tools remain the supported entry points. The optional NumPy driver recomputes conditional resamples; it is not redundant with the standard-library retained-interval workflow.
+    python -I -B tools/verify_migration.py --git-baseline
 
-Small repeated damage/block helpers in inherited simulator files and synthetic test fixtures were identified. They remain separate because consolidating them would require simulator-fidelity validation outside this maintenance task. Protocol-specific configuration readers enforce different role/version/ownership contracts and are not merged based on similar names.
+This independently compares restored originals with actual Git objects from baseline 12c0ee4c597eac1ec87d229ccdd2824f9f691480. Regenerated inventory hashes alone are not the preservation proof. Package integrity also runs file-only migration checks.
 
-## Retained identifiers
+## Historical execution contracts remain strict
 
-phase6r identifies compact saved evidence; phase7g identifies card training diagnostics; phase7h identifies the independent paired card assessment; phase8 identifies diversity protocols. Earlier phase5/S2D/S2F script names distinguish historical simulator/version/assessment protocols, not interchangeable evaluation commands.
+Original source hashes, owner ledgers, sealed manifests and checkpoint formats are not rewritten. Historical checks do not automatically accept migrated code or remapped hashes. Replaying an original sealed run requires its original Git checkout and external artifacts; current source is not a newly authorized continuation of those runs.
 
-Evidence keys, statistical output keys, model metadata, source snapshots, report text, protocol version constants and owner labels retain their historical identifiers. [Experiment navigation](experiments.md) explains them without requiring chronological project knowledge.
+Exact restrictions include development_reuse.Authority.assert_live/authorize_plan source bindings; recovery_state authenticated_child_metadata/authenticate_parent bindings and fixed parent hashes; event_admission.EventCatalog.load original catalog/G1/owner hashes; combat_admission.CombatAuthority._verify_source_runtime immutable native source pins; and launcher snapshot membership/hash checks. These checks still fail closed.
+
+A baseline normalization issue is explicit: the combat guard pins CRLF versions of run_manager.py, combat.py and rng.py, while public copies use LF. Production pins are unchanged. The drift test proves public bytes are rejected and validates its nominal fixture only after checking immutable original hashes.
+
+The original statistics manifest remains exact at provenance/historical_statistics_manifest.json. Its current-path counterpart is reproducibility/saved_statistics/artifact_manifest.json; saved data and result computation are unchanged.

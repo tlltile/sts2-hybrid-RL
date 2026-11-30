@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 
-from phase8.diversity_contract_v1 import require
-from phase8.development_reuse_v1 import Authority, exact_constructor_guard, load, sha
+from experiments.origin_diversity.contracts import require
+from experiments.origin_diversity.development_reuse import Authority, exact_constructor_guard, load, sha
 
 VERSION = 'phase8-source-bound-event-admission-2'
 EVIDENCE = 'output/phase8d2_contract_readiness_v1/development_reuse_evidence_release.json'
@@ -119,11 +119,11 @@ class EventAuthority(Authority):
         return super().admit(ticket, supplied_seed, name, counter, effective, owners, forbidden)
 
     def authorize_wave(self, parent, spec, owners, checkpoints, training_summary):
-        from phase8.development_wave_v2 import authorize_case_contract
+        from experiments.origin_diversity.development_wave import authorize_case_contract
         return authorize_case_contract(self, parent, spec, owners, checkpoints, training_summary)
 
     def ticket(self, study, row, owners, forbidden):
-        from phase8.development_wave_v2 import issue_ticket
+        from experiments.origin_diversity.development_wave import issue_ticket
         return issue_ticket(self, study, row, owners, forbidden)
 
     def assert_live(self, approved_active_files=None):

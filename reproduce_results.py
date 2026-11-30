@@ -5,7 +5,7 @@ from math import isclose, sqrt
 from pathlib import Path
 from statistics import mean, stdev
 
-SCRIPT = Path(__file__).resolve().parent / "release/phase9c_v1/reproduce.py"
+SCRIPT = Path(__file__).resolve().parent / "reproducibility/saved_statistics/reproduce.py"
 spec = importlib.util.spec_from_file_location("phase9c_reproduce", SCRIPT)
 evidence = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(evidence)

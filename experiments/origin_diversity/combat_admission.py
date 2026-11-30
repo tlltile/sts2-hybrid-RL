@@ -9,9 +9,9 @@ from dataclasses import dataclass
 import sys
 from types import CodeType, FrameType, MappingProxyType
 
-from phase8.development_reuse_v1 import Ticket, exact_constructor_guard, runtime, sha
-from phase8.diversity_contract_v1 import require
-from phase8.event_admission_v2 import EventAuthority, TABLE_SHA
+from experiments.origin_diversity.development_reuse import Ticket, exact_constructor_guard, runtime, sha
+from experiments.origin_diversity.contracts import require
+from experiments.origin_diversity.event_admission import EventAuthority, TABLE_SHA
 
 VERSION = "phase8-source-bound-combat-admission-1"
 MANAGER = "sts2_env/run/run_manager.py"

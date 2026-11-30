@@ -13,7 +13,7 @@ The dispatch structure has three owners: frozen Combat V1 for tactical combat, C
 | Card training and scheduling | scripts/train_card_ppo.py; card_ppo_schedule.py and related role/protocol helpers |
 | Tactical combat, continuation and HP mixture | scripts/train_combat.py; scripts/train_combat_hp.py; gym_env/run_native_combat.py; hp_curriculum.py |
 | Compact M0/M1 controlled intervention | gym_env/compact_mvp_observation.py; compact_mvp_env.py; compact_ppo_runner.py; scripts/compact_ppo.py |
-| Exploratory diversity/recovery execution sources | phase8/; no historical origin/role ledgers included |
+| Exploratory diversity/recovery execution sources | experiments/origin_diversity/; no historical origin/role ledgers included |
 
 Unprefixed gym_env names in this table are under sts2_env/gym_env/.
 

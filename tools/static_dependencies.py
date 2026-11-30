@@ -12,7 +12,7 @@ def exists_module(name):
 
 
 def inspect():
-    files = [p for directory in ("sts2_env", "scripts", "tests", "phase8", "experiments") for p in (ROOT / directory).rglob("*.py")]
+    files = [p for directory in ("sts2_env", "scripts", "tests", "experiments", "reproducibility") for p in (ROOT / directory).rglob("*.py")]
     files += [ROOT / name for name in ("run_agent.py", "card_reference_cache.py", "reproduce_results.py")]
     missing, parsed = [], 0
     external = set()
@@ -31,7 +31,7 @@ def inspect():
                 else:
                     names = [node.module]
             for name in names:
-                if name.split(".")[0] in ("sts2_env", "scripts", "tests", "phase8", "experiments"):
+                if name.split(".")[0] in ("sts2_env", "scripts", "tests", "experiments", "reproducibility", "phase8"):
                     if not exists_module(name):
                         missing.append(dict(path=path.relative_to(ROOT).as_posix(), line=node.lineno, module=name))
                 else:

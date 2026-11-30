@@ -24,9 +24,10 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["sts2_env*", "scripts*", "phase8*", "experiments*"]
+include = ["sts2_env*", "scripts*", "experiments*", "reproducibility*"]
 
 [tool.setuptools.package-data]
+reproducibility = ["saved_statistics/artifact_manifest.json", "saved_statistics/data/*"]
 sts2_env = ["gym_env/*.json", "gym_env/schemas/*.json", "web/static/*.html"]
 
 [tool.pytest.ini_options]

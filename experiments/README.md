@@ -1,11 +1,13 @@
 # Experiments
 
-Use the [research-question index](../docs/experiments.md) for implementation, configuration, evidence, statistics commands and report sections.
+[Origin diversity](origin_diversity/) physically contains its contracts, training, evaluation, recovery and source-bound admission modules. These are the implementations, not aliases or copies of another package.
 
-[origin_diversity/](origin_diversity/) provides a lazy semantic namespace over the canonical diversity, admission and recovery modules. For example, source users can access the pure metadata contract through:
+Use the [experiment index](../docs/experiments.md) for research question, implementation, configuration, evidence, reproduction command and report section.
+
+Imports use normal Python modules, for example:
 
     from experiments.origin_diversity import contracts
 
-The public attributes are contracts, training, evaluation, development_reuse, development_wave, event_admission, combat_admission, recovery_state, recovery and replacement_wave. Each returns its original backend module object. This is an import interface, not a training/evaluation command; dotted imports such as experiments.origin_diversity.contracts are not provided.
+CLI help is available through the training, recovery and replacement_wave modules. Runtime execution still requires exact external artifacts and permissions; help does not validate those prerequisites.
 
-Canonical source-bound implementations remain under [phase8/](../phase8/). Moving them would change paths/hashes authenticated by historical recovery and constructor-admission protocols. The semantic interface neither changes those checks nor makes missing artifacts available.
+[Migration mapping](../docs/repository_map.md) records every former path. Historical protocols retain their original identifiers and hashes and are not automatically authorized against relocated source.

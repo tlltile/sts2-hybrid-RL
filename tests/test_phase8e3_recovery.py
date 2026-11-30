@@ -14,12 +14,12 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tests'))
-from phase8 import recovery_launcher_v1 as l
-from phase8 import diversity_contract_v1 as d
-from phase8 import recovery_state_v1 as r
-from phase8 import development_wave_v2 as w
-from phase8.diversity_launcher_v1 import write
-from phase8.development_reuse_v1 import sha,load
+from experiments.origin_diversity import recovery as l
+from experiments.origin_diversity import contracts as d
+from experiments.origin_diversity import recovery_state as r
+from experiments.origin_diversity import development_wave as w
+from experiments.origin_diversity.training import write
+from experiments.origin_diversity.development_reuse import sha,load
 from test_phase8e2_contracts import fixture,target,denied
 
 
