@@ -58,7 +58,9 @@ See the [source inclusion guide](SOURCE_INCLUSION_MANIFEST.md).
 
 ## Final Report
 
-Read the [final report PDF](report/EE6885_Final_Report.pdf) (Revision 3), [LaTeX](report/main.tex) and [report notes](report/README.md). Scientific content is frozen.
+The [Final Report](report/EE6885_Final_Report.pdf) is the primary course report: the finalized Overleaf PDF, with five pages total and no embedded appendices. The condensed Supplementary Appendix, containing supporting experimental details, is pending. Source code and saved-statistics reproduction are available elsewhere in this repository. See [report archive notes](report/README.md). Research results and conclusions remain frozen.
+
+Overleaf is the authoritative editable source; GitHub archives report deliveries. CourseWorks remains the intended formal submission destination, subject to the assignment instructions.
 
 The report builds on Sutton and Barto (2018), PPO, GAE, invalid-action masking, curriculum learning and Deep Sets. Full metadata is in the [bibliography](report/example_paper.bib). Shared scoring/pooling is conceptual background, not an exact Deep Sets implementation.
 

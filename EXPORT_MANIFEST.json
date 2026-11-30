@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "scope": "Published research repository; external checkpoints and reference corpora excluded",
   "publication": "Published; see UPSTREAM_ATTRIBUTION.md",
-  "byte_policy": "UTF-8 LF for derived text; immutable Revision 3 files exact; Git content conversion disabled",
+  "byte_policy": "UTF-8 LF for derived text; historical Revision 3 source artifacts exact; final report PDF exact supplied Overleaf bytes; Git content conversion disabled",
   "files": {
     ".gitattributes": {
       "bytes": 254,
@@ -89,16 +89,16 @@
       "sha256": "31020ba292db0db2e05b4bb0b729f8af9389a0f32c703e2645afe77bb8c55417"
     },
     "provenance/source_inventory.json": {
-      "bytes": 567862,
-      "sha256": "d7b658daa5c215902929e25fcc3b28fe63bc317f752d22fddf1d93a5c8a5ff78"
+      "bytes": 569120,
+      "sha256": "b9f6546b2ba48fe4bf64b7063739732af2d78784442cc48f980c2a9d092c6cbd"
     },
     "pyproject.toml": {
       "bytes": 712,
       "sha256": "21bce12ded3b360834716019c539f7ea432c500af19b7bb11f9f3ab8412def14"
     },
     "README.md": {
-      "bytes": 5598,
-      "sha256": "120c219554ae7e327b6a3b5077fc704169e63399a2527a37ac10fb86c78d4944"
+      "bytes": 6055,
+      "sha256": "2514633e0b88fa5bdcf19047d1460397f135dbf2e5602facbe14e53623233b93"
     },
     "release/phase9c_v1/artifact_manifest.json": {
       "bytes": 3441,
@@ -189,8 +189,8 @@
       "sha256": "ed3f61a9810c4fb0958b2ad3cbd304083713ef1a4ec12eb29749281c1bd8f058"
     },
     "report/EE6885_Final_Report.pdf": {
-      "bytes": 104134,
-      "sha256": "2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334"
+      "bytes": 191653,
+      "sha256": "fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994"
     },
     "report/example_paper.bib": {
       "bytes": 2187,
@@ -225,8 +225,8 @@
       "sha256": "86e1263e8a5dab17883ef970f73bde02bfcb2c309fef1e1798ce18399b2697d7"
     },
     "report/README.md": {
-      "bytes": 869,
-      "sha256": "59cc04a55bc6ff3defd4018d6080141b88684a904dd31467c7e17dfc9aa6240e"
+      "bytes": 1912,
+      "sha256": "d8b293a2e8dc985746b9ab400ac82d8b1b7554ce986e82b66888c5f4e3720bc3"
     },
     "report/supplementary.tex": {
       "bytes": 25988,
@@ -525,8 +525,8 @@
       "sha256": "a542f0086fc7dc19341a8dc74a6c0f88231657253988a95276e4abe6bb4cd677"
     },
     "SOURCE_INCLUSION_MANIFEST.md": {
-      "bytes": 230262,
-      "sha256": "f51b992571e880efb73ae55ebb2b2f1b75833afee2744af743b8d458ec5efee8"
+      "bytes": 230246,
+      "sha256": "702efa250ada15d63761578cc88c898dac076f1b3dc558e8258ed87962b5fd73"
     },
     "STAGING_VALIDATION.md": {
       "bytes": 4504,
@@ -2005,8 +2005,8 @@
       "sha256": "b7db892d9634c75bac46ed047a04f187af6b38c59482abdd4f938941265511cd"
     },
     "VALIDATION.md": {
-      "bytes": 1951,
-      "sha256": "56af86593d9ac6718f70855bc44ba200251895d69cab22445dee8cfe21e371b8"
+      "bytes": 2161,
+      "sha256": "44d23f55f3d769589660d41ca3442cc0d5764bd6a2f192d552fb67ba1286ee1f"
     },
     "WITHHELD_CONTENT.md": {
       "bytes": 1913,
@@ -2014,5 +2014,6 @@
     }
   },
   "prepush_baseline_commit": "c8853e7a8eab90d28987a2f69ffe06d0c0c7dfb7",
-  "documentation_cleanup_baseline_commit": "25793d6b7a5da8796802c91cd0e3b0d7855ba241"
+  "documentation_cleanup_baseline_commit": "25793d6b7a5da8796802c91cd0e3b0d7855ba241",
+  "final_report_delivery_baseline_commit": "790f16ef4663d3c243bfd60e49eec381137c1b85"
 }

@@ -10,13 +10,13 @@ They reconstruct saved statistics with evidence integrity enabled, verify the cu
 
 ## Evidence and byte integrity
 
-The statistics manifest binds 20 script/data files. Derived text uses UTF-8/LF; frozen report files preserve original bytes. Git content conversion is disabled by .gitattributes. EXPORT_MANIFEST.json binds current published files except itself, avoiding a self-hash cycle.
+The statistics manifest binds 20 script/data files. Derived text uses UTF-8/LF; historical Revision 3 source artifacts preserve original bytes; the final report PDF is bound to its delivered Overleaf export. Git content conversion is disabled by .gitattributes. EXPORT_MANIFEST.json binds current published files except itself, avoiding a self-hash cycle.
 
 The final report is [EE6885_Final_Report.pdf](report/EE6885_Final_Report.pdf), SHA256:
 
-    2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334
+    fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994
 
-The renamed PDF has identical content to authoritative Revision 3.
+The PDF is the finalized five-page Overleaf export, with no embedded appendices. Historical Revision 3 source artifacts remain unchanged; see [delivery and supplement status](report/README.md).
 
 ## Historical records
 

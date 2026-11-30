@@ -11188,8 +11188,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "Phase 2 documentation only: explicit architecture/student boundary and six existing report references; no scientific changes",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "120c219554ae7e327b6a3b5077fc704169e63399a2527a37ac10fb86c78d4944",
-      "bytes": 5598,
+      "export_sha256": "2514633e0b88fa5bdcf19047d1460397f135dbf2e5602facbe14e53623233b93",
+      "bytes": 6055,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest",
       "phase1_candidate_sha256": "57a9b55539b5312ff6772330a5d601cfe0952b56f9846340bb4118ad302761ae"
@@ -11215,8 +11215,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "59cc04a55bc6ff3defd4018d6080141b88684a904dd31467c7e17dfc9aa6240e",
-      "bytes": 869,
+      "export_sha256": "d8b293a2e8dc985746b9ab400ac82d8b1b7554ce986e82b66888c5f4e3720bc3",
+      "bytes": 1912,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11382,8 +11382,8 @@
       "redistribution": "Review artifact; does not authorize public distribution",
       "transformation": "New UTF-8 LF file",
       "runnable": "Documentation/metadata",
-      "bytes": 230262,
-      "export_sha256": "f51b992571e880efb73ae55ebb2b2f1b75833afee2744af743b8d458ec5efee8",
+      "bytes": 230246,
+      "export_sha256": "702efa250ada15d63761578cc88c898dac076f1b3dc558e8258ed87962b5fd73",
       "direct_dependencies": [],
       "export_binding": "Final EXPORT_MANIFEST.json / outer archive SHA256"
     },
@@ -11401,16 +11401,15 @@
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/report/EE6885_Final_Report.pdf": {
-      "original_source": "revision3:EE6885_Final_Report_Revision3.pdf",
-      "original_sha256": "2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334",
-      "export_sha256": "2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334",
-      "bytes": 104134,
-      "lineage": "frozen authoritative report",
-      "purpose": "Unchanged Revision 3 manuscript/source/style",
-      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
-      "transformation": "Exact original bytes",
+      "original_source": "overleaf-export:EE6885_Final_report (1).pdf",
+      "original_sha256": "fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994",
+      "export_sha256": "fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994",
+      "bytes": 191653,
+      "lineage": "Author-supplied final Overleaf export",
+      "purpose": "Primary course report; five pages including references and contributions; no embedded supplement",
+      "transformation": "Exact supplied PDF bytes; no manuscript edits",
       "direct_dependencies": [],
-      "runnable": "Data/document only",
+      "runnable": "PDF document",
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/VALIDATION.md": {
@@ -11422,8 +11421,8 @@
       "runnable": "Documentation only",
       "transformation": "New UTF-8 LF document",
       "redistribution": "Project documentation; third-party notices remain separate",
-      "export_sha256": "56af86593d9ac6718f70855bc44ba200251895d69cab22445dee8cfe21e371b8",
-      "bytes": 1951
+      "export_sha256": "44d23f55f3d769589660d41ca3442cc0d5764bd6a2f192d552fb67ba1286ee1f",
+      "bytes": 2161
     }
   },
   "self_hash_policy": "Self-referential generated indices have null export hash; exact final bytes are bound by EXPORT_MANIFEST.json and outer ZIP SHA256.",
@@ -11524,5 +11523,27 @@
     "added_documents": [
       "VALIDATION.md"
     ]
+  },
+  "final_report_delivery": {
+    "baseline_commit": "790f16ef4663d3c243bfd60e49eec381137c1b85",
+    "source_filename": "EE6885_Final_report (1).pdf",
+    "report_pages": 5,
+    "report_sha256": "fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994",
+    "supplement_status": "Final condensed PDF pending; no historical appendix substituted",
+    "previous_report_record": {
+      "original_source": "revision3:EE6885_Final_Report_Revision3.pdf",
+      "original_sha256": "2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334",
+      "export_sha256": "2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334",
+      "bytes": 104134,
+      "lineage": "frozen authoritative report",
+      "purpose": "Unchanged Revision 3 manuscript/source/style",
+      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
+      "transformation": "Exact original bytes",
+      "direct_dependencies": [],
+      "runnable": "Data/document only",
+      "export_binding": "Per-file SHA256; final export manifest"
+    },
+    "editable_source": "Overleaf; cloud project not modified or verified",
+    "historical_latex": "Retained Revision 3 source artifacts unchanged; not the exact editable source of this final export"
   }
 }
