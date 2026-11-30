@@ -61,8 +61,8 @@
       "sha256": "2e697bb8ce61ad07ec398e44f551ba18d7692deeaf7bc315e02e43adb7e3aaec"
     },
     "docs/results.md": {
-      "bytes": 2473,
-      "sha256": "263f927b1538b5af400716f493cebfd9775aedb405e0d5a6141189b36523e923"
+      "bytes": 2894,
+      "sha256": "db46563e1ed196772d4265b33ec7d7579d5029d14f9750d45246d4c80adc7ee6"
     },
     "docs/source_provenance.md": {
       "bytes": 2612,
@@ -157,8 +157,8 @@
       "sha256": "a8ec0e9779dbbc2473eab76594b457ae29c07bab6cefc83a4980c449f74eaaf4"
     },
     "README.md": {
-      "bytes": 5953,
-      "sha256": "d128b1b1467b3b9d3a5a553b3179012f9e1828877fc53f2f8894ba358aadc135"
+      "bytes": 6234,
+      "sha256": "602d551f69ccae422f86b9028cba8e9d0a6a0369b35c2c098451fa85e3c566e9"
     },
     "report/algorithm.sty": {
       "bytes": 2223,
@@ -217,8 +217,8 @@
       "sha256": "86e1263e8a5dab17883ef970f73bde02bfcb2c309fef1e1798ce18399b2697d7"
     },
     "report/README.md": {
-      "bytes": 1593,
-      "sha256": "d8a6cd5e67cce0441d0ec7c3e13cd467564829bc04654d3f232ef1ccde4ef4e0"
+      "bytes": 1513,
+      "sha256": "2cc6e20cc4dd8b0280996552cd36fe9e5587c156cf5bcc232cb4c51c6553ee3e"
     },
     "report/source/EE6885_Supplementary_Appendix.tex": {
       "bytes": 11424,
