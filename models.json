@@ -46,5 +46,5 @@
   },
   "training_manifest_sha256": "dd2cd2edf7f177f3a83995f429fbd64f86a0bacd0c3b31c263c411a74e7a9458",
   "original_controller_config_sha256": "1480441e87097e0ad9531243c9a85923cdf221abca1cb04223b023545f26a082",
-  "derived_export_note": "Only source/config byte normalization; original archive/tensor identities unchanged. Inference NOT executed in staging."
+  "derived_export_note": "Historical source/config formatting metadata retained; full inference has not been independently verified from this public repository."
 }
