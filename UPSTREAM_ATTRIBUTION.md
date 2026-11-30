@@ -1,27 +1,15 @@
-# Upstream Attribution
+# Upstream Attribution and Acknowledgments
 
-This project builds upon [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), which provides the underlying Python-native *Slay the Spire 2* simulator, game mechanics, and reinforcement learning environment.
+This project builds on [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), which provides the Python-native *Slay the Spire 2* simulator and underlying game environment. The retained upstream base is `5d874e855ae1d0550d5c30416fadd7dbb0d133b7`.
 
-The [upstream README](https://github.com/zhiyue/sts2-rl-agent/blob/main/README.md) explicitly states that it is intended for research and educational purposes. I have also personally contacted the original author by email regarding the use and extension of their work for this academic research project.
+## Research Extensions
 
-The retained upstream base is 5d874e855ae1d0550d5c30416fadd7dbb0d133b7, established by retained provenance; it is not a claim about the current upstream head.
+This repository adds a hybrid agent combining Combat PPO, candidate-aware Card Selection PPO, and a rule-based strategic controller. Other contributions include card-selection observations and action interfaces, complete-episode reward accounting, controlled combat and card-policy experiments, and evaluation and reproducibility utilities.
 
-## Project Extensions
-
-This repository extends the upstream implementation with:
-
-- A modular hybrid agent combining Combat PPO, candidate-aware Card Selection PPO, and rule-based strategic decisions.
-- A task-specific card-selection observation and action representation, including shared candidate scoring and a separate Skip action.
-- Complete-episode PPO training and terminal reward accounting for card selection.
-- Controlled experiments involving combat training, initial HP conditions, build-aware observations, and training-origin diversity.
-- Statistical evaluation, training diagnostics, and reproducibility materials.
-
-Combat PPO builds on SB3-contrib MaskablePPO, while the card-selection learner is implemented using PyTorch.
+Combat and Compact PPO use [SB3-contrib MaskablePPO](https://github.com/Stable-Baselines-Team/stable-baselines3-contrib); the card-selection learner uses [PyTorch](https://pytorch.org/). The research applies established PPO methods rather than introducing a new PPO algorithm.
 
 ## Acknowledgments
 
-I would like to thank the contributors of [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent) for developing and sharing the underlying simulator and reinforcement learning infrastructure, which provided an important foundation for this project.
+Thanks to the author and contributors of [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent) for the simulator and reinforcement learning environment, and to **Mega Crit** for creating *Slay the Spire 2*. We also acknowledge the PyTorch, Stable-Baselines3, and SB3-contrib communities.
 
-I would also like to acknowledge **Mega Crit**, the developer of *Slay the Spire 2*, for creating the game and supporting community creativity through [modding](https://megacrit.com/faq/) and [Steam Workshop integration](https://steamcommunity.com/workshop/about/?appid=2868840&l=english). The game's strategic depth and deck-building mechanics provide a compelling environment for exploring reinforcement learning and long-horizon decision-making.
-
-Finally, I acknowledge the developers and contributors of PyTorch, Stable-Baselines3, and SB3-contrib for providing the reinforcement learning tools used in this research.
+Third-party code and game-related materials remain attributable to their respective creators.
