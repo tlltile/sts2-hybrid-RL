@@ -1,27 +1,27 @@
-# Withheld and access-dependent content
+# Excluded and access-dependent content
 
-The repository directory is the proposed GitHub tree. Sibling instructor-access-only and validation directories are **not** part of its export.
+The public repository contains source code, the frozen report and selected statistics evidence. The following materials are not bundled.
 
-## Staged instructor-access candidates — decision required
+## External execution prerequisites
 
-- Four final sanitized checkpoints: Combat V1 and all three Card update-32 roots. No selected-best policy or full checkpoint history.
-- Required game-derived docs/CARDS_REFERENCE.md.
-- Original frozen_source.json and opened development_origins.json.
-- The unchanged Revision 3 source/evidence ZIP, including original origin-linked extracts and workstation provenance paths.
+- Four final sanitized checkpoints: Combat V1 and all three Card update-32 roots. No best policy is selected. See [checkpoint interfaces](CHECKPOINTS.md).
+- Exact game-derived docs/CARDS_REFERENCE.md and the matching reference corpus or qualified cache.
+- Original source bindings and development allowlists required by some historical workflows.
+- The original Revision 3 source/evidence ZIP, whose case extracts and provenance contain origin identifiers and workstation paths.
 
-These copies are prepared locally for review, not permission to publish or transfer them. The parent instructor inventory records original source/hash and purpose. The complete upstream-derived source in the proposed repository itself also needs a public redistribution decision.
+These materials remain separate from the public repository. Their availability and applicable access conditions must be established separately. Their absence limits live execution, not inspection of published source.
 
-## Excluded entirely from this staging export
+## Excluded content
 
-- Raw decompiled C# (including the 579-file external corpus), DLL/PCK/game assets and C# bridge projects.
-- Research .git/history, credentials, environments, caches, temporary directories and raw output trees.
-- Original training/evaluation role/origin/RNG ledgers, complete case journals and unnecessary checkpoint histories.
-- Generated game-derived reference cache, which was not generated in this phase.
+- Raw decompiled C#, DLL/PCK/game assets and C# bridge projects.
+- Credentials, environments, caches, temporary files and raw research output trees.
+- Private training/evaluation origin, role and RNG ledgers, complete case journals and unnecessary checkpoint histories.
+- Generated game-derived reference caches.
 
-No historical evidence was deleted or rewritten. Authorized matching external reference access is still required for faithful native execution.
+Historical evidence remains intact. Matching external references are required for faithful native execution.
 
-## Public-facing review
+## Public reporting subset
 
-The frozen report PDF/source includes the student's course contact and already disclosed illustrative origin examples. Its bytes are unchanged. The public statistics use anonymous aligned outcomes, aggregate tables and all-root update metrics; no raw origin allocations or final journals are needed.
+The frozen report retains its original course contact and illustrative origin examples. Public statistics use anonymous aligned outcomes, aggregate tables and all-root update metrics; raw origin allocations and final journals are not required.
 
-training_updates.csv drops only its original source-locator column. Original SHA256 and transformation are recorded. Game IDs/schema vocabularies remain in the full source and require content review despite being necessary for structural completeness.
+The training_updates.csv export omits only its original source-locator column. Original SHA256 and transformation remain recorded. Game identities and mechanics are credited in [upstream attribution](UPSTREAM_ATTRIBUTION.md). No blanket license over third-party material is added.

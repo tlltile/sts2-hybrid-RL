@@ -14,7 +14,7 @@ release/phase9c_v1/artifact_manifest.json pins the exact 20 exported script/data
 
 ## Tier 1: complete source inspection
 
-The complete sts2_env structure, all project scripts, Phase 8 code and tests are retained. Source-level tests are included for inspection, but **none were collected/imported or run** in this phase. Some require native fixtures, external references or historical protocol artifacts. Static import-module existence does not establish runtime symbol, resource or platform compatibility.
+The complete sts2_env structure, all project scripts, Phase 8 code and tests are retained. Source-level tests are included for inspection, but the supported checks do not collect/import or run them. Some require native fixtures, external references or historical protocol artifacts. Static import-module existence does not establish runtime symbol, resource or platform compatibility.
 
 The [contracts guide](CONTRACTS.md) and [source inventory](SOURCE_INCLUSION_MANIFEST.md) identify implementations, direct imports, lineage and execution limitations. No fake environment stubs were introduced.
 
@@ -22,7 +22,7 @@ The [contracts guide](CONTRACTS.md) and [source inventory](SOURCE_INCLUSION_MANI
 
 run_agent.py and card_reference_cache.py are retained launch/reference helpers. They are not Quick Start commands in this package. In particular, run_agent.py --verify-models loads policies and was **not executed**.
 
-To consider future live execution, provide all of the following through an authorized access decision:
+Live execution requires all of the following:
 
 1. The four final sanitized weights at the paths in models.json.
 2. The exact required docs/CARDS_REFERENCE.md bytes and the hash-pinned 579-record reference corpus or qualified local cache. Raw C# files and generated cache are excluded.
@@ -37,4 +37,4 @@ The launcher retains native endpoint and source checks. Its exported source pins
 
 Training entry points and orchestration exist under scripts/ and phase8/. They still require original per-study manifests, role ledgers, reference inputs, checkpoints/optimizer state and fresh authorized protocols. Consumed original manifests and protected/opened panels are not new-training recipes. The inference source snapshot does not establish exact historical rerun equivalence.
 
-No training, gameplay, evaluation, replay, policy loading or origin allocation occurred during staging. The [withheld-content register](WITHHELD_CONTENT.md) describes missing access prerequisites.
+Saved-statistics validation performs no training, gameplay, evaluation, replay, policy loading or origin allocation. The [withheld-content register](WITHHELD_CONTENT.md) describes missing access prerequisites.

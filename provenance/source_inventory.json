@@ -10527,19 +10527,6 @@
       "runnable": "Data/document only",
       "export_binding": "Per-file SHA256; final export manifest"
     },
-    "repository/report/EE6885_Final_Report_Revision3.pdf": {
-      "original_source": "revision3:EE6885_Final_Report_Revision3.pdf",
-      "original_sha256": "2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334",
-      "export_sha256": "2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334",
-      "bytes": 104134,
-      "lineage": "frozen authoritative report",
-      "purpose": "Unchanged Revision 3 manuscript/source/style",
-      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "Data/document only",
-      "export_binding": "Per-file SHA256; final export manifest"
-    },
     "repository/report/example_paper.bib": {
       "original_source": "revision3:example_paper.bib",
       "original_sha256": "9156e5630c932a82926208366540dc01c1168cb7b0357455fdf99f9b4a7a83f9",
@@ -11123,8 +11110,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "9accf189c439d7e412bba3d1832c0af07fcc83fba86114a4f3ed75234c7a8966",
-      "bytes": 1773,
+      "export_sha256": "125645ee5e4bdbfbc465a7953477d061c49e3ff12c04c0a549bc62a007ae4f85",
+      "bytes": 1815,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11149,8 +11136,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "1409fcea11ace0cd13bb1cd5b2e6d018c6ab51f094f172e716f70800778ab851",
-      "bytes": 2728,
+      "export_sha256": "cfc5b3eab59ca39ce3912a3305fa2d52d78b7fe7e8944bb7743b3a9018c321db",
+      "bytes": 2718,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11162,8 +11149,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "3cedef4a2afdf03b73651d15b42abe749dde5b38bfe4ff35ddf82e680c687ac7",
-      "bytes": 2167,
+      "export_sha256": "630df3d89ce1af19f41dc53ac7c45930a2b0b231ab62783329df38a466f80940",
+      "bytes": 2126,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11201,8 +11188,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "Phase 2 documentation only: explicit architecture/student boundary and six existing report references; no scientific changes",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "87633f54b10a34f6669998dda9650cd7cb7bb60331d55ce9229a608d076a0001",
-      "bytes": 4793,
+      "export_sha256": "120c219554ae7e327b6a3b5077fc704169e63399a2527a37ac10fb86c78d4944",
+      "bytes": 5598,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest",
       "phase1_candidate_sha256": "57a9b55539b5312ff6772330a5d601cfe0952b56f9846340bb4118ad302761ae"
@@ -11228,8 +11215,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "1fdff1a6521012695b0d0cb45a0f8bb05c3756364b2178cce28065ea87ae444a",
-      "bytes": 858,
+      "export_sha256": "59cc04a55bc6ff3defd4018d6080141b88684a904dd31467c7e17dfc9aa6240e",
+      "bytes": 869,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11241,8 +11228,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "b552f0acceea03347d1bf71507aac8828b9293c112c664e3dd969741908dd63b",
-      "bytes": 3856,
+      "export_sha256": "4929f21bf80b17b4393a638f576d570c296b5d049b85a540e67d07ab58a88457",
+      "bytes": 3813,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11254,21 +11241,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "2ffb96be38dd97afd42d90855e75e10480b512493c2a9596ec508074a2b959f9",
-      "bytes": 2453,
-      "direct_dependencies": [],
-      "export_binding": "Per-file SHA256; final export manifest"
-    },
-    "repository/SUBMISSION_READINESS.md": {
-      "original_source": "generated:SUBMISSION_READINESS.md",
-      "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
-      "purpose": "Submission documentation, integrity metadata or non-gameplay verification tool",
-      "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
-      "transformation": "New UTF-8 LF derived file",
-      "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "15559b557e8f78eef9bb90e35641a9ecc03ed96c8907775583ca4c368b4962a1",
-      "bytes": 1851,
+      "export_sha256": "eb7ee64cc23584bc4ef89e60d37c0e3fd080d6ddf9b0a05c70884474c72d9394",
+      "bytes": 2467,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11348,19 +11322,6 @@
       ],
       "export_binding": "Per-file SHA256; final export manifest"
     },
-    "repository/UPLOAD_PROCEDURE.md": {
-      "original_source": "generated:UPLOAD_PROCEDURE.md",
-      "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
-      "purpose": "Submission documentation, integrity metadata or non-gameplay verification tool",
-      "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
-      "transformation": "New UTF-8 LF derived file",
-      "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "0097addccdaa0a123f36af6ae8e72e050bde8c6195f9db67959f09f2e07c0af5",
-      "bytes": 1478,
-      "direct_dependencies": [],
-      "export_binding": "Per-file SHA256; final export manifest"
-    },
     "repository/UPSTREAM_ATTRIBUTION.md": {
       "original_source": "generated:UPSTREAM_ATTRIBUTION.md",
       "original_sha256": null,
@@ -11369,8 +11330,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "7895de37ec5eaa96579ba951d7a22c1f363169cd85f7b8f8f6dc2beeba40bf19",
-      "bytes": 2232,
+      "export_sha256": "1d28a1969d975443726ec23c6ee8f56e8f67e945e5bfb110f27bde82ea0318be",
+      "bytes": 2352,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11382,8 +11343,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "36b7eda779335dc09923cab9ca208727dbf6928b44fc846044570b5e7ad8b6ff",
-      "bytes": 2083,
+      "export_sha256": "8802e21ad92236f3f01c70635b0b40de7480c1cdebba24360ad170efda96b4be",
+      "bytes": 1913,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11421,8 +11382,8 @@
       "redistribution": "Review artifact; does not authorize public distribution",
       "transformation": "New UTF-8 LF file",
       "runnable": "Documentation/metadata",
-      "bytes": null,
-      "export_sha256": null,
+      "bytes": 230262,
+      "export_sha256": "f51b992571e880efb73ae55ebb2b2f1b75833afee2744af743b8d458ec5efee8",
       "direct_dependencies": [],
       "export_binding": "Final EXPORT_MANIFEST.json / outer archive SHA256"
     },
@@ -11438,6 +11399,31 @@
       "export_sha256": "91a35f5bb0aecf13216a6561f6e6a2568f88460b0a9a7581f0ba7a6fc97c3957",
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
+    },
+    "repository/report/EE6885_Final_Report.pdf": {
+      "original_source": "revision3:EE6885_Final_Report_Revision3.pdf",
+      "original_sha256": "2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334",
+      "export_sha256": "2000937fe86e3f93fda7799ec85c3ca8cf8bf6e9e2d09dac9d63a0540aca1334",
+      "bytes": 104134,
+      "lineage": "frozen authoritative report",
+      "purpose": "Unchanged Revision 3 manuscript/source/style",
+      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
+      "transformation": "Exact original bytes",
+      "direct_dependencies": [],
+      "runnable": "Data/document only",
+      "export_binding": "Per-file SHA256; final export manifest"
+    },
+    "repository/VALIDATION.md": {
+      "original_source": "generated:VALIDATION.md",
+      "original_sha256": null,
+      "lineage": "publication documentation",
+      "purpose": "Current validation scope and historical-record context",
+      "direct_dependencies": [],
+      "runnable": "Documentation only",
+      "transformation": "New UTF-8 LF document",
+      "redistribution": "Project documentation; third-party notices remain separate",
+      "export_sha256": "56af86593d9ac6718f70855bc44ba200251895d69cab22445dee8cfe21e371b8",
+      "bytes": 1951
     }
   },
   "self_hash_policy": "Self-referential generated indices have null export hash; exact final bytes are bound by EXPORT_MANIFEST.json and outer ZIP SHA256.",
@@ -11452,5 +11438,91 @@
       "provenance/source_inventory.json"
     ],
     "scope": "README clarification, PDF binary diff attribute and corresponding derived metadata only; authoritative report untouched"
+  },
+  "publication_metadata": {
+    "status": "Published research repository",
+    "baseline_commit": "25793d6b7a5da8796802c91cd0e3b0d7855ba241",
+    "attribution": "UPSTREAM_ATTRIBUTION.md",
+    "scope_note": "Original lineage, source hashes, preparation-era redistribution assessments and prepush records are historical and preserved. Public source redistribution authorization was confirmed for the published source; this does not extend to excluded assets, references or weights.",
+    "renamed_paths": {
+      "report/EE6885_Final_Report_Revision3.pdf": "report/EE6885_Final_Report.pdf"
+    },
+    "removed_document_records": {
+      "SUBMISSION_READINESS.md": {
+        "original_source": "generated:SUBMISSION_READINESS.md",
+        "original_sha256": null,
+        "lineage": "new derived staging documentation/tool/metadata",
+        "purpose": "Submission documentation, integrity metadata or non-gameplay verification tool",
+        "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
+        "transformation": "New UTF-8 LF derived file",
+        "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
+        "export_sha256": "15559b557e8f78eef9bb90e35641a9ecc03ed96c8907775583ca4c368b4962a1",
+        "bytes": 1851,
+        "direct_dependencies": [],
+        "export_binding": "Per-file SHA256; final export manifest"
+      },
+      "UPLOAD_PROCEDURE.md": {
+        "original_source": "generated:UPLOAD_PROCEDURE.md",
+        "original_sha256": null,
+        "lineage": "new derived staging documentation/tool/metadata",
+        "purpose": "Submission documentation, integrity metadata or non-gameplay verification tool",
+        "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
+        "transformation": "New UTF-8 LF derived file",
+        "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
+        "export_sha256": "0097addccdaa0a123f36af6ae8e72e050bde8c6195f9db67959f09f2e07c0af5",
+        "bytes": 1478,
+        "direct_dependencies": [],
+        "export_binding": "Per-file SHA256; final export manifest"
+      }
+    },
+    "previous_document_export_bindings": {
+      "CHECKPOINTS.md": {
+        "export_sha256": "9accf189c439d7e412bba3d1832c0af07fcc83fba86114a4f3ed75234c7a8966",
+        "bytes": 1773
+      },
+      "CONTRACTS.md": {
+        "export_sha256": "1409fcea11ace0cd13bb1cd5b2e6d018c6ab51f094f172e716f70800778ab851",
+        "bytes": 2728
+      },
+      "ENVIRONMENT.md": {
+        "export_sha256": "3cedef4a2afdf03b73651d15b42abe749dde5b38bfe4ff35ddf82e680c687ac7",
+        "bytes": 2167
+      },
+      "README.md": {
+        "export_sha256": "87633f54b10a34f6669998dda9650cd7cb7bb60331d55ce9229a608d076a0001",
+        "bytes": 4793
+      },
+      "REPRODUCIBILITY.md": {
+        "export_sha256": "b552f0acceea03347d1bf71507aac8828b9293c112c664e3dd969741908dd63b",
+        "bytes": 3856
+      },
+      "RESULTS.md": {
+        "export_sha256": "2ffb96be38dd97afd42d90855e75e10480b512493c2a9596ec508074a2b959f9",
+        "bytes": 2453
+      },
+      "SOURCE_INCLUSION_MANIFEST.md": {
+        "export_sha256": null,
+        "bytes": null
+      },
+      "UPSTREAM_ATTRIBUTION.md": {
+        "export_sha256": "7895de37ec5eaa96579ba951d7a22c1f363169cd85f7b8f8f6dc2beeba40bf19",
+        "bytes": 2232
+      },
+      "WITHHELD_CONTENT.md": {
+        "export_sha256": "36b7eda779335dc09923cab9ca208727dbf6928b44fc846044570b5e7ad8b6ff",
+        "bytes": 2083
+      },
+      "report/README.md": {
+        "export_sha256": "1fdff1a6521012695b0d0cb45a0f8bb05c3756364b2178cce28065ea87ae444a",
+        "bytes": 858
+      },
+      "VALIDATION.md": {
+        "export_sha256": null,
+        "bytes": null
+      }
+    },
+    "added_documents": [
+      "VALIDATION.md"
+    ]
   }
 }

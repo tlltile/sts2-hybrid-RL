@@ -1,6 +1,6 @@
 # Architecture and research contracts
 
-The dispatch structure has three owners: frozen Combat V1 for tactical combat, Card PPO for eligible ordinary encounter-generated single-pick Act 1 hallway/elite rewards, and fixed Arm D strategy for route/rest/shop/event/other choices. Native simulator transitions execute all actions. See [the unchanged architecture/report](report/EE6885_Final_Report_Revision3.pdf).
+The dispatch structure has three owners: frozen Combat V1 for tactical combat, Card PPO for eligible ordinary encounter-generated single-pick Act 1 hallway/elite rewards, and fixed Arm D strategy for route/rest/shop/event/other choices. Native simulator transitions execute all actions. See [the unchanged architecture/report](report/EE6885_Final_Report.pdf).
 
 | Concern | Implementation |
 |---|---|
