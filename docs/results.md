@@ -1,5 +1,3 @@
-# Frozen results and recovery
-
 # Experimental Results
 
 This document summarizes the experimental findings of the Slay the Spire 2 Hybrid RL Agent, including combat policy training, card-selection learning, independent evaluations, and controlled ablation studies.
