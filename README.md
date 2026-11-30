@@ -37,7 +37,7 @@ Mixed HP produced localized improvements on reused hallway cases with regression
 
 ## Reports
 
-- [Final Report](report/EE6885_Final_Report.pdf): primary course report, five pages including References and Member Contributions.
+- [Final Report](report/EE6885_Final_Report.pdf): main research report, five pages including references and the statement of contributions.
 - [Supplementary Appendix](report/EE6885_Supplementary_Appendix.pdf): two-page supporting document, Appendices A-E.
 - [Report source and archive notes](report/README.md).
 
@@ -55,7 +55,7 @@ The editable LaTeX manuscripts are maintained in Overleaf. This repository provi
 | [docs/](docs/) | Method, environment, reproduction and provenance guides |
 | [provenance/](provenance/), [report/](report/) | Source lineage, inventories and academic artifacts |
 
-For a detailed overview of the codebase and experiment implementations, see the [Repository Map](docs/repository_map.md) and [Experiment Index](docs/experiments.md). Historical experiment identifiers are preserved in the research evidence for traceability. Scientific evidence keeps its original protocol keys.
+For a detailed overview of the codebase and experiment implementations, see the [Repository Map](docs/repository_map.md) and [Experiment Index](docs/experiments.md). Historical experiment identifiers and protocol keys are preserved in the research evidence for traceability.
 
 ## Attribution and limitations
 
