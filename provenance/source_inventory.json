@@ -10362,43 +10362,40 @@
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/report/behavior_tables.tex": {
-      "original_source": "revision3:behavior_tables.tex",
-      "original_sha256": "5a9affcb6a72a11a03eab8d01ddd9f4b49bf4d6edc80b02fc5e54c60d1c2e9d3",
-      "export_sha256": "5a9affcb6a72a11a03eab8d01ddd9f4b49bf4d6edc80b02fc5e54c60d1c2e9d3",
-      "bytes": 1232,
-      "lineage": "frozen authoritative report",
-      "purpose": "Unchanged Revision 3 manuscript/source/style",
-      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
-      "transformation": "Exact original bytes",
+      "original_source": "overleaf-zip:behavior_tables.tex",
+      "original_sha256": "b304ad72c08b272a9a1e2b79a801bbb656d2d38982d29294b82e15015bb3856e",
+      "export_sha256": "b304ad72c08b272a9a1e2b79a801bbb656d2d38982d29294b82e15015bb3856e",
+      "bytes": 1197,
+      "lineage": "Finalized main Overleaf source export",
+      "purpose": "Five-page main report source or unchanged-content bibliography/table fragment",
       "direct_dependencies": [],
-      "runnable": "Data/document only",
-      "export_binding": "Per-file SHA256; final export manifest"
+      "transformation": "Exact supplied ZIP member bytes; no manuscript edits",
+      "runnable": "LaTeX source; main.tex independently compiled",
+      "export_binding": "EXPORT_MANIFEST.json"
     },
     "repository/report/compact_table.tex": {
-      "original_source": "revision3:compact_table.tex",
-      "original_sha256": "ed3f61a9810c4fb0958b2ad3cbd304083713ef1a4ec12eb29749281c1bd8f058",
-      "export_sha256": "ed3f61a9810c4fb0958b2ad3cbd304083713ef1a4ec12eb29749281c1bd8f058",
-      "bytes": 838,
-      "lineage": "frozen authoritative report",
-      "purpose": "Unchanged Revision 3 manuscript/source/style",
-      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
-      "transformation": "Exact original bytes",
+      "original_source": "overleaf-zip:compact_table.tex",
+      "original_sha256": "f51a1a372bc1a6a9461f9662ee0fe0249de4f5629d0b8737c0e309b6df6aaacf",
+      "export_sha256": "f51a1a372bc1a6a9461f9662ee0fe0249de4f5629d0b8737c0e309b6df6aaacf",
+      "bytes": 819,
+      "lineage": "Finalized main Overleaf source export",
+      "purpose": "Five-page main report source or unchanged-content bibliography/table fragment",
       "direct_dependencies": [],
-      "runnable": "Data/document only",
-      "export_binding": "Per-file SHA256; final export manifest"
+      "transformation": "Exact supplied ZIP member bytes; no manuscript edits",
+      "runnable": "LaTeX source; main.tex independently compiled",
+      "export_binding": "EXPORT_MANIFEST.json"
     },
     "repository/report/example_paper.bib": {
-      "original_source": "revision3:example_paper.bib",
-      "original_sha256": "9156e5630c932a82926208366540dc01c1168cb7b0357455fdf99f9b4a7a83f9",
-      "export_sha256": "9156e5630c932a82926208366540dc01c1168cb7b0357455fdf99f9b4a7a83f9",
-      "bytes": 2187,
-      "lineage": "frozen authoritative report",
-      "purpose": "Unchanged Revision 3 manuscript/source/style",
-      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
-      "transformation": "Exact original bytes",
+      "original_source": "overleaf-zip:example_paper.bib",
+      "original_sha256": "b3615b9de0ac562ff8d8ca95eb5f6a290569541b3eeabeda3c340efd7cee74b9",
+      "export_sha256": "b3615b9de0ac562ff8d8ca95eb5f6a290569541b3eeabeda3c340efd7cee74b9",
+      "bytes": 2114,
+      "lineage": "Finalized main Overleaf source export",
+      "purpose": "Five-page main report source or unchanged-content bibliography/table fragment",
       "direct_dependencies": [],
-      "runnable": "Data/document only",
-      "export_binding": "Per-file SHA256; final export manifest"
+      "transformation": "Exact supplied ZIP member bytes; no manuscript edits",
+      "runnable": "LaTeX source; main.tex independently compiled",
+      "export_binding": "EXPORT_MANIFEST.json"
     },
     "repository/report/fancyhdr.sty": {
       "original_source": "revision3:fancyhdr.sty",
@@ -10440,56 +10437,40 @@
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/report/main.tex": {
-      "original_source": "revision3:main.tex",
-      "original_sha256": "e7cf04650fc61984f3b94ec0378e8ecc218bc29e78cdc5f80532a8e9183593aa",
-      "export_sha256": "e7cf04650fc61984f3b94ec0378e8ecc218bc29e78cdc5f80532a8e9183593aa",
-      "bytes": 23568,
-      "lineage": "frozen authoritative report",
-      "purpose": "Unchanged Revision 3 manuscript/source/style",
-      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
-      "transformation": "Exact original bytes",
+      "original_source": "overleaf-zip:main.tex",
+      "original_sha256": "cc00557534ed1e7c018c91b101904492bae4cd659180f0d436c4b087ff856058",
+      "export_sha256": "cc00557534ed1e7c018c91b101904492bae4cd659180f0d436c4b087ff856058",
+      "bytes": 23125,
+      "lineage": "Finalized main Overleaf source export",
+      "purpose": "Five-page main report source or unchanged-content bibliography/table fragment",
       "direct_dependencies": [],
-      "runnable": "Data/document only",
-      "export_binding": "Per-file SHA256; final export manifest"
+      "transformation": "Exact supplied ZIP member bytes; no manuscript edits",
+      "runnable": "LaTeX source; main.tex independently compiled",
+      "export_binding": "EXPORT_MANIFEST.json"
     },
     "repository/report/paired_table.tex": {
-      "original_source": "revision3:paired_table.tex",
-      "original_sha256": "86e1263e8a5dab17883ef970f73bde02bfcb2c309fef1e1798ce18399b2697d7",
-      "export_sha256": "86e1263e8a5dab17883ef970f73bde02bfcb2c309fef1e1798ce18399b2697d7",
-      "bytes": 859,
-      "lineage": "frozen authoritative report",
-      "purpose": "Unchanged Revision 3 manuscript/source/style",
-      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
-      "transformation": "Exact original bytes",
+      "original_source": "overleaf-zip:paired_table.tex",
+      "original_sha256": "83c398631ee586d88a1f25ec253844d99216b4c97b4696f9181a9bc47b43ba59",
+      "export_sha256": "83c398631ee586d88a1f25ec253844d99216b4c97b4696f9181a9bc47b43ba59",
+      "bytes": 840,
+      "lineage": "Finalized main Overleaf source export",
+      "purpose": "Five-page main report source or unchanged-content bibliography/table fragment",
       "direct_dependencies": [],
-      "runnable": "Data/document only",
-      "export_binding": "Per-file SHA256; final export manifest"
-    },
-    "repository/report/supplementary.tex": {
-      "original_source": "revision3:supplementary.tex",
-      "original_sha256": "8e5a39d0f6d24e019e1df95cf28edcd832cf00374e5c3167fb6d4a482089bc98",
-      "export_sha256": "8e5a39d0f6d24e019e1df95cf28edcd832cf00374e5c3167fb6d4a482089bc98",
-      "bytes": 25988,
-      "lineage": "frozen authoritative report",
-      "purpose": "Unchanged Revision 3 manuscript/source/style",
-      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "Data/document only",
-      "export_binding": "Per-file SHA256; final export manifest"
+      "transformation": "Exact supplied ZIP member bytes; no manuscript edits",
+      "runnable": "LaTeX source; main.tex independently compiled",
+      "export_binding": "EXPORT_MANIFEST.json"
     },
     "repository/report/training_tables.tex": {
-      "original_source": "revision3:training_tables.tex",
-      "original_sha256": "69198a39edad8478e7fc312c82cd432f5431cd70d91ce789dd7f87956c68840c",
-      "export_sha256": "69198a39edad8478e7fc312c82cd432f5431cd70d91ce789dd7f87956c68840c",
-      "bytes": 1385,
-      "lineage": "frozen authoritative report",
-      "purpose": "Unchanged Revision 3 manuscript/source/style",
-      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
-      "transformation": "Exact original bytes",
+      "original_source": "overleaf-zip:training_tables.tex",
+      "original_sha256": "9e261e454471fb612904a7e831d956b4a6741a61f1b7365e9f0b69def13d29d0",
+      "export_sha256": "9e261e454471fb612904a7e831d956b4a6741a61f1b7365e9f0b69def13d29d0",
+      "bytes": 1359,
+      "lineage": "Finalized main Overleaf source export",
+      "purpose": "Five-page main report source or unchanged-content bibliography/table fragment",
       "direct_dependencies": [],
-      "runnable": "Data/document only",
-      "export_binding": "Per-file SHA256; final export manifest"
+      "transformation": "Exact supplied ZIP member bytes; no manuscript edits",
+      "runnable": "LaTeX source; main.tex independently compiled",
+      "export_binding": "EXPORT_MANIFEST.json"
     },
     "repository/report/figures/card_training_adaptation.pdf": {
       "original_source": "revision3:figures/card_training_adaptation.pdf",
@@ -10721,8 +10702,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "Phase 2 documentation only: explicit architecture/student boundary and six existing report references; no scientific changes",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "d128b1b1467b3b9d3a5a553b3179012f9e1828877fc53f2f8894ba358aadc135",
-      "bytes": 5953,
+      "export_sha256": "602d551f69ccae422f86b9028cba8e9d0a6a0369b35c2c098451fa85e3c566e9",
+      "bytes": 6234,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest",
       "phase1_candidate_sha256": "57a9b55539b5312ff6772330a5d601cfe0952b56f9846340bb4118ad302761ae"
@@ -10735,8 +10716,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "d8a6cd5e67cce0441d0ec7c3e13cd467564829bc04654d3f232ef1ccde4ef4e0",
-      "bytes": 1593,
+      "export_sha256": "7779f11ea1ceafb83b2e720bc1bcfaa97cd1661a2eeeadc4a1314260bcaea6a0",
+      "bytes": 1769,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10933,8 +10914,8 @@
       "redistribution": "Reviewed staging candidate; no blanket license or publication authorization",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "263f927b1538b5af400716f493cebfd9775aedb405e0d5a6141189b36523e923",
-      "bytes": 2473,
+      "export_sha256": "db46563e1ed196772d4265b33ec7d7579d5029d14f9750d45246d4c80adc7ee6",
+      "bytes": 2894,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -12273,5 +12254,139 @@
     },
     "test_scope": "provenance/migration_test_scope.json",
     "scope_note": "Current source locations supersede prior organization_release location statements. Original source hashes, identifiers and previous publication records above are immutable historical provenance. No old sealed source checks are rebound or bypassed. Both final PDFs and all scientific data unchanged."
+  },
+  "overleaf_source_sync": {
+    "baseline_commit": "0c546665408a04befe2021ee62fa84e528850068",
+    "zip_filename": "EE6885_Final_report.zip",
+    "zip_sha256": "b48f0a963950cc66738f4212c4f220936c88a7548230a5ed446c10f096c57c9e",
+    "requested_filename_note": "The supplied attachment is EE6885_Final_report.zip; no (1)-suffixed ZIP was present. Supplied contents were inspected and independently compiled.",
+    "members": [
+      "main.tex",
+      "example_paper.bib",
+      "training_tables.tex",
+      "paired_table.tex",
+      "compact_table.tex",
+      "behavior_tables.tex"
+    ],
+    "previous_source_records": {
+      "main.tex": {
+        "original_source": "revision3:main.tex",
+        "original_sha256": "e7cf04650fc61984f3b94ec0378e8ecc218bc29e78cdc5f80532a8e9183593aa",
+        "export_sha256": "e7cf04650fc61984f3b94ec0378e8ecc218bc29e78cdc5f80532a8e9183593aa",
+        "bytes": 23568,
+        "lineage": "frozen authoritative report",
+        "purpose": "Unchanged Revision 3 manuscript/source/style",
+        "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
+        "transformation": "Exact original bytes",
+        "direct_dependencies": [],
+        "runnable": "Data/document only",
+        "export_binding": "Per-file SHA256; final export manifest"
+      },
+      "example_paper.bib": {
+        "original_source": "revision3:example_paper.bib",
+        "original_sha256": "9156e5630c932a82926208366540dc01c1168cb7b0357455fdf99f9b4a7a83f9",
+        "export_sha256": "9156e5630c932a82926208366540dc01c1168cb7b0357455fdf99f9b4a7a83f9",
+        "bytes": 2187,
+        "lineage": "frozen authoritative report",
+        "purpose": "Unchanged Revision 3 manuscript/source/style",
+        "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
+        "transformation": "Exact original bytes",
+        "direct_dependencies": [],
+        "runnable": "Data/document only",
+        "export_binding": "Per-file SHA256; final export manifest"
+      },
+      "training_tables.tex": {
+        "original_source": "revision3:training_tables.tex",
+        "original_sha256": "69198a39edad8478e7fc312c82cd432f5431cd70d91ce789dd7f87956c68840c",
+        "export_sha256": "69198a39edad8478e7fc312c82cd432f5431cd70d91ce789dd7f87956c68840c",
+        "bytes": 1385,
+        "lineage": "frozen authoritative report",
+        "purpose": "Unchanged Revision 3 manuscript/source/style",
+        "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
+        "transformation": "Exact original bytes",
+        "direct_dependencies": [],
+        "runnable": "Data/document only",
+        "export_binding": "Per-file SHA256; final export manifest"
+      },
+      "paired_table.tex": {
+        "original_source": "revision3:paired_table.tex",
+        "original_sha256": "86e1263e8a5dab17883ef970f73bde02bfcb2c309fef1e1798ce18399b2697d7",
+        "export_sha256": "86e1263e8a5dab17883ef970f73bde02bfcb2c309fef1e1798ce18399b2697d7",
+        "bytes": 859,
+        "lineage": "frozen authoritative report",
+        "purpose": "Unchanged Revision 3 manuscript/source/style",
+        "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
+        "transformation": "Exact original bytes",
+        "direct_dependencies": [],
+        "runnable": "Data/document only",
+        "export_binding": "Per-file SHA256; final export manifest"
+      },
+      "compact_table.tex": {
+        "original_source": "revision3:compact_table.tex",
+        "original_sha256": "ed3f61a9810c4fb0958b2ad3cbd304083713ef1a4ec12eb29749281c1bd8f058",
+        "export_sha256": "ed3f61a9810c4fb0958b2ad3cbd304083713ef1a4ec12eb29749281c1bd8f058",
+        "bytes": 838,
+        "lineage": "frozen authoritative report",
+        "purpose": "Unchanged Revision 3 manuscript/source/style",
+        "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
+        "transformation": "Exact original bytes",
+        "direct_dependencies": [],
+        "runnable": "Data/document only",
+        "export_binding": "Per-file SHA256; final export manifest"
+      },
+      "behavior_tables.tex": {
+        "original_source": "revision3:behavior_tables.tex",
+        "original_sha256": "5a9affcb6a72a11a03eab8d01ddd9f4b49bf4d6edc80b02fc5e54c60d1c2e9d3",
+        "export_sha256": "5a9affcb6a72a11a03eab8d01ddd9f4b49bf4d6edc80b02fc5e54c60d1c2e9d3",
+        "bytes": 1232,
+        "lineage": "frozen authoritative report",
+        "purpose": "Unchanged Revision 3 manuscript/source/style",
+        "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
+        "transformation": "Exact original bytes",
+        "direct_dependencies": [],
+        "runnable": "Data/document only",
+        "export_binding": "Per-file SHA256; final export manifest"
+      }
+    },
+    "retired_unused_source_record": {
+      "original_source": "revision3:supplementary.tex",
+      "original_sha256": "8e5a39d0f6d24e019e1df95cf28edcd832cf00374e5c3167fb6d4a482089bc98",
+      "export_sha256": "8e5a39d0f6d24e019e1df95cf28edcd832cf00374e5c3167fb6d4a482089bc98",
+      "bytes": 25988,
+      "lineage": "frozen authoritative report",
+      "purpose": "Unchanged Revision 3 manuscript/source/style",
+      "redistribution": "Student course report; includes author contact and already-disclosed trajectory examples; style-file notices retained",
+      "transformation": "Exact original bytes",
+      "direct_dependencies": [],
+      "runnable": "Data/document only",
+      "export_binding": "Per-file SHA256; final export manifest"
+    },
+    "retired_path": "report/supplementary.tex",
+    "preserved_source": "report/source/EE6885_Supplementary_Appendix.tex",
+    "compilation": {
+      "engine": "Tectonic with integrated BibTeX; cached resources; untrusted mode",
+      "pages": 5,
+      "paper_points": [
+        612,
+        792
+      ],
+      "format": "ICML double column",
+      "references": 6,
+      "unresolved_references": 0,
+      "missing_dependencies": 0,
+      "overfull_boxes": 0,
+      "comparison": "No substantive differences observed versus the published main report; line wrapping and float placement differ by engine. Published PDFs are not replaced."
+    },
+    "preservation": "Identical templates/figures and final supplementary source preserved. README and docs/results.md merged corrections unchanged. Old source identity records above are historical; current main source is this final Overleaf export.",
+    "previous_stale_publication_bindings": {
+      "README.md": {
+        "sha256": "d128b1b1467b3b9d3a5a553b3179012f9e1828877fc53f2f8894ba358aadc135",
+        "bytes": 5953
+      },
+      "docs/results.md": {
+        "sha256": "263f927b1538b5af400716f493cebfd9775aedb405e0d5a6141189b36523e923",
+        "bytes": 2473
+      }
+    }
   }
 }

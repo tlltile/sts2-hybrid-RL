@@ -51,7 +51,7 @@ These are research implementation and empirical contributions built on an inheri
 
 \section{Approach}
 \subsection{Hybrid Agent Architecture}
-We build on the inherited \emph{STS2 RL Agent} Python-native simulator from the \texttt{zhiyue/sts2-rl-agent} repository.\footnote{\url{https://github.com/zhiyue/sts2-rl-agent}; retained base and attribution boundary in Appendix~\ref{app:upstream}.} Our additions are the hybrid interfaces, task-specific card learner and credit accounting, and controlled research pipeline. Combat V1 and Compact Combat use existing SB3-contrib MaskablePPO; Card PPO uses our PyTorch implementation.
+We build on the inherited \emph{STS2 RL Agent} Python-native simulator from the \texttt{zhiyue/sts2-rl-agent} repository.\footnote{\url{https://github.com/zhiyue/sts2-rl-agent}; retained base and attribution boundary in Supplementary Appendix E.3.} Our additions are the hybrid interfaces, task-specific card learner and credit accounting, and controlled research pipeline. Combat V1 and Compact Combat use existing SB3-contrib MaskablePPO; Card PPO uses our PyTorch implementation.
 
 Figure~\ref{fig:architecture} shows the three decision owners. The learned card interface covers ordinary encounter-generated, single-pick Act~1 hallway/elite rewards. The fixed strategic controller (Arm~D) owns route, rest, shop, event, and other decisions, including card choices outside that interface. Combat and strategy remain frozen throughout card-policy comparisons.
 
@@ -86,12 +86,12 @@ Combat V1 has a 217-dimensional tactical observation of player resources/powers,
 
 Initial hallway training at HP80 completed 100,352 combat decisions. Each matched continuation added 100,352 decisions, reaching 200,704 lifetime decisions. The control remains at HP80; treatment uses a shuffled permutation of $\{80,60,40\}$ within each worker's three-episode block. Both restore the same pretrained policy and optimizer, with matched worker streams. Episode boundaries can diverge, so matching does not imply identical realized trajectories.
 
-Training uses $\gamma=.99$ and $\lambda=.95$; network widths and optimizer settings are in Appendix~\ref{app:methods}. The final hybrid pins the HP Curriculum root~1 \emph{final} archive, not an intermediate or validation-selected best model. Compact M0/M1 are separate 482-input experimental policies with fresh matched initialization and 200,704 decisions per learner; they do not replace frozen V1 in the hybrid. Appendix~\ref{app:methods} gives all configurations.
+Training uses $\gamma=.99$ and $\lambda=.95$; network widths and optimizer settings are in Supplementary Appendix A. The final hybrid pins the HP Curriculum root~1 \emph{final} archive, not an intermediate or validation-selected best model. Compact M0/M1 are separate 482-input experimental policies with fresh matched initialization and 200,704 decisions per learner; they do not replace frozen V1 in the hybrid. Supplementary Appendix A gives all configurations.
 
 \subsection{Candidate-Aware Card PPO}
 The card policy observes public run resources, persistent deck/relic context, and offered-card identities/properties. Its 2,810 values comprise 10 run features, deck counts ($583\times3$), relic features ($297\times3$), and up to 16 candidates ($16\times10$). Its 17 actions are 16 offer positions and Skip. The semantic mask excludes padding and unavailable choices while preserving native offer order.
 
-Learned embeddings and pooled deck/relic information form context $c$. Each offered card $x_i$ receives a logit from the same function $f(c,x_i)$, so scoring weights are shared across positions while outputs retain native offer alignment. Skip is a separate learned decision, not a padded card: its head and the critic consume context plus pooled present offers. Illegal logits are set to $-\infty$ during sampling and PPO scoring. This design does not guarantee useful strategic generalization; detailed widths are in Appendix~\ref{app:methods}.
+Learned embeddings and pooled deck/relic information form context $c$. Each offered card $x_i$ receives a logit from the same function $f(c,x_i)$, so scoring weights are shared across positions while outputs retain native offer alignment. Skip is a separate learned decision, not a padded card: its head and the critic consume context plus pooled present offers. Illegal logits are set to $-\infty$ during sampling and PPO scoring. This design does not guarantee useful strategic generalization; detailed widths are in Supplementary Appendix A.
 
 Each scratch root trains for 2,048 complete episodes: 128 origins exposed 16 times and 32 updates of 64 episodes. Repetition is not independent diversity. Roots share the training population but have distinct initialization, action, and minibatch RNG streams. Unsupported/infrastructure failures abort collection and preserve partial-rollout evidence without silent filtering, replacement, or artificial loss credit.
 
@@ -125,7 +125,7 @@ L^{\mathrm{clip}}(\theta)=\mathbb E_t\bigl[\min\{&
 \label{eq:ppo}
 \end{equation}
 \end{samepage}
-where $\rho_t=\pi_\theta(a_t|o_t)/\pi_{\mathrm{old}}(a_t|o_t)$ and $\epsilon=.2$. The implementation minimizes $-L^{\mathrm{clip}}+.5\,\mathrm{MSE}-.01\,H$; Appendix~\ref{app:methods} gives Adam, minibatch, and gradient settings. A minibatch approximate-KL gate of $.03$ stops the remaining update; none of the three roots triggered it. Equal episode budgets need not produce equal card-transition or optimizer-step counts.
+where $\rho_t=\pi_\theta(a_t|o_t)/\pi_{\mathrm{old}}(a_t|o_t)$ and $\epsilon=.2$. The implementation minimizes $-L^{\mathrm{clip}}+.5\,\mathrm{MSE}-.01\,H$; Supplementary Appendix A gives Adam, minibatch, and gradient settings. A minibatch approximate-KL gate of $.03$ stops the remaining update; none of the three roots triggered it. Equal episode budgets need not produce equal card-transition or optimizer-step counts.
 
 \section{Experimental Results}
 \subsection{Setup and Evidence Scope}
@@ -133,7 +133,7 @@ All studies use versioned Python-native simulator configurations. Full-run succe
 
 Card-PPO evaluation samples categorically. Fixed selects the highest-priority legal card under the predefined ranking, ties by candidate index, and skips at deck size at least 18 when legal. Uniform samples all legal actions, including Skip. Neither is an optimal-strategy claim. Combat inference is deterministic and masked in every card arm; Arm~D is unchanged.
 
-The independent final panel and opened development panels remain separate. Recorded provenance and the supplied saved-statistics package support recovery of reported summaries; they do not demonstrate an independent end-to-end rerun of training or gameplay. Appendix~\ref{app:repro} identifies retained sources and the recovery boundary.
+The independent final panel and opened development panels remain separate. Recorded provenance and the supplied saved-statistics package support recovery of reported summaries; they do not demonstrate an independent end-to-end rerun of training or gameplay. Supplementary Appendix E identifies retained sources and the recovery boundary.
 
 \subsection{Combat Policy Evaluation}
 \paragraph{HP continuation.}
@@ -163,7 +163,7 @@ Table~\ref{tab:hp_curriculum} shows a mean gain of 4.03 percentage points (pp). 
 A separate 40-origin historical hybrid evaluation recorded 34 boss entries (85\%) and 3 genuine clears (7.5\%). Different simulator/controller protocols prevent treating this as a direct comparator for the later card experiment or as a curriculum-effect estimate.
 
 \paragraph{Compact build-observation ablation.}
-M0 and M1 both receive a 482-position interface: 425 common tactical features and 57 build features, zeroed for M0, with 115 masked actions. Their common tactical encoder is not the unchanged V1 encoder. Both final arms won 192/192 per root across three matched roots; Uniform won 189/192. Each panel contains eight origins crossed with six recipes and four weak encounters, not 192 independent origins. High random and initialization success limit win-rate sensitivity. No general benefit or irrelevance of build information, or full Act~1 transfer, follows (Appendix~\ref{app:extra}).
+M0 and M1 both receive a 482-position interface: 425 common tactical features and 57 build features, zeroed for M0, with 115 masked actions. Their common tactical encoder is not the unchanged V1 encoder. Both final arms won 192/192 per root across three matched roots; Uniform won 189/192. Each panel contains eight origins crossed with six recipes and four weak encounters, not 192 independent origins. High random and initialization success limit win-rate sensitivity. No general benefit or irrelevance of build information, or full Act~1 transfer, follows (Supplementary Appendix C).
 
 \subsection{Independent Card-Selection Assessment}\label{sec:card_final}
 All five predefined arms completed 100 paired origins each, totaling 500 episodes without unsupported outcomes, errors, or timeouts. PPO checkpoints were fixed at update 32 before opening.
@@ -227,7 +227,7 @@ Evaluation at updates 0/8/16/24/32 used the same 128 opened origins, totaling 3,
 Mixed HP improved reused hallway validation on average, especially at low HP, but encounter regressions prevent a uniform-benefit claim. The historical full-run protocol differs, so independent Act~1 transfer is unestablished. Compact M0/M1 reached the same final ceiling on weak encounters with strong random and initialization baselines. This limits discrimination between representations; it does not show that build features are generally irrelevant.
 
 \paragraph{Adaptation without demonstrated convergence.}
-All three card learners underwent recorded actor, critic, and shared-encoder updates. Figure~\ref{fig:card_training} shows fluctuating training returns and decreasing entropy; first-to-last eight-update pooled Skip shares also fell from 25.42\% to 8.23\%, 24.08\% to 6.09\%, and 25.83\% to 15.30\%. Small recorded KL and no KL stops support executed, generally conservative optimization, not convergence. Median pre-update EV was approximately .0046, .0040, and .0053; final EV was $+.005746$, $-.021925$, and $+.005270$. Value predictions explained little terminal-return variation. Lower MSE alone is not stronger discrimination when target variance changes (Appendix~\ref{app:diagnostics}).
+All three card learners underwent recorded actor, critic, and shared-encoder updates. Figure~\ref{fig:card_training} shows fluctuating training returns and decreasing entropy; first-to-last eight-update pooled Skip shares also fell from 25.42\% to 8.23\%, 24.08\% to 6.09\%, and 25.83\% to 15.30\%. Small recorded KL and no KL stops support executed, generally conservative optimization, not convergence. Median pre-update EV was approximately .0046, .0040, and .0053; final EV was $+.005746$, $-.021925$, and $+.005270$. Value predictions explained little terminal-return variation. Lower MSE alone is not stronger discrimination when target variance changes (Supplementary Appendix B).
 
 \paragraph{Independent evidence and uncertainty.}
 The 10\%, 2\%, and 8\% PPO rates versus 4\% for each control remain inconclusive under the paired tests and conditional intervals in Section~\ref{sec:card_final}. Rare clears, limited discordant successes, 100 shared compatible origins, and only three fitted roots constrain precision and extrapolation. These data establish neither superiority nor equivalence; no root is selected.
@@ -236,21 +236,23 @@ The 10\%, 2\%, and 8\% PPO rates versus 4\% for each control remain inconclusive
 Sparse delayed feedback, partial observations, frozen downstream competence, and repeated training origins are plausible constraints, not identified causes. Accounting and update records support operational consistency. No controlled hyperparameter sweep or candidate-architecture ablation establishes optimal settings or representation superiority, and no same-checkpoint seen/unseen comparison quantifies overfitting.
 
 \newpage
-Final Skip shares were 6.79\%, 3.90\%, and 12.78\%. Retained paths include boss failures without Skip and a clear containing Skip. Free reward-card acquisition has no explicit pick bonus or Skip penalty. These are descriptive behaviors: incomplete fatal combat-action/draw histories and absent counterfactual outcomes prevent causal attribution to Skip, individual cards, sparse rewards, or weak critic predictions (Appendix~\ref{app:behavior}). The evidence does not establish current Steam-game fidelity or Act~2/3 generalization.
+Final Skip shares were 6.79\%, 3.90\%, and 12.78\%. Retained paths include boss failures without Skip and a clear containing Skip. Free reward-card acquisition has no explicit pick bonus or Skip penalty. These are descriptive behaviors: incomplete fatal combat-action/draw histories and absent counterfactual outcomes prevent causal attribution to Skip, individual cards, sparse rewards, or weak critic predictions (Supplementary Appendix D). The evidence does not establish current Steam-game fidelity or Act~2/3 generalization.
 
 \section{Conclusion}\label{sec:conclusion}
 We implemented a modular combat/card/strategy agent and evaluated task-specific representations and training conditions. Mixed-HP continuation improved reused hallway validation, while the compact study exposed a weak-task ceiling. Independent card selection remained inconclusive across all three predefined roots, and the diversity ablation established no reliable benefit. Diagnostics support changing policy behavior with weak value discrimination, not convergence or causal failure explanations. Future work should test credit assignment and critic hypotheses under separately authorized protocols without tuning on the frozen final panel.
 
-\clearpage
+% References follow the conclusion without a forced page break.
 \label{page:references}
 \bibliographystyle{icml2025}
 \bibliography{example_paper}
-\section*{Member Contributions}
-This is an individual project. Tongxuan Li designed and implemented the project-specific hybrid integration, card-policy architecture, complete-episode learner and credit accounting, and experimental extensions; conducted training, evaluation, statistical analysis, and diagnostics; and prepared the report. The Python-native simulator is inherited upstream infrastructure, and Combat PPO uses existing SB3-contrib software. No authorship of those components is claimed.
 
-\clearpage
-\appendix
-\onecolumn
-\raggedbottom
-\input{supplementary}
+\section*{Member Contributions}
+This is an individual project. Tongxuan Li implemented the
+project-specific hybrid agent, card-selection PPO learner,
+and experimental pipeline; conducted the training,
+evaluation, and statistical analysis; and wrote the report.
+The simulator is inherited from the upstream project,
+and Combat PPO uses SB3-contrib.
+
+
 \end{document}

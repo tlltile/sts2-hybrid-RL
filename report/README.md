@@ -17,6 +17,6 @@ The five-page main report includes references and a statement of contributions. 
 
 [Source code](../sts2_env/), [reproduction instructions](../docs/reproducibility.md) and [results](../docs/results.md) are available independently of the PDFs.
 
-The existing `main.tex` and `supplementary.tex` and their supporting files correspond to an earlier manuscript revision; they do not reproduce the finalized five-page main report. The current editable manuscript is maintained in Overleaf. The finalized appendix source is provided separately under `source/`.
+The [main manuscript source](main.tex), bibliography, and supporting table files are synchronized with the final Overleaf export. An independent Tectonic build produces five US Letter pages in ICML double-column format, with all references and figures resolved. TeX-engine line wrapping and float placement can differ from the published PDF; the scientific content corresponds to that report. The obsolete standalone Revision 3 appendix source has been removed from the active tree and remains in Git history. The finalized appendix source remains under `source/`.
 
 The editable LaTeX manuscripts are maintained in Overleaf. This repository contains the finalized research reports, source code, experimental evidence, and reproducibility documentation.
