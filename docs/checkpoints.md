@@ -1,15 +1,30 @@
-# Checkpoint availability and interfaces
+# Model Checkpoints and Interfaces
 
-No model binary is included in this public repository. Four final sanitized archives (Combat V1 and all three Card PPO roots) remain separate from the repository. Their availability and access conditions must be established separately. Original histories and optimizer checkpoints remain preserved in the research workspace.
+The repository records the final model interfaces and checkpoint identities, but **does not include model weight files**. Four final sanitized checkpoint archives—one Combat V1 policy and three Card PPO learners—are held separately from the public source. Historical optimizer states and intermediate checkpoints are also not distributed here.
 
-| Role | Interface | Stated use |
+## Policy Interfaces
+
+| Model | Observation and action interface | Role in the research |
 |---|---|---|
-| Frozen Combat V1 | 217 observations / 115 masked actions | Frozen during Card PPO comparisons; mixed-HP root 1 final archive |
-| Card PPO roots 1, 2, 3 | 2,810 public values / 17 offer-position-or-Skip actions | All three predefined update-32 learners retained equally |
-| Compact Combat M0/M1 | 482 values / 115 actions | Separate controlled experiment; never substituted for V1 |
+| Combat PPO V1 | 217 observation values; 115 masked actions | Frozen tactical policy used during Card PPO comparisons; the recorded final archive is mixed-HP root 1 |
+| Card PPO roots 1–3 | 2,810 public observation values; 17 offer-position-or-Skip actions | Three predefined update-32 learners, all retained without selecting a best root |
+| Compact Combat M0/M1 | 482 observation values; 115 actions | Separate controlled representation study, not substituted for Combat V1 in the hybrid |
 
-[models.json](../models.json) records paths, original and sanitized archive SHA256s, tensor identities, model configuration and historical runtime. Hashes of sanitized binaries were checked by file reading only; no archive was deserialized or policy loaded. Original and sanitized archive hashes differ because archive sanitization removed identified workstation metadata. The non-gameplay checks do not independently reassert tensor equivalence by model loading.
+[`models.json`](../models.json) provides the recorded checkpoint paths, original and sanitized archive SHA256 values, Card PPO tensor identities, model configuration, and historical Python/package runtime. The four final checkpoint paths are:
 
-The only additional derived model-metadata binding is the raw SHA256 of the strategy configuration after LF normalization; the original value is retained alongside it. Decoded JSON values are unchanged. No model, reward, action or optimization logic was modified.
+- Combat V1: `checkpoints/combat_v1.zip`
+- Card PPO: `checkpoints/card_root_1.pt`, `checkpoints/card_root_2.pt`, and `checkpoints/card_root_3.pt`
 
-The frozen launcher requires the exact reference Markdown and matching external metadata, described by frozen_source.json. It fails closed rather than silently treating missing references or checkpoints as a live-agent success. See [reproduction boundaries](reproducibility.md).
+These paths describe the expected local layout for separately supplied files; they are **not** downloadable checkpoint links in this repository.
+
+## Checkpoint Integrity and Verification Scope
+
+The sanitized archive hashes were previously checked by reading file bytes, without deserializing the archives or loading policies. Original and sanitized archive hashes differ because sanitization removed identified workstation metadata. The metadata also records Card PPO tensor hashes, but the published non-gameplay validation does not independently reload models to verify tensor equivalence or inference behavior.
+
+The strategy-controller configuration has both its original SHA256 and a derived raw-byte SHA256 following LF normalization. This records a source-formatting change, not a change to the decoded strategy settings, model, rewards, action definitions, or optimization logic.
+
+## Requirements for Agent Execution
+
+The [frozen launcher](../run_agent.py) expects matching checkpoint files and exact external reference data identified by [`frozen_source.json`](../frozen_source.json). Missing or mismatched inputs cause verification to fail rather than being treated as successful inference.
+
+Having the source code and `models.json` alone is insufficient to reproduce a live agent run. Fresh-install inference and historical training reproduction have not been verified from the public repository alone. See [reproducibility](reproducibility.md), [environment](environment.md), and [external inputs](external_inputs.md) for the remaining requirements.
