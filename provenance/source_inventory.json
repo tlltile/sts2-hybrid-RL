@@ -10324,8 +10324,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "32bafe69ba58e1cc5d567d329bebf88c7000ca4913ed6134e236be15443f5e5a",
-      "bytes": 7341,
+      "export_sha256": "cda267a585050bf1796d2140a414be7d915d150548c53b06675d7fd51f825b97",
+      "bytes": 7429,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10407,8 +10407,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "9d29fa306f05e1757eccae8df2301e44aa60f30b5863b7a5b73e039cd2ae1cda",
-      "bytes": 4203,
+      "export_sha256": "d741f3b76ed6623160f0d4bf4fb20bbb809c7fb67d2d94e21f762b2511c2ba06",
+      "bytes": 4201,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11418,8 +11418,8 @@
       "direct_dependencies": [],
       "runnable": "Non-gameplay tool/test or documentation; see validation guide",
       "export_binding": "EXPORT_MANIFEST.json",
-      "export_sha256": "5cd632f7aa0d8dcd85bfe914d77368fc07f2a57a99e35e384cfcfd77df84f9ff",
-      "bytes": 9006
+      "export_sha256": "36983ea2fdaa2510e36c5063f75900f765d957a82787cabb7ef37a748587ad85",
+      "bytes": 9002
     },
     "repository/provenance/semantic_migration.json": {
       "original_source": "generated:provenance/semantic_migration.json",

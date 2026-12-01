@@ -32,8 +32,8 @@
       "sha256": "9c2607595c8f7f6713a526e763f9207b44798b15471d613c760da9a8a9b4cb34"
     },
     "docs/checkpoints.md": {
-      "bytes": 7341,
-      "sha256": "32bafe69ba58e1cc5d567d329bebf88c7000ca4913ed6134e236be15443f5e5a"
+      "bytes": 7429,
+      "sha256": "cda267a585050bf1796d2140a414be7d915d150548c53b06675d7fd51f825b97"
     },
     "docs/development.md": {
       "bytes": 5772,
@@ -48,8 +48,8 @@
       "sha256": "e97baf09d1857a1bec0c04f40d49575c3b009876131e3d976d489dfefffeb52b"
     },
     "docs/external_inputs.md": {
-      "bytes": 4203,
-      "sha256": "9d29fa306f05e1757eccae8df2301e44aa60f30b5863b7a5b73e039cd2ae1cda"
+      "bytes": 4201,
+      "sha256": "d741f3b76ed6623160f0d4bf4fb20bbb809c7fb67d2d94e21f762b2511c2ba06"
     },
     "docs/instructor_reproduction.md": {
       "bytes": 6905,
@@ -76,8 +76,8 @@
       "sha256": "a64f9a6b71b2d56c498b82b06c415aa2691974aee9fab4e2b4e69c945c7d53da"
     },
     "docs/semantic_naming.md": {
-      "bytes": 9006,
-      "sha256": "5cd632f7aa0d8dcd85bfe914d77368fc07f2a57a99e35e384cfcfd77df84f9ff"
+      "bytes": 9002,
+      "sha256": "36983ea2fdaa2510e36c5063f75900f765d957a82787cabb7ef37a748587ad85"
     },
     "docs/source_provenance.md": {
       "bytes": 2065,
@@ -173,7 +173,7 @@
     },
     "provenance/source_inventory.json": {
       "bytes": 537490,
-      "sha256": "d9716c27c6482a2ee0c0a0f21b23169d716f80f5c7a37f6cd717cfa9e0bc354d"
+      "sha256": "e5d461be2aa7bd9f5bdd8d4e10fe0a5fc4927566d65b3f34077707320209cb63"
     },
     "pyproject.toml": {
       "bytes": 826,

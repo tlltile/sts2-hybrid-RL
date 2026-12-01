@@ -76,7 +76,7 @@ All paths below are under reproducibility/saved_statistics/data/. Their filename
 
 Earlier phase-named directories were already physically migrated. Their exact mapping remains in [repository_map.md](repository_map.md) and provenance/path_migration.json; this task does not repeat that migration. Generic simulator phases are state-machine phases, not research chronology.
 
-Historical capability/authorization strings in source-bound training and admission helpers encode owner, population and no-reuse contracts. They are retained scientific protocol identities, not instructions to seek approval from a previous conversation. New runs need explicit configurations and fresh permitted populations, never reconstructed personal discussions.
+Historical capability/authorization fields in source-bound training and admission helpers encode experiment ownership, population membership and no-reuse contracts. These are scientific protocol identities, not requirements for new contributors to obtain separate approval. New experiments should use their own configurations and disjoint evaluation populations.
 
 ## REMOVE: obsolete aliases
 

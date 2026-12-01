@@ -41,7 +41,7 @@ python -B run_agent.py --verify-models --model-format public
 
 Byte verification uses only the standard library and defaults to public_inference identities. Model verification needs the recorded runtime and exact source/reference Markdown. It verifies archive identity, interface, architecture, tensor state and parent provenance before accepting a model.
 
-When a reviewed Release exists:
+Download from the published [v1.0.0-course-final Release](https://github.com/tlltile/sts2-hybrid-RL/releases/tag/v1.0.0-course-final):
 
 ```powershell
 python -I -B tools/checkpoints.py download
@@ -50,7 +50,7 @@ python -I -B tools/checkpoints.py verify
 
 The [GitHub Release API](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name) supplies actual attachment URLs for the exact configured tag; the utility does not invent a working download URL or use latest. Missing/unpublished releases fail clearly. Hash/size checks precede exclusive installation; existing mismatched files are never overwritten. No tag, upload or Release is created by these commands.
 
-With GitHub CLI, after publication, an equivalent download into a new directory is:
+Alternatively, use GitHub CLI to download the published attachments:
 
 ```powershell
 gh release download v1.0.0-course-final --repo tlltile/sts2-hybrid-RL --dir checkpoints --pattern combat_v1.zip --pattern card_root_1.pt --pattern card_root_2.pt --pattern card_root_3.pt --pattern SHA256SUMS.txt

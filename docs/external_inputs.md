@@ -10,7 +10,7 @@ This repository includes the Python-native simulator and research implementation
 
 The public source and saved-statistics workflows remain inspectable without these materials. Their absence prevents claiming a verified fresh-install agent run or exact historical training reproduction. Applicable rights and access requirements for third-party game data and model artifacts must be respected.
 
-The retained local bundle contains all four hash-matched model archives and the exact reference Markdown; the local 579-file Card Reference corpus also matches every frozen-source hash. Separate CPU model loading and a bounded root-1 demonstration passed with these inputs. Recipient access and fresh installation remain unverified. [External asset identities](../provenance/external_assets.json) preserve separately retained metadata, including historical allowlist/report archive identities. See the [reproduction guide](instructor_reproduction.md) for a private delivery layout.
+The [published checkpoint Release](https://github.com/tlltile/sts2-hybrid-RL/releases/tag/v1.0.0-course-final) provides all four verified inference-only models; public downloads and model loading have been checked. The bounded root-1 demonstration was verified with exact locally generated reference inputs. A fresh complete-runtime installation and obtaining matching game reference data on a recipient machine remain unverified. [External asset identities](../provenance/external_assets.json) document the original research archives and public derivatives. Follow the [reproduction guide](instructor_reproduction.md) for the supported public workflow.
 
 The [v1.0.0-course-final Release](https://github.com/tlltile/sts2-hybrid-RL/releases/tag/v1.0.0-course-final) distributes verified tensor-only inference derivatives. Original complete archives retain optimizer/ownership records privately; public derivatives exclude them. [Local reference setup](reference_setup.md) can reproduce the exact Markdown and typed cache without copying raw C# into the runtime tree. Those outputs remain game-derived; no public redistribution clearance is asserted.
 
@@ -18,7 +18,7 @@ The [v1.0.0-course-final Release](https://github.com/tlltile/sts2-hybrid-RL/rele
 
 The repository does not include raw decompiled C# sources, DLL/PCK or other game assets, or C# bridge build projects. Credentials, local environments, generated caches, raw experiment output trees, complete case journals, internal origin/role/RNG ledgers, and intermediate optimizer/checkpoint histories are also excluded.
 
-Some historical research archives contained source-case identifiers, workstation paths, or additional raw evidence. Public reporting instead uses selected, documented aggregate results and anonymized outcome data; those historical archives are not prerequisites for reading the published report.
+Detailed case journals and some historical training-recovery artifacts are not distributed. Published reporting retains the documented aggregate results, aligned anonymous outcomes and the necessary scientific provenance.
 
 ## Published Evidence and Provenance
 
