@@ -4,7 +4,7 @@ This repository includes the Python-native simulator and research implementation
 
 ## Additional Inputs for Agent Execution
 
-- **Trained policies:** Four sanitized final checkpoints—Combat V1 and the three predefined Card PPO update-32 roots—are recorded in [`models.json`](../models.json) but are not included. See [checkpoint interfaces](checkpoints.md).
+- **Trained policies:** Four public inference-only derivatives—Combat V1 and the three predefined Card PPO update-32 roots—are recorded under public_inference in [`models.json`](../models.json) but are not included in the source tree. Historical complete archive identities remain in the original fields. See [checkpoint interfaces](checkpoints.md).
 - **Game reference data:** The exact game-derived `docs/CARDS_REFERENCE.md` and matching reference corpus (or a compatible verified cache) are required for the frozen simulator workflows. These data are not bundled.
 - **Historical experiment state:** Certain training, evaluation, admission, and recovery workflows require original source bindings, development allowlists, origin/role assignments, RNG records, and protocol-specific artifacts that are not provided in this repository.
 
@@ -12,7 +12,7 @@ The public source and saved-statistics workflows remain inspectable without thes
 
 The retained local bundle contains all four hash-matched model archives and the exact reference Markdown; the local 579-file Card Reference corpus also matches every frozen-source hash. Separate CPU model loading and a bounded root-1 demonstration passed with these inputs. Recipient access and fresh installation remain unverified. [External asset identities](../provenance/external_assets.json) preserve separately retained metadata, including historical allowlist/report archive identities. See the [reproduction guide](instructor_reproduction.md) for a private delivery layout.
 
-The proposed checkpoint Release is not published. The pinned archives retain optimizer state and Card ownership records, so they require a separate export/privacy decision before public distribution. [Local reference setup](reference_setup.md) can reproduce the exact Markdown and typed cache without copying raw C# into the runtime tree. Those outputs remain game-derived; no public redistribution clearance is asserted.
+The Release preparation now contains verified tensor-only inference derivatives. Original complete archives retain optimizer/ownership records privately; public derivatives exclude them. No Release is published by this preparation. [Local reference setup](reference_setup.md) can reproduce the exact Markdown and typed cache without copying raw C# into the runtime tree. Those outputs remain game-derived; no public redistribution clearance is asserted.
 
 ## Materials Not Distributed
 

@@ -24,6 +24,14 @@ class CheckpointDeliveryTests(unittest.TestCase):
         self.assertEqual(set(delivery["expected_models"]()),
                          {"combat_v1.zip", "card_root_1.pt", "card_root_2.pt", "card_root_3.pt"})
 
+    def test_public_and_historical_archive_identities_are_distinct(self):
+        public = delivery["expected_models"]()
+        historical = delivery["expected_models"](historical=True)
+        self.assertEqual(set(public), set(historical))
+        for name in public:
+            self.assertNotEqual(public[name]["sha256"], historical[name]["sha256"])
+            self.assertLess(public[name]["bytes"], historical[name]["bytes"])
+
     def test_verify_detects_missing_wrong_length_and_same_length_corruption(self):
         path = self.root / "model.pt"
         for value in (None, b"short", b"X" * len(self.payload)):

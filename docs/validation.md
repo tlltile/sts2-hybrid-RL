@@ -37,6 +37,14 @@ They reject stale hashes or lengths, missing/obsolete records and cyclic self-ha
 
 Delivery tests use offline streams and synthetic metadata: corrupt/interrupted downloads never replace existing files, and draft/wrong-tag/foreign/missing assets fail. Reference fixtures reject changed corpora and mismatched existing Markdown. Semantic fixtures check current selector classes and fixture imports. These checks neither publish assets nor execute gameplay.
 
+With the recorded Torch dependencies, inference-export format tests are:
+
+```powershell
+python -I -B tests/test_inference_exports.py
+```
+
+These synthetic tests reject training fields, unknown archives, changed shapes/dtypes/buffers, invalid architecture/interface/provenance and inappropriate format selection. Actual four-model tensor equality and fixed-observation output comparisons were checked separately, with only the already authorized bounded seed-42 demo.
+
 ## Non-Gameplay Migration Tests
 
 With the recorded development and Torch dependencies installed:

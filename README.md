@@ -33,9 +33,9 @@ Card transitions span intervening native decisions. Complete episodes use termin
 
 ## Models and reference setup
 
-All four models loaded on CPU, and a two-card-decision seed-42 demonstration passed in the recorded Windows environment. It ended at `demo_cutoff`, floor 3, HP 53; this was not a boss clear or full-episode evaluation.
+All four public models load on CPU. Their tensors and controlled inference outputs match the historical policies exactly on captured observations/masks. The public root-1 cache-mode seed-42 demonstration matched the previous two-card trace: `demo_cutoff`, floor 3, HP 53, 46 native decisions. This is not a boss clear or full-episode evaluation.
 
-The planned tag is **v1.0.0-course-final**. No Release is published by this preparation. The pinned archives retain optimizer state and Card RNG ownership records; public distribution requires a separate export/privacy decision. [Checkpoint delivery](docs/checkpoints.md) documents roles, hashes and the verification utility. Downloads use metadata from an actually published Release and fail clearly while it is unavailable.
+Four verified **inference-only** derivatives are prepared for **v1.0.0-course-final**. They retain exact policy parameters/buffers and compatibility metadata, with no optimizer, continuation RNG or owner ledgers. The complete historical archives remain private and unchanged. [Checkpoint delivery and formats](docs/checkpoints.md) explains identities, dual-format loading and verification. No Release is published by this preparation; downloads use actual published-tag metadata when available.
 
 [Reference setup](docs/reference_setup.md) regenerates exact Markdown and a verified typed cache from matching local game references. The cache replaces runtime C# parsing for the demonstrated path; exact Markdown remains required. Raw game source, generated references, model binaries and private ledgers are excluded from Git. A current game installation is not guaranteed to match the frozen version. Fresh complete-runtime installation and historical training reproduction remain unverified.
 

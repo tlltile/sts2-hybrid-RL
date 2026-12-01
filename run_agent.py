@@ -45,13 +45,12 @@ def bind_reference(directory, expected, allow_missing):
                      "Set STS2_CARD_REFERENCE or pass --card-reference with the authorized directory.")
 
 
-def load_combat(config):
+def _load_historical_combat(config, path):
     from sb3_contrib import MaskablePPO
     from stable_baselines3.common.save_util import load_from_zip_file
     from scripts.card_reliability import NoUpdateOptimizer
     from sts2_env.gym_env.card_selection_controller import verify_frozen_combat
 
-    path = ROOT / config["combat_path"]
     if digest(path) != config["combat_sha256"]:
         raise ValueError("Combat archive mismatch")
     data, _, _ = load_from_zip_file(path, device="cpu")
@@ -62,12 +61,11 @@ def load_combat(config):
     return model
 
 
-def load_card(root, config):
+def _load_historical_card(root, config, path):
     import torch
     from sts2_env.gym_env.card_ppo_model import CardActorCritic, ModelConfig, policy_digest
 
     info = config["card"][root]
-    path = ROOT / info["path"]
     if digest(path) != info["checkpoint_sha256"]:
         raise ValueError(f"Card root {root} archive mismatch")
     state = torch.load(path, map_location="cpu", weights_only=True)
@@ -82,6 +80,39 @@ def load_card(root, config):
             or state["policy_sha256"] != info["tensor_sha256"]):
         raise ValueError(f"Card root {root} tensor/schema mismatch")
     return model.eval().requires_grad_(False)
+
+
+def choose_artifact(config, role, root=None, directory=None, model_format="auto"):
+    """Select only by recorded hashes; never deserialize an unknown archive."""
+    if model_format not in ("auto", "public", "historical"):
+        raise ValueError("Unknown model format")
+    historical = config["card"][root] if role == "card" else {
+        "path": config["combat_path"], "checkpoint_sha256": config["combat_sha256"]}
+    path = (Path(directory) / Path(historical["path"]).name) if directory is not None else ROOT / historical["path"]
+    actual = digest(path)
+    public = config.get("public_inference", {}).get(role, {})
+    public = public.get(root, {}) if role == "card" else public
+    if model_format != "historical" and public and actual == public["sha256"]:
+        return path, public
+    if model_format != "public" and actual == historical["checkpoint_sha256"]:
+        return path, None
+    raise ValueError("Checkpoint does not match the requested recorded public/historical identity")
+
+
+def load_combat(config, directory=None, model_format="auto"):
+    path, record = choose_artifact(config, "combat", directory=directory, model_format=model_format)
+    if record is None:
+        return _load_historical_combat(config, path)
+    from sts2_env.gym_env.inference_checkpoint import load_combat as load_public
+    return load_public(path, record, config)
+
+
+def load_card(root, config, directory=None, model_format="auto"):
+    path, record = choose_artifact(config, "card", root, directory, model_format)
+    if record is None:
+        return _load_historical_card(root, config, path)
+    from sts2_env.gym_env.inference_checkpoint import load_card as load_public
+    return load_public(path, record, config, root)
 
 
 def run(model, combat, root, seed, action_seed, max_card_decisions):
@@ -124,6 +155,10 @@ def main():
     reference.add_argument("--card-reference-cache", type=Path)
     reference.add_argument("--without-card-reference", action="store_true")
     parser.add_argument("--verify-models", action="store_true")
+    parser.add_argument("--checkpoint-directory", type=Path,
+                        help="Directory containing all four named artifacts; defaults to checkpoints/")
+    parser.add_argument("--model-format", choices=("auto", "public", "historical"), default="auto",
+                        help="Require public tensor-only or recorded historical archives; auto accepts either exact hash")
     args = parser.parse_args()
     if args.seed != 42 and not args.development:
         parser.error("Non-default origins require --development")
@@ -139,10 +174,10 @@ def main():
     if controller_provenance()["config_sha256"] != config["controller_config_sha256"]:
         raise ValueError("Arm D configuration mismatch")
     torch.set_num_threads(1)
-    combat = load_combat(config)
+    combat = load_combat(config, args.checkpoint_directory, args.model_format)
     if args.verify_models:
         for root in config["card"]:
-            load_card(root, config)
+            load_card(root, config, args.checkpoint_directory, args.model_format)
         print(json.dumps({"status": "verified", "combat": True, "card_roots": list(config["card"])}))
         return
     check_seed(args.seed, (args.seed,))
@@ -155,7 +190,7 @@ def main():
         if directory is None and not args.without_card_reference and os.environ.get("STS2_CARD_REFERENCE"):
             directory = Path(os.environ["STS2_CARD_REFERENCE"])
         mode = bind_reference(directory, source["external_card_reference"], args.without_card_reference)
-    result = run(load_card(args.root, config), combat, args.root, args.seed, args.action_seed,
+    result = run(load_card(args.root, config, args.checkpoint_directory, args.model_format), combat, args.root, args.seed, args.action_seed,
                  args.max_card_decisions)
     print(json.dumps({"reference_mode": mode, **result}, indent=2))
 

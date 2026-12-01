@@ -15,11 +15,16 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def expected_models(root=ROOT):
+def expected_models(root=ROOT, historical=False):
     models = json.loads((root / "models.json").read_text(encoding="utf-8"))
     external = json.loads((root / "provenance/external_assets.json").read_text(encoding="utf-8"))["assets"]
-    entries = [(models["combat_path"], models["combat_sha256"])]
-    entries += [(models["card"][r]["path"], models["card"][r]["checkpoint_sha256"]) for r in ("1", "2", "3")]
+    if historical:
+        entries = [(models["combat_path"], models["combat_sha256"])]
+        entries += [(models["card"][r]["path"], models["card"][r]["checkpoint_sha256"]) for r in ("1", "2", "3")]
+    else:
+        records = [models["public_inference"]["combat"], *[models["public_inference"]["card"][r] for r in ("1", "2", "3")]]
+        entries = [(record["path"], record["sha256"]) for record in records]
+        external = json.loads((root / "provenance/external_assets.json").read_text(encoding="utf-8"))["public_inference_assets"]
     result = {}
     for name, digest in entries:
         path = Path(name)
@@ -131,9 +136,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("verify", "download"))
     parser.add_argument("--directory", type=Path, default=ROOT / "checkpoints")
+    parser.add_argument("--historical", action="store_true", help="Verify original complete archives; never download them")
     args = parser.parse_args()
     try:
-        expected = expected_models()
+        if args.historical and args.action == "download":
+            raise ValueError("Historical training archives are not public download assets")
+        expected = expected_models(historical=args.historical)
         if args.action == "download":
             # Existing mismatched files are never overwritten, even if a Release is available.
             for name, record in expected.items():

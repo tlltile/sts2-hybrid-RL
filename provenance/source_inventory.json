@@ -9791,8 +9791,8 @@
     "repository/run_agent.py": {
       "original_source": "local-candidate:run_agent.py",
       "original_sha256": "c372605db48c57eb0e54f05910784b681afaf69574918020bb4132230b182e12",
-      "export_sha256": "f41d6b7346cc09e8fa797aa6359098656874521db73d0317cab31a41af8f9371",
-      "bytes": 7744,
+      "export_sha256": "53d948f93096b86cef4373a5b7f55a8c2a75fa425d7ee4ef237a5ae50a80787f",
+      "bytes": 9966,
       "lineage": "project publication helper/configuration",
       "purpose": "Matching frozen launcher/model metadata or saved-statistics driver",
       "transformation": "UTF-8 without BOM; LF",
@@ -9841,8 +9841,8 @@
     "repository/models.json": {
       "original_source": "local-candidate:models.json",
       "original_sha256": "701ce07a7c6c30ffa1105d3e611b5d291a7e5b048e0e1f0d29dc2390b5006b39",
-      "export_sha256": "b9ed694541eb3538e246ce85eca69047a6f2b7e6e0bd88fab17ef571cc6407da",
-      "bytes": 2240,
+      "export_sha256": "9c89ecc5a3c566dd899a89b22121e13fd98d08ba13a2e6cc67176b2152e0a3e1",
+      "bytes": 3964,
       "lineage": "project publication helper/configuration",
       "purpose": "Matching frozen launcher/model metadata or saved-statistics driver",
       "transformation": "LF plus exported raw strategy-config SHA256 binding; original binding retained; checkpoint identities unchanged",
@@ -10149,8 +10149,8 @@
       "purpose": "Derived export source pins; original snapshot identity remains provenance only",
       "transformation": "New export-specific metadata; original SHA256 preserved",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "71dffccab3147c4cb5dd5c0ce3a5a311923b97d4dd3cf558a1abb7ed30b71005",
-      "bytes": 92899,
+      "export_sha256": "c6e1a94436fe1dab63c57a488f9d552f9f90015a91d200aaa95b0ecfd55762f1",
+      "bytes": 94060,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10173,8 +10173,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "Phase 2 documentation only: explicit architecture/student boundary and six existing report references; no scientific changes",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "dffdd5fd5a9ae410e9acabbf1de7ed713fa9b7cf63db5cf9b2a7f4710d777a10",
-      "bytes": 6744,
+      "export_sha256": "55225763367b8931ee23d1ce38c4a8089eee7c5945abafaeeed91bdbf8435865",
+      "bytes": 6941,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest",
       "phase1_candidate_sha256": "57a9b55539b5312ff6772330a5d601cfe0952b56f9846340bb4118ad302761ae"
@@ -10324,8 +10324,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "852ef2d1c32e9e579bfd48b45d694aab8bb6a20010f56b05ac9be55b6ab4467e",
-      "bytes": 3948,
+      "export_sha256": "1982d4ffd5019ab31cc9eac0e0f54aae3ef67d800bb47024cc09f153218faf3a",
+      "bytes": 7202,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10360,8 +10360,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "78673ee49c4355e6eb897470bbd614a1641c7670a0918cb25bc05385a4f50cfa",
-      "bytes": 5809,
+      "export_sha256": "f7c9d3c6e249a6b2acfb2cb83887145416fe2d788bb736db3b3d75586513a9ca",
+      "bytes": 6111,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10397,8 +10397,8 @@
       "direct_dependencies": [],
       "runnable": "Documentation only",
       "transformation": "New UTF-8 LF document",
-      "export_sha256": "beb48d4c070e314142a1a0cb69d816ee5a6e8f560d07d66e02e0c34dbf798c34",
-      "bytes": 4989
+      "export_sha256": "4ed73a282aa4ebbb076b26da1e082e8881159e2d41c3bbdc5edc85cf4cd4a7dc",
+      "bytes": 5456
     },
     "repository/docs/external_inputs.md": {
       "original_source": "generated:WITHHELD_CONTENT.md",
@@ -10407,8 +10407,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "bb356dab956801a01f820f5e363bcdb7b7dbec6bf8109ea659489a3b62696614",
-      "bytes": 4013,
+      "export_sha256": "4911cf8e48fc9dcc4e08e17b4362277507358eceb582de652e7d600c25426838",
+      "bytes": 4163,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11358,8 +11358,8 @@
       "direct_dependencies": [],
       "runnable": "Non-gameplay documentation/metadata/test",
       "export_binding": "EXPORT_MANIFEST.json",
-      "export_sha256": "e4d783a7b96c122074a5c4d7112685179732aa2034a0450eb6c45e32b28b417e",
-      "bytes": 6695
+      "export_sha256": "080060567885ac2795041e6d8af3c8917877dc094edf095272fd13477bbc7d13",
+      "bytes": 6818
     },
     "repository/provenance/external_assets.json": {
       "original_source": "generated:provenance/external_assets.json",
@@ -11370,8 +11370,8 @@
       "direct_dependencies": [],
       "runnable": "Non-gameplay documentation/metadata/test",
       "export_binding": "EXPORT_MANIFEST.json",
-      "export_sha256": "ed838f208178ed02ef76b8922bbde4164a6553bd722b35338ce778a39272686b",
-      "bytes": 4108
+      "export_sha256": "22fd3189bcd16f43c57ac97b52e149b7e25738983435ec50a18f7c7f431b522a",
+      "bytes": 5788
     },
     "repository/tests/test_export_inventory.py": {
       "original_source": "generated:tests/test_export_inventory.py",
@@ -11406,8 +11406,8 @@
       "direct_dependencies": [],
       "runnable": "Non-gameplay tool/test or documentation; see validation guide",
       "export_binding": "EXPORT_MANIFEST.json",
-      "export_sha256": "f67c6f59846412a745a0fdff433a5f2e39d24c9c711049dbf5d7cd54df0dd7cb",
-      "bytes": 5539
+      "export_sha256": "07e32a02fc768e0ddfcd8c66978d8d94a3f10389b311229475c44490adb79800",
+      "bytes": 5583
     },
     "repository/docs/semantic_naming.md": {
       "original_source": "generated:docs/semantic_naming.md",
@@ -11454,8 +11454,8 @@
       ],
       "runnable": "Non-gameplay tool/test or documentation; see validation guide",
       "export_binding": "EXPORT_MANIFEST.json",
-      "export_sha256": "aa73469f2e1b376a4afce6553d1f304248be9b2c08d3b5666693f0d8e3e6aa9a",
-      "bytes": 6973
+      "export_sha256": "18e6be72e13dbd2dbefc505fb7558c82af476c4b2b0827d11d7920375e410637",
+      "bytes": 7658
     },
     "repository/tools/setup_references.py": {
       "original_source": "generated:tools/setup_references.py",
@@ -11500,8 +11500,8 @@
       ],
       "runnable": "Non-gameplay tool/test or documentation; see validation guide",
       "export_binding": "EXPORT_MANIFEST.json",
-      "export_sha256": "0459d50cb95a46909ffa48ba27795522e043fd04b1f19a4af4a895395dafbf7a",
-      "bytes": 5424
+      "export_sha256": "16a66a741aeb3fe5ce24ce72bddbb7fe8de374c4d628995310deb8ab4b88573b",
+      "bytes": 5857
     },
     "repository/tests/test_reference_setup.py": {
       "original_source": "generated:tests/test_reference_setup.py",
@@ -11538,6 +11538,74 @@
       "export_binding": "EXPORT_MANIFEST.json",
       "export_sha256": "650abdb6ddf97d3a54844023f43d45778ec082f68a85c43f3f3ef1cc3b8f68a0",
       "bytes": 2410
+    },
+    "repository/sts2_env/gym_env/inference_checkpoint.py": {
+      "original_source": "generated:sts2_env/gym_env/inference_checkpoint.py",
+      "original_sha256": null,
+      "lineage": "Inference artifact distribution and verification",
+      "purpose": "Tensor-only export/load schema or targeted tests",
+      "transformation": "New UTF-8 LF source; no scientific policy/reward change",
+      "direct_dependencies": [
+        "__future__",
+        "gymnasium",
+        "hashlib",
+        "numpy",
+        "pathlib",
+        "sb3_contrib.common.maskable.policies",
+        "stable_baselines3.common.torch_layers",
+        "sts2_env.gym_env.card_ppo_model",
+        "sts2_env.gym_env.card_selection_controller",
+        "torch"
+      ],
+      "runnable": "Inference/export with recorded dependencies, or synthetic tests",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "45e270f1953422ae4e64b845cf309f2eefa01e65f0bd269a56e47ba143a35b7e",
+      "bytes": 8892
+    },
+    "repository/tools/export_inference_models.py": {
+      "original_source": "generated:tools/export_inference_models.py",
+      "original_sha256": null,
+      "lineage": "Inference artifact distribution and verification",
+      "purpose": "Tensor-only export/load schema or targeted tests",
+      "transformation": "New UTF-8 LF source; no scientific policy/reward change",
+      "direct_dependencies": [
+        "argparse",
+        "json",
+        "pathlib",
+        "run_agent",
+        "sts2_env.gym_env.inference_checkpoint",
+        "sys",
+        "torch"
+      ],
+      "runnable": "Inference/export with recorded dependencies, or synthetic tests",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "52dd721baa6444e624dbe3ab6621e02efd77a210b8124ef4efeaadc8779be524",
+      "bytes": 2718
+    },
+    "repository/tests/test_inference_exports.py": {
+      "original_source": "generated:tests/test_inference_exports.py",
+      "original_sha256": null,
+      "lineage": "Inference artifact distribution and verification",
+      "purpose": "Tensor-only export/load schema or targeted tests",
+      "transformation": "New UTF-8 LF source; no scientific policy/reward change",
+      "direct_dependencies": [
+        "copy",
+        "json",
+        "pathlib",
+        "run_agent",
+        "runpy",
+        "sts2_env.gym_env",
+        "sts2_env.gym_env.card_ppo_model",
+        "sys",
+        "tempfile",
+        "torch",
+        "unittest",
+        "unittest.mock"
+      ],
+      "runnable": "Inference/export with recorded dependencies, or synthetic tests",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "2a21ff67bc1b4c375d085a28e4ffba3d02969f142b728e821c0a7ed650d6c900",
+      "bytes": 7259
     }
   },
   "self_hash_policy": "Current publication fields identify current bytes; original_sha256 retains source identity. The inventory and export manifest records have null cyclic self-bindings. EXPORT_MANIFEST.json hashes the inventory and excludes itself.",

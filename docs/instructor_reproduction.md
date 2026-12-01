@@ -25,7 +25,7 @@ Expected root-mean difference: +2.66667 percentage points against either control
 
 ## Workflow B: trained-agent demonstration
 
-All four models loaded on CPU and a two-card-decision root-1 demonstration passed in the retained Windows environment. This is not a complete-episode, evaluation-panel or training reproduction. The practical sequence is: install the recorded environment, obtain all four exact checkpoints, prepare matching local references, verify, then run the bounded demonstration. [Checkpoint delivery](checkpoints.md) explains the planned Release and its pending metadata/privacy review; no working download is claimed before publication. [Reference setup](reference_setup.md) generates the exact Markdown and a verified cache locally without distributing game source.
+All four models loaded on CPU and a two-card-decision root-1 demonstration passed in the retained Windows environment. This is not a complete-episode, evaluation-panel or training reproduction. The practical sequence is: install the recorded environment, obtain all four public inference derivatives, prepare matching local references, verify, then run the bounded demonstration. [Checkpoint delivery](checkpoints.md) explains the tensor-only formats and planned Release; no working download is claimed before publication. [Reference setup](reference_setup.md) generates the exact Markdown and a verified cache locally without distributing game source.
 
 A Windows x64 / Python 3.12 environment matching the recorded dependencies is required. An existing matching environment can be used. For a new environment (complete-runtime installation remains unverified):
 
@@ -41,11 +41,11 @@ The CUDA Torch wheel is large and recorded versions may require the matching whe
 python -I -B tools/checkpoints.py verify
 python -I -B tools/setup_references.py --decompiled .\local_runs\decompiled --output .\local_runs\reference_setup --install
 python -B -c "import run_agent; run_agent.verify_sources(); print('Frozen source bytes verified')"
-python -B run_agent.py --verify-models
-python -B run_agent.py --root 1 --seed 42 --action-seed 42 --max-card-decisions 2 --card-reference-cache .\local_runs\reference_setup\local-reference-cache.json
+python -B run_agent.py --verify-models --model-format public
+python -B run_agent.py --model-format public --root 1 --seed 42 --action-seed 42 --max-card-decisions 2 --card-reference-cache .\local_runs\reference_setup\local-reference-cache.json
 ```
 
-Use the actual local extraction root if it is elsewhere; it must match all 579 Card identities. The source-only command hashes all 242 source/resource entries after Markdown installation. `--verify-models` **loads** Combat V1 and all three Card roots and checks interfaces, tensor hashes and training provenance; expected JSON has `status: verified`. It requires exact Markdown because source checks run first. Cache mode does not need C# files at runtime once preparation is complete. Raw-reference mode is still available through --card-reference followed by the matching Card directory.
+Use the actual local extraction root if it is elsewhere; it must match all 579 Card identities. The source-only command hashes all 245 source/resource entries (the original 242 plus the current distribution loader and model-metadata bindings) after Markdown installation. `--verify-models` **loads** Combat V1 and all three Card roots and checks interfaces, tensor hashes and training provenance; expected JSON has `status: verified`. It requires exact Markdown because source checks run first. Cache mode does not need C# files at runtime once preparation is complete. Raw-reference mode is still available through --card-reference followed by the matching Card directory.
 
 The final command samples the frozen root-1 Card policy, uses masked deterministic Combat V1 and fixed Arm D, and stops after at most two card decisions. JSON reports the root, picks, controller sources and an actual terminal outcome or `demo_cutoff`. The recorded check picked HOWL_FROM_BEYOND and STOMP, executing 46 native decisions (41 Combat V1 and three route decisions between the learned card choices), then stopped at floor 3 with HP 53. A cutoff and boss entry are not boss clears; success is `outcome: boss_clear`. Roots 2 and 3 are equally retained, not retrospectively ranked. A complete development episode would be a separate, longer check.
 

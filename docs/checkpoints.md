@@ -1,58 +1,85 @@
-# Final checkpoints and delivery
+# Checkpoints, inference format and delivery
 
-[models.json](../models.json) is the authoritative archive identity record. All predefined Card roots are retained equally; no best root is selected from assessment results.
+[models.json](../models.json) keeps two explicit identity sets: the original flat Combat/Card fields identify complete historical archives; public_inference identifies the new tensor-only derivatives. New archive hashes are never presented as original training hashes. All three predefined Card roots are retained equally.
 
-| Asset / local path | Interface | Role |
-|---|---|---|
-| checkpoints/combat_v1.zip | 217 observations / 115 masked actions | Frozen Combat V1; mixed-HP root-1 final policy |
-| checkpoints/card_root_1.pt | 2,810 values / 17 actions | Card root 1, update 32 |
-| checkpoints/card_root_2.pt | Same Card interface | Card root 2, update 32 |
-| checkpoints/card_root_3.pt | Same Card interface | Card root 3, update 32 |
+| Public asset / local path | Format | Interface / role | Bytes |
+|---|---|---|---:|
+| checkpoints/combat_v1.zip | sts2-combat-inference-1 | Frozen Combat V1; 217 observations / 115 masked actions | 1,097,151 |
+| checkpoints/card_root_1.pt | sts2-card-inference-1 | Card root 1, update 32; 2,810 values / 17 actions | 153,825 |
+| checkpoints/card_root_2.pt | Same Card format | Predefined root 2, same interface | 153,825 |
+| checkpoints/card_root_3.pt | Same Card format | Predefined root 3, same interface | 153,825 |
 
-Compact M0/M1 have a different 482-input interface and do not replace V1. The four archives total 196,861,810 bytes (about 187.7 MiB). Original/sanitized hashes, Card tensor identities, architecture and training-manifest identity remain recorded. [External metadata](../provenance/external_assets.json) preserves sizes and historical source identities.
+Total public model bytes: **1,558,626**. Complete historical archives total 196,861,810 bytes and remain unchanged. Compact M0/M1 use a separate 482-input interface and do not replace Combat V1. All archive/tensor hashes and parent links are in models.json; [external metadata](../provenance/external_assets.json) preserves historical and derivative records separately.
 
-## Publication state
+## Exactly what the public artifacts contain
 
-The intended tag is **v1.0.0-course-final**, title **STS2 Hybrid RL Agent — Final Research Checkpoints**. The four unchanged archives and SHA256SUMS are prepared locally for review, with no upload. The tag must resolve to the reviewed source commit recorded in the local Release plan. Setup utilities create no tag or Release.
+Each public file is a PyTorch tensor ZIP containing only seven top-level fields: format, role, architecture, interface, policy, policy_sha256 and provenance. Loading uses torch.load(weights_only=True) after archive SHA256/size verification. No serialized policy class, executable cloudpickle payload or optimizer is needed. **combat_v1.zip is a tensor-only ZIP, not an SB3 algorithm-save ZIP**; use the repository loader rather than MaskablePPO.load directly.
 
-The existing path-sanitized archives are not inference-only: Combat contains optimizer state; Card files contain optimizer/RNG state and an owner registry. They must not be uploaded under an optimizer-free/private-ledger-free publication policy. A separately reviewed inference export would need new archive hashes, compatible loading and tensor/behavior checks while preserving originals. No checkpoint bytes or models.json identities are changed here.
+| Complete archive content | Public derivative |
+|---|---|
+| Combat policy tensors | Every parameter preserved exactly; names/dtypes/shapes verified |
+| Combat pickled spaces/classes/schedules and PPO recovery data | Explicit Box/Discrete spaces, Tanh/FlattenExtractor/network settings; fixed implementation class |
+| Combat optimizer state and last-rollout/counters | Excluded |
+| Card policy parameters and run_scale/offer_scale buffers | Every named tensor preserved exactly |
+| Card architecture/schema and root/update identity | Preserved and strictly checked |
+| Card optimizer, action/minibatch RNG, run_state/owner registry and broader training metadata | Excluded |
+| Historical checkpoint identity | parent_archive_sha256 links the verified complete archive; training_archive_sha256 retains its pre-sanitization historical identity |
+| Card training provenance | Only training-manifest SHA256, root and update retained |
 
-## Verify supplied files
+The generic public tensor digest includes names, dtype, shape and exact bytes. Card digests equal the existing Card policy digests. Combat additionally passes the unchanged historical frozen-policy digest check; that older digest uses a different names/bytes convention and is not an archive hash.
 
-After placing all four archives in checkpoints/:
+Public Combat loading constructs the original MaskableActorCriticPolicy settings with an inert optimizer placeholder, then loads strict policy state. The adapter delegates predict to that policy; it has no training/recovery API. Card construction uses the unchanged CardActorCritic and its schema. Both are placed in evaluation mode with gradients disabled. Sampling RNG belongs to the caller; no training RNG continuation is restored.
+
+## Verify and download
+
+After supplying the four public files:
 
 ```powershell
 python -I -B tools/checkpoints.py verify
+python -B run_agent.py --verify-models --model-format public
 ```
 
-Expected: PASS for all four files. This uses standard-library SHA256/length checks without deserialization. Existing mismatched files are never overwritten.
+Byte verification uses only the standard library and defaults to public_inference identities. Model verification needs the recorded runtime and exact source/reference Markdown. It verifies archive identity, interface, architecture, tensor state and parent provenance before accepting a model.
 
-Once a reviewed Release actually exists:
+When a reviewed Release exists:
 
 ```powershell
 python -I -B tools/checkpoints.py download
 python -I -B tools/checkpoints.py verify
 ```
 
-The downloader queries the exact tag through GitHub's [Release API](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name), uses returned attachment URLs, requires all four expected filenames/sizes, and checks bytes against models.json before installing them. It does not use latest. An unpublished/inaccessible tag is BLOCKED. The verify command uses no network.
+The [GitHub Release API](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name) supplies actual attachment URLs for the exact configured tag; the utility does not invent a working download URL or use latest. Missing/unpublished releases fail clearly. Hash/size checks precede exclusive installation; existing mismatched files are never overwritten. No tag, upload or Release is created by these commands.
 
-With GitHub CLI installed, an equivalent future PowerShell download is:
+With GitHub CLI, after publication, an equivalent download into a new directory is:
 
 ```powershell
 gh release download v1.0.0-course-final --repo tlltile/sts2-hybrid-RL --dir checkpoints --pattern combat_v1.zip --pattern card_root_1.pt --pattern card_root_2.pt --pattern card_root_3.pt --pattern SHA256SUMS.txt
 python -I -B tools/checkpoints.py verify
 ```
 
-Run only after publication and in a new checkpoints directory. Remote downloads remain untested until a Release exists. models.json, rather than an untrusted downloaded checksum list, supplies expected identities to the Python verifier.
+## Historical compatibility
 
-## Loading scope
+run_agent.py accepts --model-format public, historical or auto. Public/historical explicitly require their recorded archive hashes; auto accepts either exact known identity. Unknown archives are rejected before deserialization. Historical loading follows the original verified loading path, including tensor/provenance checks; originals are not converted in place.
 
-With the recorded runtime and exact reference Markdown installed:
+To use a separate private complete-checkpoint directory:
 
 ```powershell
-python -B run_agent.py --verify-models
+python -I -B tools/checkpoints.py verify --historical --directory '<complete-checkpoint-directory>'
+python -B run_agent.py --verify-models --model-format historical --checkpoint-directory '<complete-checkpoint-directory>'
 ```
 
-All four models loaded on CPU and passed interface, Card architecture/tensor, Combat tensor and training-provenance checks. Original unsanitized archives were not reloaded. --root 1, --root 2 and --root 3 select predefined learners; model loading is not all-root gameplay evaluation.
+The download utility never downloads historical training archives. The retained file names can be the same across separate directories, so use explicit --model-format public for a public-distribution check.
 
-Source checks precede loading, so exact Markdown is required even for --verify-models. See [reproduction](instructor_reproduction.md) and [reference setup](reference_setup.md). A bounded development demonstration passed; complete episodes, fresh runtime installation and historical retraining are separate validation levels.
+## Export and validation scope
+
+The reproducible local export command requires a new output directory:
+
+```powershell
+python -I -B tools/export_inference_models.py --source-directory '<complete-checkpoint-directory>' --output '<new-output-directory>'
+```
+
+It verifies all four parent hashes before loading, clones only policy storage, and writes derivative identities/checksums without changing source files or model metadata automatically. The metadata registration and release target must be reviewed separately.
+
+All 78 named parameter/buffer tensors match exactly. On eight captured Combat observations and two Card observations per root, masked logits/probabilities, values, deterministic choices and controlled-RNG samples matched with zero numerical tolerance. The authorized public root-1 seed-42 cache demonstration exactly repeated the original reported trajectory. This is not complete-episode/all-root gameplay or historical retraining. Fresh complete-runtime installation and external reference availability remain separate limitations.
+
+The four inference derivatives are prepared locally for the intended tag v1.0.0-course-final, not uploaded. A local Release plan records the final source target outside the source tree, avoiding a circular commit-hash dependency. No raw game source, reference cache/Markdown or private training ledger is a Release asset. See [reproduction](instructor_reproduction.md) and [reference setup](reference_setup.md).

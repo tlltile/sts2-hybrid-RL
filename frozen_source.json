@@ -1548,6 +1548,18 @@
     "uv.lock": {
       "lineage": "modified-upstream",
       "sha256": "b7db892d9634c75bac46ed047a04f187af6b38c59482abdd4f938941265511cd"
+    },
+    "run_agent.py": {
+      "lineage": "Derived inference distribution loader",
+      "sha256": "53d948f93096b86cef4373a5b7f55a8c2a75fa425d7ee4ef237a5ae50a80787f"
+    },
+    "sts2_env/gym_env/inference_checkpoint.py": {
+      "lineage": "Derived inference distribution loader",
+      "sha256": "45e270f1953422ae4e64b845cf309f2eefa01e65f0bd269a56e47ba143a35b7e"
+    },
+    "models.json": {
+      "lineage": "Derived inference artifact identity metadata",
+      "sha256": "9c89ecc5a3c566dd899a89b22121e13fd98d08ba13a2e6cc67176b2152e0a3e1"
     }
   },
   "snapshot_sha256": "0b68cabb22bccb08a81883fc4f94c6a3319c6942ea74e4bb5d6649b16a1f77f3",
@@ -1567,6 +1579,16 @@
         "original_git_commit": "eabd0a2cae9d38dcf7db00b7878da43889a7641a",
         "reason": "Package discovery/data paths migrated to experiments and reproducibility; project dependencies and build backend unchanged. No simulator, policy, reward or historical sealed protocol pin changed."
       }
+    },
+    "inference_loader_additions": {
+      "format": "tensor-only-inference-v1",
+      "files": {
+        "run_agent.py": "53d948f93096b86cef4373a5b7f55a8c2a75fa425d7ee4ef237a5ae50a80787f",
+        "sts2_env/gym_env/inference_checkpoint.py": "45e270f1953422ae4e64b845cf309f2eefa01e65f0bd269a56e47ba143a35b7e",
+        "models.json": "9c89ecc5a3c566dd899a89b22121e13fd98d08ba13a2e6cc67176b2152e0a3e1"
+      },
+      "baseline_commit": "12bccff504ab9b67b56fc8d73fe9b0053c2a5ef6",
+      "scope": "Additional current loader bindings; all original source/resource pins and sealed historical guards remain unchanged"
     }
   }
 }

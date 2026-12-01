@@ -46,5 +46,42 @@
   },
   "training_manifest_sha256": "dd2cd2edf7f177f3a83995f429fbd64f86a0bacd0c3b31c263c411a74e7a9458",
   "original_controller_config_sha256": "1480441e87097e0ad9531243c9a85923cdf221abca1cb04223b023545f26a082",
-  "derived_export_note": "Historical source/config formatting metadata retained; full inference has not been independently verified from this public repository."
+  "derived_export_note": "Historical source/config formatting metadata retained; full inference has not been independently verified from this public repository.",
+  "public_inference": {
+    "schema_version": 1,
+    "combat": {
+      "path": "checkpoints/combat_v1.zip",
+      "format": "sts2-combat-inference-1",
+      "sha256": "05c337dab9f20bdf2686cc84eed7c22abd9a97e662d92e70297414f3659d5db7",
+      "bytes": 1097151,
+      "tensor_sha256": "97d35d69a1284f04f180fd052121465d641963c72668590bcbdf307ea78c86fe",
+      "parent_archive_sha256": "77dc2a806d126aa1a60620c70235ff46a26482defa88a4024a449adf05913dd7"
+    },
+    "card": {
+      "1": {
+        "path": "checkpoints/card_root_1.pt",
+        "format": "sts2-card-inference-1",
+        "sha256": "acdfb13a56298cf6e969926478f43deafda035b3a1316a27ed244ad6c60293d8",
+        "bytes": 153825,
+        "tensor_sha256": "a247d37c4553ac8e628eb9b332474616f5ecd2858f12db0764c958effbaf708c",
+        "parent_archive_sha256": "e2daeef7ee904cf6299a7d278375cb684ed7c6143b672613ad69b817515806ad"
+      },
+      "2": {
+        "path": "checkpoints/card_root_2.pt",
+        "format": "sts2-card-inference-1",
+        "sha256": "70b6a333e0d53b6511567494f72a825167a2f64dffed84c0528c8bb6ecbbb485",
+        "bytes": 153825,
+        "tensor_sha256": "c1407f2a721b3b78408189d3fafa85d89c1a8a05ec8fabd1d6757c69ce2a6a39",
+        "parent_archive_sha256": "f6e6c24b92442ca16cb928fa288a9eb0853860a365e14a6bef3b049304a1a03f"
+      },
+      "3": {
+        "path": "checkpoints/card_root_3.pt",
+        "format": "sts2-card-inference-1",
+        "sha256": "f06b7cebe465d19f3939202a6152984f0c2db93d5ccc34f93554798096cea162",
+        "bytes": 153825,
+        "tensor_sha256": "48c45cfdfcf204deb59fed301fbb8e227d52dee8b6088f1116726af600df191d",
+        "parent_archive_sha256": "683d841d520d7413637f47320fc42a5868e6894b4d8387ebae2de28c6c87de45"
+      }
+    }
+  }
 }

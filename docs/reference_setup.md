@@ -44,8 +44,8 @@ After supplying checkpoints:
 ```powershell
 python -I -B tools/checkpoints.py verify
 python -B -c "import run_agent; run_agent.verify_sources(); print('Frozen source bytes verified')"
-python -B run_agent.py --verify-models
-python -B run_agent.py --root 1 --seed 42 --action-seed 42 --max-card-decisions 2 --card-reference-cache .\local_runs\reference_setup\local-reference-cache.json
+python -B run_agent.py --verify-models --model-format public
+python -B run_agent.py --model-format public --root 1 --seed 42 --action-seed 42 --max-card-decisions 2 --card-reference-cache .\local_runs\reference_setup\local-reference-cache.json
 ```
 
 Cache installation checks parser/Markdown/corpus bindings, fixed rows digest and typed round-trip. Existing source checks remain enabled, including exact Markdown. Once prepared, the cache works with no C# files in the runtime tree. Compatibility is limited to the tested registry interface and bounded integration path, not every mechanic, source audit or complete episode.

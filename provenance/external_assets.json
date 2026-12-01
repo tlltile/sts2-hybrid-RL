@@ -1,6 +1,6 @@
 {
-  "scope": "Separately retained artifacts, not tracked repository members or download locations",
-  "access": "Arrange private access subject to applicable rights. No redistribution license is asserted.",
+  "scope": "Historical external artifacts and derived public inference identities; binaries excluded from the source tree",
+  "access": "Historical complete archives remain private; only reviewed inference derivatives are intended for Release distribution. Game references remain excluded.",
   "assets": {
     "checkpoints/card_root_1.pt": {
       "original_source": "local-candidate:checkpoints/card_root_1.pt",
@@ -65,6 +65,36 @@
       "bytes": 4714378,
       "lineage": "frozen research reporting archive",
       "use": "Original reporting extracts and provenance; contains origin identifiers and workstation paths; not needed for public saved statistics."
+    }
+  },
+  "public_inference_assets": {
+    "checkpoints/combat_v1.zip": {
+      "sha256": "05c337dab9f20bdf2686cc84eed7c22abd9a97e662d92e70297414f3659d5db7",
+      "bytes": 1097151,
+      "format": "sts2-combat-inference-1",
+      "parent_archive_sha256": "77dc2a806d126aa1a60620c70235ff46a26482defa88a4024a449adf05913dd7",
+      "use": "Derived inference-only Release asset; historical complete archive remains preserved"
+    },
+    "checkpoints/card_root_1.pt": {
+      "sha256": "acdfb13a56298cf6e969926478f43deafda035b3a1316a27ed244ad6c60293d8",
+      "bytes": 153825,
+      "format": "sts2-card-inference-1",
+      "parent_archive_sha256": "e2daeef7ee904cf6299a7d278375cb684ed7c6143b672613ad69b817515806ad",
+      "use": "Derived inference-only Release asset; historical complete archive remains preserved"
+    },
+    "checkpoints/card_root_2.pt": {
+      "sha256": "70b6a333e0d53b6511567494f72a825167a2f64dffed84c0528c8bb6ecbbb485",
+      "bytes": 153825,
+      "format": "sts2-card-inference-1",
+      "parent_archive_sha256": "f6e6c24b92442ca16cb928fa288a9eb0853860a365e14a6bef3b049304a1a03f",
+      "use": "Derived inference-only Release asset; historical complete archive remains preserved"
+    },
+    "checkpoints/card_root_3.pt": {
+      "sha256": "f06b7cebe465d19f3939202a6152984f0c2db93d5ccc34f93554798096cea162",
+      "bytes": 153825,
+      "format": "sts2-card-inference-1",
+      "parent_archive_sha256": "683d841d520d7413637f47320fc42a5868e6894b4d8387ebae2de28c6c87de45",
+      "use": "Derived inference-only Release asset; historical complete archive remains preserved"
     }
   }
 }
