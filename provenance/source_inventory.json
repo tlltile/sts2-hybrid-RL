@@ -10173,8 +10173,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "Phase 2 documentation only: explicit architecture/student boundary and six existing report references; no scientific changes",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "55225763367b8931ee23d1ce38c4a8089eee7c5945abafaeeed91bdbf8435865",
-      "bytes": 6941,
+      "export_sha256": "d95d4f63ec73c27a197d3a6af788823211640e1a405923d1a4bd0b8c64cf9815",
+      "bytes": 7058,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest",
       "phase1_candidate_sha256": "57a9b55539b5312ff6772330a5d601cfe0952b56f9846340bb4118ad302761ae"
@@ -10324,8 +10324,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "1982d4ffd5019ab31cc9eac0e0f54aae3ef67d800bb47024cc09f153218faf3a",
-      "bytes": 7202,
+      "export_sha256": "32bafe69ba58e1cc5d567d329bebf88c7000ca4913ed6134e236be15443f5e5a",
+      "bytes": 7341,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10407,8 +10407,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "4911cf8e48fc9dcc4e08e17b4362277507358eceb582de652e7d600c25426838",
-      "bytes": 4163,
+      "export_sha256": "9d29fa306f05e1757eccae8df2301e44aa60f30b5863b7a5b73e039cd2ae1cda",
+      "bytes": 4203,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -11358,8 +11358,8 @@
       "direct_dependencies": [],
       "runnable": "Non-gameplay documentation/metadata/test",
       "export_binding": "EXPORT_MANIFEST.json",
-      "export_sha256": "080060567885ac2795041e6d8af3c8917877dc094edf095272fd13477bbc7d13",
-      "bytes": 6818
+      "export_sha256": "1172ed606ab59ecdac5d425dc6112b1b491f4e1ac968531573a0684a16c937b3",
+      "bytes": 6905
     },
     "repository/provenance/external_assets.json": {
       "original_source": "generated:provenance/external_assets.json",

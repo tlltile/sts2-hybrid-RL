@@ -25,7 +25,7 @@ Expected root-mean difference: +2.66667 percentage points against either control
 
 ## Workflow B: trained-agent demonstration
 
-All four models loaded on CPU and a two-card-decision root-1 demonstration passed in the retained Windows environment. This is not a complete-episode, evaluation-panel or training reproduction. The practical sequence is: install the recorded environment, obtain all four public inference derivatives, prepare matching local references, verify, then run the bounded demonstration. [Checkpoint delivery](checkpoints.md) explains the tensor-only formats and planned Release; no working download is claimed before publication. [Reference setup](reference_setup.md) generates the exact Markdown and a verified cache locally without distributing game source.
+All four models loaded on CPU and a two-card-decision root-1 demonstration passed in the retained Windows environment. This is not a complete-episode, evaluation-panel or training reproduction. The practical sequence is: clone, install the recorded environment, download all four public inference derivatives, prepare matching local references, verify, run the bounded demonstration, and recover statistics through Workflow A. [Checkpoint delivery](checkpoints.md) explains the tensor-only formats and [v1.0.0-course-final Release](https://github.com/tlltile/sts2-hybrid-RL/releases/tag/v1.0.0-course-final). [Reference setup](reference_setup.md) generates the exact Markdown and a verified cache locally without distributing game source.
 
 A Windows x64 / Python 3.12 environment matching the recorded dependencies is required. An existing matching environment can be used. For a new environment (complete-runtime installation remains unverified):
 
@@ -38,6 +38,7 @@ py -3.12 -m venv .venv
 The CUDA Torch wheel is large and recorded versions may require the matching wheel source. See [environment details](environment.md); do not silently substitute versions. After installation, with that environment active, verify supplied checkpoints and prepare references from your matching local extraction:
 
 ```powershell
+python -I -B tools/checkpoints.py download
 python -I -B tools/checkpoints.py verify
 python -I -B tools/setup_references.py --decompiled .\local_runs\decompiled --output .\local_runs\reference_setup --install
 python -B -c "import run_agent; run_agent.verify_sources(); print('Frozen source bytes verified')"
@@ -51,7 +52,7 @@ The final command samples the frozen root-1 Card policy, uses masked determinist
 
 Keep default development seed 42. Non-default seeds need the withheld `development_origins.json` and existing launcher restrictions. No allowlist is needed for 42. Never reopen protected assessment seeds or the opened final panel. A development demonstration supplies functional evidence, not an independent performance estimate. The reference-free option cannot establish the frozen simulator's fidelity and is not this workflow.
 
-Until a reviewed Release exists, supplied models require an appropriate access-controlled delivery method. Include all three roots and verify recipient access. Reference outputs remain local game-derived data; use the supported local-generation procedure rather than publishing decompiled source. The source repository and saved-statistics workflow do not depend on a future Release being available.
+The downloader retrieves all three roots and Combat V1 from the exact Release tag and checks their recorded bytes before installation. Reference outputs remain local game-derived data; use the supported local-generation procedure rather than publishing decompiled source. The saved-statistics workflow needs neither the models nor external reference inputs.
 
 ## Workflow C: historical training and evaluation
 

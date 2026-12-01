@@ -12,7 +12,7 @@ The public source and saved-statistics workflows remain inspectable without thes
 
 The retained local bundle contains all four hash-matched model archives and the exact reference Markdown; the local 579-file Card Reference corpus also matches every frozen-source hash. Separate CPU model loading and a bounded root-1 demonstration passed with these inputs. Recipient access and fresh installation remain unverified. [External asset identities](../provenance/external_assets.json) preserve separately retained metadata, including historical allowlist/report archive identities. See the [reproduction guide](instructor_reproduction.md) for a private delivery layout.
 
-The Release preparation now contains verified tensor-only inference derivatives. Original complete archives retain optimizer/ownership records privately; public derivatives exclude them. No Release is published by this preparation. [Local reference setup](reference_setup.md) can reproduce the exact Markdown and typed cache without copying raw C# into the runtime tree. Those outputs remain game-derived; no public redistribution clearance is asserted.
+The [v1.0.0-course-final Release](https://github.com/tlltile/sts2-hybrid-RL/releases/tag/v1.0.0-course-final) distributes verified tensor-only inference derivatives. Original complete archives retain optimizer/ownership records privately; public derivatives exclude them. [Local reference setup](reference_setup.md) can reproduce the exact Markdown and typed cache without copying raw C# into the runtime tree. Those outputs remain game-derived; no public redistribution clearance is asserted.
 
 ## Materials Not Distributed
 
