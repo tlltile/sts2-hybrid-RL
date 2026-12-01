@@ -15,11 +15,11 @@ The repository records the final model interfaces and checkpoint identities, but
 - Combat V1: `checkpoints/combat_v1.zip`
 - Card PPO: `checkpoints/card_root_1.pt`, `checkpoints/card_root_2.pt`, and `checkpoints/card_root_3.pt`
 
-These paths describe the expected local layout for separately supplied files; they are **not** downloadable checkpoint links in this repository.
+These paths describe the expected local layout for separately supplied files; they are **not** downloadable checkpoint links in this repository. All four archives were located in the retained local bundle and their complete file SHA256 values matched models.json during the 30 November 2026 audit; no model was deserialized. Together they occupy 196,861,810 bytes (about 187.7 MiB). [External asset metadata](../provenance/external_assets.json) records byte lengths and retained identities; the [reproduction guide](instructor_reproduction.md) describes delivery and conditional execution.
 
 ## Checkpoint Integrity and Verification Scope
 
-The sanitized archive hashes were previously checked by reading file bytes, without deserializing the archives or loading policies. Original and sanitized archive hashes differ because sanitization removed identified workstation metadata. The metadata also records Card PPO tensor hashes, but the published non-gameplay validation does not independently reload models to verify tensor equivalence or inference behavior.
+The initial audit checked sanitized archive hashes by reading bytes. A separately authorized CPU check then loaded Combat V1 and all three Card roots successfully through `run_agent.py --verify-models`, including its interface, architecture, tensor and provenance checks. Original and sanitized archive hashes differ because sanitization removed identified workstation metadata; original archives were not reloaded or compared in this audit. A root-1 demonstration passed at two card decisions, not a complete episode or all-root gameplay evaluation.
 
 The strategy-controller configuration has both its original SHA256 and a derived raw-byte SHA256 following LF normalization. This records a source-formatting change, not a change to the decoded strategy settings, model, rewards, action definitions, or optimization logic.
 

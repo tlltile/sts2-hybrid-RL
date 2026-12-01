@@ -1,5 +1,5 @@
 {
-  "scope": "Reporting contract only; no executable origin schedule or fresh training authorization",
+  "scope": "Reporting contract only; not an executable origin schedule",
   "card": {
     "ppo": {
       "clip_range": 0.2,

@@ -9825,8 +9825,8 @@
     "repository/models.json": {
       "original_source": "local-candidate:models.json",
       "original_sha256": "701ce07a7c6c30ffa1105d3e611b5d291a7e5b048e0e1f0d29dc2390b5006b39",
-      "export_sha256": "1bc64c05d146ec788f8805e66e9cf62b03bcef8ba09387dce853a6b24e57dfe1",
-      "bytes": 2225,
+      "export_sha256": "b9ed694541eb3538e246ce85eca69047a6f2b7e6e0bd88fab17ef571cc6407da",
+      "bytes": 2240,
       "lineage": "project publication helper/configuration",
       "purpose": "Matching frozen launcher/model metadata or saved-statistics driver",
       "transformation": "LF plus exported raw strategy-config SHA256 binding; original binding retained; checkpoint identities unchanged",
@@ -10057,94 +10057,6 @@
       "runnable": "Data/document only",
       "export_binding": "Per-file SHA256; final export manifest"
     },
-    "instructor/checkpoints/card_root_1.pt": {
-      "original_source": "local-candidate:checkpoints/card_root_1.pt",
-      "original_sha256": "e2daeef7ee904cf6299a7d278375cb684ed7c6143b672613ad69b817515806ad",
-      "export_sha256": "e2daeef7ee904cf6299a7d278375cb684ed7c6143b672613ad69b817515806ad",
-      "bytes": 64752935,
-      "lineage": "sanitized final checkpoint copy",
-      "purpose": "All three Card update-32 roots and frozen Combat V1; no histories",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "NOT in repository; authorized access and runtime verification required"
-    },
-    "instructor/checkpoints/card_root_2.pt": {
-      "original_source": "local-candidate:checkpoints/card_root_2.pt",
-      "original_sha256": "f6e6c24b92442ca16cb928fa288a9eb0853860a365e14a6bef3b049304a1a03f",
-      "export_sha256": "f6e6c24b92442ca16cb928fa288a9eb0853860a365e14a6bef3b049304a1a03f",
-      "bytes": 64752743,
-      "lineage": "sanitized final checkpoint copy",
-      "purpose": "All three Card update-32 roots and frozen Combat V1; no histories",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "NOT in repository; authorized access and runtime verification required"
-    },
-    "instructor/checkpoints/card_root_3.pt": {
-      "original_source": "local-candidate:checkpoints/card_root_3.pt",
-      "original_sha256": "683d841d520d7413637f47320fc42a5868e6894b4d8387ebae2de28c6c87de45",
-      "export_sha256": "683d841d520d7413637f47320fc42a5868e6894b4d8387ebae2de28c6c87de45",
-      "bytes": 64752487,
-      "lineage": "sanitized final checkpoint copy",
-      "purpose": "All three Card update-32 roots and frozen Combat V1; no histories",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "NOT in repository; authorized access and runtime verification required"
-    },
-    "instructor/checkpoints/combat_v1.zip": {
-      "original_source": "local-candidate:checkpoints/combat_v1.zip",
-      "original_sha256": "77dc2a806d126aa1a60620c70235ff46a26482defa88a4024a449adf05913dd7",
-      "export_sha256": "77dc2a806d126aa1a60620c70235ff46a26482defa88a4024a449adf05913dd7",
-      "bytes": 2603645,
-      "lineage": "sanitized final checkpoint copy",
-      "purpose": "All three Card update-32 roots and frozen Combat V1; no histories",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "NOT in repository; authorized access and runtime verification required"
-    },
-    "instructor/frozen_source.json": {
-      "original_source": "local-candidate:frozen_source.json",
-      "original_sha256": "0b64fa59d40c46ddf0936158c3a6b0d6ec605fac94e39d5561a8c5896e0babf3",
-      "export_sha256": "0b64fa59d40c46ddf0936158c3a6b0d6ec605fac94e39d5561a8c5896e0babf3",
-      "bytes": 93462,
-      "lineage": "original source/input metadata",
-      "purpose": "Original frozen pins or opened-development allowlist",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "NOT in repository; authorized access and runtime verification required"
-    },
-    "instructor/development_origins.json": {
-      "original_source": "local-candidate:development_origins.json",
-      "original_sha256": "02cec8fd4b6e14a488830e2cc0fffd9c172fe78434d61b8b67923459e7dab805",
-      "export_sha256": "02cec8fd4b6e14a488830e2cc0fffd9c172fe78434d61b8b67923459e7dab805",
-      "bytes": 1986,
-      "lineage": "original source/input metadata",
-      "purpose": "Original frozen pins or opened-development allowlist",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "NOT in repository; authorized access and runtime verification required"
-    },
-    "instructor/docs/CARDS_REFERENCE.md": {
-      "original_source": "local-candidate:docs/CARDS_REFERENCE.md",
-      "original_sha256": "fa437fef041e737c1ad5d212821a315a8054d0b9a1926c2be1fc3c3e3af84e60",
-      "export_sha256": "fa437fef041e737c1ad5d212821a315a8054d0b9a1926c2be1fc3c3e3af84e60",
-      "bytes": 167662,
-      "lineage": "game-derived reference document",
-      "purpose": "Required native factory reference input",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "NOT in repository; authorized access and runtime verification required"
-    },
-    "instructor/report/EE6885_Revision3_Source_and_Evidence.zip": {
-      "original_source": "revision3:EE6885_Revision3_Source_and_Evidence.zip",
-      "original_sha256": "e23ceb567d1840224b70c3780aeeff97f0ba1634e561f98f3edcb7f66d9dee17",
-      "export_sha256": "e23ceb567d1840224b70c3780aeeff97f0ba1634e561f98f3edcb7f66d9dee17",
-      "bytes": 4714378,
-      "lineage": "frozen instructor reporting archive",
-      "purpose": "Complete original reporting extracts and provenance",
-      "transformation": "Exact original bytes",
-      "direct_dependencies": [],
-      "runnable": "NOT in repository; authorized access and runtime verification required"
-    },
     "repository/uv.lock": {
       "original_source": "local-candidate:uv.lock",
       "original_sha256": "205b86da4dedfd2563e43b7d572b197f1dbd5b1a21a38e805aead92ed7cd721b",
@@ -10180,7 +10092,7 @@
     "repository/.gitattributes": {
       "original_source": "generated:.gitattributes",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "Phase 2: classify PDFs as binary for diff review; exact-byte content-conversion policy unchanged",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
@@ -10193,7 +10105,7 @@
     "repository/.gitignore": {
       "original_source": "generated:.gitignore",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
@@ -10209,8 +10121,8 @@
       "purpose": "Reporting-only parameter reduction; no origin assignments or executable schedule",
       "transformation": "New export-specific metadata; original SHA256 preserved",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "6ded674b89becbd8ecd7d70688a5f6547a4d56efb42870cbfc84350b323bd971",
-      "bytes": 2217,
+      "export_sha256": "a6e67cfeb5a85c3bcfda843060c0f2f71d0b0ee22633146a964ee4f0fe038577",
+      "bytes": 2189,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10221,15 +10133,15 @@
       "purpose": "Derived export source pins; original snapshot identity remains provenance only",
       "transformation": "New export-specific metadata; original SHA256 preserved",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "ecee86c6c79f53416939bc18c52b32da17dec5ea946768a9c5c28cf69b1af34d",
-      "bytes": 92346,
+      "export_sha256": "71dffccab3147c4cb5dd5c0ce3a5a311923b97d4dd3cf558a1abb7ed30b71005",
+      "bytes": 92899,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/provenance/source_allowlist.json": {
       "original_source": "generated:provenance/source_allowlist.json",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
@@ -10241,12 +10153,12 @@
     "repository/README.md": {
       "original_source": "generated:README.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "Phase 2 documentation only: explicit architecture/student boundary and six existing report references; no scientific changes",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "602d551f69ccae422f86b9028cba8e9d0a6a0369b35c2c098451fa85e3c566e9",
-      "bytes": 6234,
+      "export_sha256": "7504f1977f1e0cf7e9817de4f20daa6957c993b75f38e9b5d700b2659bcfffe1",
+      "bytes": 6437,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest",
       "phase1_candidate_sha256": "57a9b55539b5312ff6772330a5d601cfe0952b56f9846340bb4118ad302761ae"
@@ -10254,7 +10166,7 @@
     "repository/report/README.md": {
       "original_source": "generated:report/README.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
@@ -10266,7 +10178,7 @@
     "repository/tools/export_git.py": {
       "original_source": "generated:tools/export_git.py",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 non-gameplay utility; actual staged/archive checks passed",
@@ -10288,7 +10200,7 @@
     "repository/tools/reproduce_statistics.py": {
       "original_source": "generated:tools/reproduce_statistics.py",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 non-gameplay utility; actual staged/archive checks passed",
@@ -10306,7 +10218,7 @@
     "repository/tools/static_dependencies.py": {
       "original_source": "generated:tools/static_dependencies.py",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 non-gameplay utility; actual staged/archive checks passed",
@@ -10322,12 +10234,12 @@
     "repository/tools/verify_package.py": {
       "original_source": "generated:tools/verify_package.py",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 non-gameplay utility; actual staged/archive checks passed",
-      "export_sha256": "f1df2ae51a96425ca46365d34376f9c377eaf6b631aca2e6d543842a71d6663c",
-      "bytes": 1043,
+      "export_sha256": "7397ffd3bbd8303e8b961e770ade35d19bb26b79d63f48955642a058d258c18f",
+      "bytes": 3508,
       "direct_dependencies": [
         "hashlib",
         "json",
@@ -10344,38 +10256,38 @@
     "repository/UPSTREAM_ATTRIBUTION.md": {
       "original_source": "generated:UPSTREAM_ATTRIBUTION.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "1d28a1969d975443726ec23c6ee8f56e8f67e945e5bfb110f27bde82ea0318be",
-      "bytes": 2352,
+      "export_sha256": "c2ca32bd8c3b32ad005f1ebc6e5fbba8c99d14092492c63fa9967971b1c8933e",
+      "bytes": 1359,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/EXPORT_MANIFEST.json": {
       "original_source": "generated:EXPORT_MANIFEST.json",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Source inventory or verification metadata",
       "transformation": "New UTF-8 LF file",
       "runnable": "Documentation/metadata",
       "bytes": null,
       "export_sha256": null,
       "direct_dependencies": [],
-      "export_binding": "Final EXPORT_MANIFEST.json / outer archive SHA256"
+      "export_binding": "EXPORT_MANIFEST.json; cyclic self-bindings intentionally null"
     },
     "repository/provenance/source_inventory.json": {
       "original_source": "generated:provenance/source_inventory.json",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Source inventory or verification metadata",
       "transformation": "New UTF-8 LF file",
       "runnable": "Documentation/metadata",
       "bytes": null,
       "export_sha256": null,
       "direct_dependencies": [],
-      "export_binding": "Final EXPORT_MANIFEST.json / outer archive SHA256"
+      "export_binding": "EXPORT_MANIFEST.json; cyclic self-bindings intentionally null"
     },
     "repository/report/EE6885_Final_Report.pdf": {
       "original_source": "overleaf-export:EE6885_Final_report (1).pdf",
@@ -10392,74 +10304,74 @@
     "repository/docs/checkpoints.md": {
       "original_source": "generated:CHECKPOINTS.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "8c4710ef21030d70f728063d3cf3717fd4df14754995d0d6b165fcc250b2b2ed",
-      "bytes": 1810,
+      "export_sha256": "1e0c42ac5241366569cd56efffddab4ae2d136407f00ceb0f7c59b815eada2b9",
+      "bytes": 3513,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/docs/architecture.md": {
       "original_source": "generated:CONTRACTS.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "ecc0c1ab53b83be47ec2a0f4bba5ec7c220160460a78f1dced9ab62c6c66f859",
-      "bytes": 2746,
+      "export_sha256": "01c474bc5596bc4ac96a16944b9ec064ed42adf0c343c1c3382d2c5c46802245",
+      "bytes": 2858,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/docs/environment.md": {
       "original_source": "generated:ENVIRONMENT.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "4ebead506142ad25133d48bc99b3535575be1960e4c754b2a5e4f2fef03b20fc",
-      "bytes": 2180,
+      "export_sha256": "f5fdbeb2ee8d853de63604c49cf071cfcd25cd7a0071746c88eceacee44a1bb9",
+      "bytes": 2965,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/docs/reproducibility.md": {
       "original_source": "generated:REPRODUCIBILITY.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "2e697bb8ce61ad07ec398e44f551ba18d7692deeaf7bc315e02e43adb7e3aaec",
-      "bytes": 4490,
+      "export_sha256": "462598375e9a4714b360a76072d63756b27fc4ac41fedf5730d24e2ab8d4c803",
+      "bytes": 5444,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/docs/results.md": {
       "original_source": "generated:RESULTS.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "db46563e1ed196772d4265b33ec7d7579d5029d14f9750d45246d4c80adc7ee6",
-      "bytes": 2894,
+      "export_sha256": "a64f9a6b71b2d56c498b82b06c415aa2691974aee9fab4e2b4e69c945c7d53da",
+      "bytes": 2734,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
     "repository/docs/source_provenance.md": {
       "original_source": "generated:SOURCE_INCLUSION_MANIFEST.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Source inventory or verification metadata",
       "transformation": "New UTF-8 LF file",
       "runnable": "Documentation/metadata",
-      "bytes": 2612,
-      "export_sha256": "09065847ef87c5e02c04143211bb272d479776014cb9d5f3f7168ae8e0ba565f",
+      "bytes": 2065,
+      "export_sha256": "18a26996acba555d3619b1f75a656f9ef500e259f83f8652d8391ac5ea3c9d4b",
       "direct_dependencies": [],
-      "export_binding": "Final EXPORT_MANIFEST.json / outer archive SHA256"
+      "export_binding": "EXPORT_MANIFEST.json; cyclic self-bindings intentionally null"
     },
     "repository/docs/validation.md": {
       "original_source": "generated:VALIDATION.md",
@@ -10469,18 +10381,18 @@
       "direct_dependencies": [],
       "runnable": "Documentation only",
       "transformation": "New UTF-8 LF document",
-      "export_sha256": "8d5a6b59caf63804dc6eb86b5fc7164efc7a647f638ce4cdd2dd9fada9e2e3e9",
-      "bytes": 2195
+      "export_sha256": "b18d734219f6a81f16d85d6d737dd617f19cad3acb4a0db2ee14aada5957d64f",
+      "bytes": 4225
     },
     "repository/docs/external_inputs.md": {
       "original_source": "generated:WITHHELD_CONTENT.md",
       "original_sha256": null,
-      "lineage": "new derived staging documentation/tool/metadata",
+      "lineage": "Generated documentation or verification metadata",
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "a322fbec5a63ddd08c6e0e0131518e7a3a8f370d6dbf47b0ffe102782ec5cb27",
-      "bytes": 1916,
+      "export_sha256": "7fde3c981d1b6387e9dacfadfbb789bda2b1adbed19a1d34784b38f56ed83ff8",
+      "bytes": 3590,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10558,8 +10470,8 @@
       "direct_dependencies": [],
       "runnable": "Document",
       "export_binding": "Final EXPORT_MANIFEST.json",
-      "export_sha256": "d0d61a2fd13666874e30a5b03d69cf49755d620ee390c39cb9539c1640ee0002",
-      "bytes": 4473
+      "export_sha256": "e97baf09d1857a1bec0c04f40d49575c3b009876131e3d976d489dfefffeb52b",
+      "bytes": 4492
     },
     "repository/docs/repository_map.md": {
       "original_source": "generated:docs/repository_map.md",
@@ -10569,8 +10481,8 @@
       "direct_dependencies": [],
       "runnable": "Document",
       "export_binding": "Final EXPORT_MANIFEST.json",
-      "export_sha256": "3498d5f13073dec137a11ac0ed6f374d0c5ede5827d84d0b94c14bf15d6d20cd",
-      "bytes": 6826
+      "export_sha256": "11dca2b7ccba712a95baeeba5e919dfe718ef162cdbf280f24b216a8c14f1763",
+      "bytes": 6968
     },
     "repository/experiments/README.md": {
       "original_source": "generated:experiments/README.md",
@@ -11420,9 +11332,45 @@
       "bytes": 2900,
       "export_sha256": "c7f242924c699c9aa3b0e3958c74d869b038240a2a37bdf3d7f29c03e1d91127",
       "baseline_direct_dependencies": []
+    },
+    "repository/docs/instructor_reproduction.md": {
+      "original_source": "generated:docs/instructor_reproduction.md",
+      "original_sha256": null,
+      "lineage": "Generated documentation or verification metadata",
+      "purpose": "Reproduction guidance or integrity validation",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [],
+      "runnable": "Non-gameplay documentation/metadata/test",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "7c7139e2ec6439950a084f9ba1eea76785b50a789e899b31e9393c8415730e4b",
+      "bytes": 6377
+    },
+    "repository/provenance/external_assets.json": {
+      "original_source": "generated:provenance/external_assets.json",
+      "original_sha256": null,
+      "lineage": "Generated documentation or verification metadata",
+      "purpose": "Reproduction guidance or integrity validation",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [],
+      "runnable": "Non-gameplay documentation/metadata/test",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "ed838f208178ed02ef76b8922bbde4164a6553bd722b35338ce778a39272686b",
+      "bytes": 4108
+    },
+    "repository/tests/test_export_inventory.py": {
+      "original_source": "generated:tests/test_export_inventory.py",
+      "original_sha256": null,
+      "lineage": "Generated documentation or verification metadata",
+      "purpose": "Reproduction guidance or integrity validation",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [],
+      "runnable": "Non-gameplay documentation/metadata/test",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "3df021ef98f4e61dd42a141dcf0f22a2def5d17eb1ea8774ef8e9105ea3f8377",
+      "bytes": 4942
     }
   },
-  "self_hash_policy": "Current publication bytes are recorded by EXPORT_MANIFEST.json; the manifest excludes itself.",
+  "self_hash_policy": "Current publication fields identify current bytes; original_sha256 retains source identity. The inventory and export manifest records have null cyclic self-bindings. EXPORT_MANIFEST.json hashes the inventory and excludes itself.",
   "physical_migration": {
     "baseline_commit": "12c0ee4c597eac1ec87d229ccdd2824f9f691480",
     "mapping": {
@@ -11473,6 +11421,6 @@
       "bytes": 1279
     },
     "test_scope": "provenance/migration_test_scope.json",
-    "scope_note": "Current source locations supersede prior organization_release location statements. Original source hashes, identifiers and previous publication records above are immutable historical provenance. No old sealed source checks are rebound or bypassed. Both final PDFs and all scientific data unchanged."
+    "scope_note": "Current source locations are recorded by the mapping and independently verified by path_migration.json. Original source hashes and identifiers remain historical provenance. Original sealed source checks are unchanged."
   }
 }

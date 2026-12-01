@@ -21,4 +21,4 @@ A card transition can include many native combat/strategy decisions before the n
 
 Masked actions ensure legality, not strategy or Markov sufficiency. The card observation is partial. Separate candidate scoring/Skip are task-specific adaptations using established ideas, not proven architectural superiority.
 
-The [reported training contracts](../configurations/reported_training_contracts.json) summarize experimental configurations but do not provide an executable seed schedule or authorize new training. Detailed methodology, experimental settings, and limitations are documented in the [Final Report](../report/EE6885_Final_Report.pdf) and [Supplementary Appendix](../report/EE6885_Supplementary_Appendix.pdf).
+The [reported training contracts](../configurations/reported_training_contracts.json) summarize experimental configurations; exact historical reruns also require the original schedules and artifacts. Detailed methodology, experimental settings, and limitations are documented in the [Final Report](../report/EE6885_Final_Report.pdf) and [Supplementary Appendix](../report/EE6885_Supplementary_Appendix.pdf).

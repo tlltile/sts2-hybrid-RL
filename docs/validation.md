@@ -12,7 +12,7 @@ python -I -B tools/verify_package.py
 python -I -B tools/static_dependencies.py
 ```
 
-These commands reconstruct supported statistics from preserved outcomes, check the current export manifest and research source bindings, and inspect Python syntax/import paths. They do not execute gameplay, train models, or load checkpoints.
+These commands reconstruct supported statistics from preserved outcomes, check the current export manifest, source-inventory membership/hash/length consistency and research source bindings, and inspect Python syntax/import paths. They do not execute gameplay, train models, or load checkpoints.
 
 For a separate comparison against the original source baseline, with the required Git history available:
 
@@ -21,6 +21,14 @@ python -I -B tools/verify_migration.py --git-baseline
 ```
 
 The historical statistics manifest and the current export manifest describe different file layouts; their hashes are not interchangeable.
+
+Current-inventory regression checks use only the standard library:
+
+```powershell
+python -I -B tests/test_export_inventory.py
+```
+
+They reject stale hashes or lengths, missing/obsolete records and cyclic self-hashes while allowing historical source hashes to differ from published bytes. Additional fixtures reject stale launcher pins, missing undeclared inputs, mismatched supplied references and path escapes. Package verification reports the excluded reference Markdown explicitly and verifies it if supplied; it does not waive the launcher's requirement for that file.
 
 ## Non-Gameplay Migration Tests
 
@@ -37,6 +45,8 @@ Ten event-catalog tests require unavailable historical catalog/G1/owner inputs. 
 A known LF/CRLF source-byte discrepancy predates the directory migration. The combat fixture verifies that mismatched production source bytes are rejected and uses temporary fixture bytes matched against the original immutable hashes; it does not weaken production guards.
 
 ## Scientific Integrity and Execution Limits
+
+A separate CPU check loaded all four final sanitized models and ran root 1 on development seed 42 for two card decisions with the exact external references. All launcher source, model and controller checks remained enabled. It ended at `demo_cutoff` after 46 native decisions, not a boss clear. This does not cover complete episodes, all-root gameplay, every strategic branch, fresh dependency installation or historical experiment reproduction.
 
 The directory migration preserved the reported simulator/agent algorithms, saved experimental outcomes, model metadata, and statistical computations. The statistics backend was moved without byte changes; edits to relocated orchestration modules were limited to imports, paths, and repository-root handling. The finalized report PDFs are preserved separately from subsequent documentation revisions.
 

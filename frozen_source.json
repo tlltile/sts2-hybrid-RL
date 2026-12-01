@@ -587,7 +587,7 @@
     },
     "pyproject.toml": {
       "lineage": "modified-upstream",
-      "sha256": "21bce12ded3b360834716019c539f7ea432c500af19b7bb11f9f3ab8412def14"
+      "sha256": "a8ec0e9779dbbc2473eab76594b457ae29c07bab6cefc83a4980c449f74eaaf4"
     },
     "scripts/analyze_boss_entry_builds.py": {
       "lineage": "local-addition",
@@ -1559,6 +1559,14 @@
     "missing_external_inputs": [
       "docs/CARDS_REFERENCE.md"
     ],
-    "historical_rerun_equivalence": "NOT ESTABLISHED"
+    "historical_rerun_equivalence": "NOT ESTABLISHED",
+    "publication_rebindings": {
+      "pyproject.toml": {
+        "original_sha256": "21bce12ded3b360834716019c539f7ea432c500af19b7bb11f9f3ab8412def14",
+        "current_sha256": "a8ec0e9779dbbc2473eab76594b457ae29c07bab6cefc83a4980c449f74eaaf4",
+        "original_git_commit": "eabd0a2cae9d38dcf7db00b7878da43889a7641a",
+        "reason": "Package discovery/data paths migrated to experiments and reproducibility; project dependencies and build backend unchanged. No simulator, policy, reward or historical sealed protocol pin changed."
+      }
+    }
   }
 }

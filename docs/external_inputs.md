@@ -10,6 +10,8 @@ This repository includes the Python-native simulator and research implementation
 
 The public source and saved-statistics workflows remain inspectable without these materials. Their absence prevents claiming a verified fresh-install agent run or exact historical training reproduction. Applicable rights and access requirements for third-party game data and model artifacts must be respected.
 
+The retained local bundle contains all four hash-matched model archives and the exact reference Markdown; the local 579-file Card Reference corpus also matches every frozen-source hash. Separate CPU model loading and a bounded root-1 demonstration passed with these inputs. Recipient access and fresh installation remain unverified. [External asset identities](../provenance/external_assets.json) preserve separately retained metadata, including historical allowlist/report archive identities. See the [reproduction guide](instructor_reproduction.md) for a private delivery layout.
+
 ## Materials Not Distributed
 
 The repository does not include raw decompiled C# sources, DLL/PCK or other game assets, or C# bridge build projects. Credentials, local environments, generated caches, raw experiment output trees, complete case journals, internal origin/role/RNG ledgers, and intermediate optimizer/checkpoint histories are also excluded.

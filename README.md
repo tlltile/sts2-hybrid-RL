@@ -2,6 +2,8 @@
 
 A modular reinforcement learning research project for Ironclad, Ascension 0, Act 1 in a frozen Python-native Slay the Spire 2 simulator. Genuine living boss defeat is the endpoint. The contribution is task-specific implementation, hybrid integration and controlled empirical analysis using established PPO methods.
 
+Start with the [reproduction guide](docs/instructor_reproduction.md) for saved statistics, a conditional trained-agent demonstration, and historical training requirements.
+
 ## Workflow A: reproduce saved statistics
 
 From the repository root with Python 3.12:
@@ -12,7 +14,7 @@ From the repository root with Python 3.12:
 
 These standard-library commands verify evidence bytes, reconstruct supported statistics and inspect Python syntax/import paths. They do not run gameplay, load checkpoints or reproduce training. Conditional bootstrap estimates retained by this workflow are labeled explicitly; [reproducibility](docs/reproducibility.md) explains the optional NumPy recomputation.
 
-## Workflow B: understand and extend the agent
+## Workflow B: trained agent and implementation
 
 Simulator transitions connect three decision owners:
 
@@ -27,7 +29,7 @@ A card transition can cover many native decisions. Complete-episode collection g
 
 Start with [architecture and contracts](docs/architecture.md), then [experiment navigation](docs/experiments.md) and [extension guidance](docs/development.md). The [origin-diversity package](experiments/origin_diversity/) physically groups the contracts, training/evaluation orchestration, admission and recovery implementations.
 
-Source inspection and saved-statistics reproduction are supported. Fresh-install training/inference is **unverified**: public checkpoint binaries, exact external references and some historical protocol inputs are absent. See [environment](docs/environment.md), [checkpoint interfaces](docs/checkpoints.md) and [external inputs](docs/external_inputs.md). No live-agent quick start is claimed.
+Source inspection and saved-statistics reproduction are supported. CPU loading of all four models and a two-card-decision development demonstration passed with separately supplied exact assets. Checkpoints and references are absent from the public repository; fresh installation, complete-episode execution and historical training reproduction remain unverified. See [environment](docs/environment.md), [checkpoint interfaces](docs/checkpoints.md), [external inputs](docs/external_inputs.md), and the [reproduction guide](docs/instructor_reproduction.md) for commands and limits.
 
 ## Research findings
 
@@ -41,7 +43,7 @@ Mixed HP produced localized improvements on reused hallway cases with regression
 - [Supplementary Appendix](report/EE6885_Supplementary_Appendix.pdf): two-page supporting document, Appendices A-E.
 - [Report source and archive notes](report/README.md).
 
-The editable LaTeX manuscripts are maintained in Overleaf. This repository provides the research implementation, experimental evidence, reproducibility documentation, and archived PDF reports.
+The matching [main LaTeX source](report/main.tex), appendix source, bibliography and figures are included; editable manuscripts are also maintained in Overleaf.
 
 ## Repository map
 

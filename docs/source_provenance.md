@@ -1,6 +1,6 @@
 # Source Provenance and Research Contributions
 
-The [source inventory](../provenance/source_inventory.json) records file-level source identities, hashes, dependencies, and historical path mappings. [`EXPORT_MANIFEST.json`](../EXPORT_MANIFEST.json) records the current repository file hashes.
+The [source inventory](../provenance/source_inventory.json) records file-level source identities, hashes, dependencies, and historical path mappings. [`EXPORT_MANIFEST.json`](../EXPORT_MANIFEST.json) records the current repository file hashes. The inventory export_sha256/bytes fields bind current files; original_sha256 fields retain historical source identity. The inventory and export manifest have null self/cyclic bindings, with the inventory bytes bound by the export manifest. Separately retained assets are indexed in [external_assets.json](../provenance/external_assets.json), not represented as physical repository files. tools/verify_package.py checks both current membership and hash/length agreement.
 
 ## Source and Contribution Boundaries
 

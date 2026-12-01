@@ -1,0 +1,70 @@
+{
+  "scope": "Separately retained artifacts, not tracked repository members or download locations",
+  "access": "Arrange private access subject to applicable rights. No redistribution license is asserted.",
+  "assets": {
+    "checkpoints/card_root_1.pt": {
+      "original_source": "local-candidate:checkpoints/card_root_1.pt",
+      "original_sha256": "e2daeef7ee904cf6299a7d278375cb684ed7c6143b672613ad69b817515806ad",
+      "sha256": "e2daeef7ee904cf6299a7d278375cb684ed7c6143b672613ad69b817515806ad",
+      "bytes": 64752935,
+      "lineage": "sanitized final checkpoint copy",
+      "use": "Final sanitized checkpoint; expected runtime path and original/tensor identities are in models.json."
+    },
+    "checkpoints/card_root_2.pt": {
+      "original_source": "local-candidate:checkpoints/card_root_2.pt",
+      "original_sha256": "f6e6c24b92442ca16cb928fa288a9eb0853860a365e14a6bef3b049304a1a03f",
+      "sha256": "f6e6c24b92442ca16cb928fa288a9eb0853860a365e14a6bef3b049304a1a03f",
+      "bytes": 64752743,
+      "lineage": "sanitized final checkpoint copy",
+      "use": "Final sanitized checkpoint; expected runtime path and original/tensor identities are in models.json."
+    },
+    "checkpoints/card_root_3.pt": {
+      "original_source": "local-candidate:checkpoints/card_root_3.pt",
+      "original_sha256": "683d841d520d7413637f47320fc42a5868e6894b4d8387ebae2de28c6c87de45",
+      "sha256": "683d841d520d7413637f47320fc42a5868e6894b4d8387ebae2de28c6c87de45",
+      "bytes": 64752487,
+      "lineage": "sanitized final checkpoint copy",
+      "use": "Final sanitized checkpoint; expected runtime path and original/tensor identities are in models.json."
+    },
+    "checkpoints/combat_v1.zip": {
+      "original_source": "local-candidate:checkpoints/combat_v1.zip",
+      "original_sha256": "77dc2a806d126aa1a60620c70235ff46a26482defa88a4024a449adf05913dd7",
+      "sha256": "77dc2a806d126aa1a60620c70235ff46a26482defa88a4024a449adf05913dd7",
+      "bytes": 2603645,
+      "lineage": "sanitized final checkpoint copy",
+      "use": "Final sanitized checkpoint; expected runtime path and original/tensor identities are in models.json."
+    },
+    "frozen_source.json": {
+      "original_source": "local-candidate:frozen_source.json",
+      "original_sha256": "0b64fa59d40c46ddf0936158c3a6b0d6ec605fac94e39d5561a8c5896e0babf3",
+      "sha256": "0b64fa59d40c46ddf0936158c3a6b0d6ec605fac94e39d5561a8c5896e0babf3",
+      "bytes": 93462,
+      "lineage": "original source/input metadata",
+      "use": "Original source/input binding for historical execution; current derived pins are in the repository frozen_source.json."
+    },
+    "development_origins.json": {
+      "original_source": "local-candidate:development_origins.json",
+      "original_sha256": "02cec8fd4b6e14a488830e2cc0fffd9c172fe78434d61b8b67923459e7dab805",
+      "sha256": "02cec8fd4b6e14a488830e2cc0fffd9c172fe78434d61b8b67923459e7dab805",
+      "bytes": 1986,
+      "lineage": "original source/input metadata",
+      "use": "Opened-development allowlist; not required for the default seed-42 demonstration."
+    },
+    "docs/CARDS_REFERENCE.md": {
+      "original_source": "local-candidate:docs/CARDS_REFERENCE.md",
+      "original_sha256": "fa437fef041e737c1ad5d212821a315a8054d0b9a1926c2be1fc3c3e3af84e60",
+      "sha256": "fa437fef041e737c1ad5d212821a315a8054d0b9a1926c2be1fc3c3e3af84e60",
+      "bytes": 167662,
+      "lineage": "game-derived reference document",
+      "use": "Exact Markdown input required by all launcher source checks, including --verify-models."
+    },
+    "report/EE6885_Revision3_Source_and_Evidence.zip": {
+      "original_source": "revision3:EE6885_Revision3_Source_and_Evidence.zip",
+      "original_sha256": "e23ceb567d1840224b70c3780aeeff97f0ba1634e561f98f3edcb7f66d9dee17",
+      "sha256": "e23ceb567d1840224b70c3780aeeff97f0ba1634e561f98f3edcb7f66d9dee17",
+      "bytes": 4714378,
+      "lineage": "frozen research reporting archive",
+      "use": "Original reporting extracts and provenance; contains origin identifiers and workstation paths; not needed for public saved statistics."
+    }
+  }
+}
