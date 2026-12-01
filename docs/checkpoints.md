@@ -78,7 +78,7 @@ The reproducible local export command requires a new output directory:
 python -I -B tools/export_inference_models.py --source-directory '<complete-checkpoint-directory>' --output '<new-output-directory>'
 ```
 
-It verifies all four parent hashes before loading, clones only policy storage, and writes derivative identities/checksums without changing source files or model metadata automatically. The metadata registration and release target must be reviewed separately.
+It verifies all four parent hashes before loading, clones only policy storage, and writes derivative identities/checksums without changing source files or model metadata automatically. For any future model export, review new artifact metadata and a new release target separately; the published `v1.0.0-course-final` artifact identities must remain unchanged.
 
 All 78 named parameter/buffer tensors match exactly. On eight captured Combat observations and two Card observations per root, masked logits/probabilities, values, deterministic choices and controlled-RNG samples matched with zero numerical tolerance. The authorized public root-1 seed-42 cache demonstration exactly repeated the original reported trajectory. This is not complete-episode/all-root gameplay or historical retraining. Fresh complete-runtime installation and external reference availability remain separate limitations.
 

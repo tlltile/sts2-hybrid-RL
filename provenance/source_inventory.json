@@ -10324,8 +10324,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "cda267a585050bf1796d2140a414be7d915d150548c53b06675d7fd51f825b97",
-      "bytes": 7429,
+      "export_sha256": "04cf950033cdec0f5240938ada874bf4b2ffbfb517a2b5a80c0b84699a728feb",
+      "bytes": 7529,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10407,8 +10407,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "d741f3b76ed6623160f0d4bf4fb20bbb809c7fb67d2d94e21f762b2511c2ba06",
-      "bytes": 4201,
+      "export_sha256": "9819c56e5a908f6bb5db5d6ea1d20cce9fe0fb2f85dd63eef83ab664de112903",
+      "bytes": 4157,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },

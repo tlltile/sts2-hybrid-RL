@@ -12,7 +12,7 @@ The public source and saved-statistics workflows remain inspectable without thes
 
 The [published checkpoint Release](https://github.com/tlltile/sts2-hybrid-RL/releases/tag/v1.0.0-course-final) provides all four verified inference-only models; public downloads and model loading have been checked. The bounded root-1 demonstration was verified with exact locally generated reference inputs. A fresh complete-runtime installation and obtaining matching game reference data on a recipient machine remain unverified. [External asset identities](../provenance/external_assets.json) document the original research archives and public derivatives. Follow the [reproduction guide](instructor_reproduction.md) for the supported public workflow.
 
-The [v1.0.0-course-final Release](https://github.com/tlltile/sts2-hybrid-RL/releases/tag/v1.0.0-course-final) distributes verified tensor-only inference derivatives. Original complete archives retain optimizer/ownership records privately; public derivatives exclude them. [Local reference setup](reference_setup.md) can reproduce the exact Markdown and typed cache without copying raw C# into the runtime tree. Those outputs remain game-derived; no public redistribution clearance is asserted.
+These public checkpoints are tensor-only inference derivatives; the original complete training archives, including optimizer and ownership records, remain outside the public distribution. [Local reference setup](reference_setup.md) generates the exact Markdown and typed cache without requiring raw C# files during the verified runtime path. Generated references remain game-derived, and their public redistribution rights have not been established.
 
 ## Materials Not Distributed
 
