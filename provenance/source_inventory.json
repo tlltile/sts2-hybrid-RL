@@ -7764,14 +7764,14 @@
       "runnable": "Tier 1 inspectable; syntax/module paths statically checked; native/training/fixture execution NOT validated",
       "export_binding": "Per-file SHA256; final export manifest"
     },
-    "repository/tests/test_phase5_evaluation.py": {
+    "repository/tests/test_act1_baseline_evaluation.py": {
       "original_source": "research:tests/test_phase5_evaluation.py",
       "original_sha256": "1597266d41d222cbb6f6e4d6f5af1d27f5de088e361b70652cad1ad1c29a826c",
       "export_sha256": "1597266d41d222cbb6f6e4d6f5af1d27f5de088e361b70652cad1ad1c29a826c",
       "bytes": 7014,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "json",
         "numpy",
@@ -7788,14 +7788,14 @@
       "runnable": "Tier 1 inspectable; syntax/module paths statically checked; native/training/fixture execution NOT validated",
       "export_binding": "Per-file SHA256; final export manifest"
     },
-    "repository/tests/test_phase8d2_contracts.py": {
+    "repository/tests/test_origin_diversity_contracts.py": {
       "original_source": "research:tests/test_phase8d2_contracts.py",
       "original_sha256": "31f5a4a4281550a4f4574bcbd84cec058845a3530e17532e91cba9662572967b",
       "export_sha256": "4ca785a5a3bf4a82c37febb5a7b35beeacb4bb025e4c5c0611fafb8d5f919d2b",
       "bytes": 19791,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "contextlib",
         "copy",
@@ -7827,14 +7827,14 @@
         "unittest.mock"
       ]
     },
-    "repository/tests/test_phase8d3_launcher.py": {
+    "repository/tests/test_origin_diversity_training.py": {
       "original_source": "research:tests/test_phase8d3_launcher.py",
       "original_sha256": "49f68c1c86c472572e3ff641b4a2cc8d2ddf1ee1982de47aaea4129f20f1d40f",
       "export_sha256": "491772043240d882b06d1952248c2adae31d0ed664979849600dea3da7e2f013",
       "bytes": 9384,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "contextlib",
         "experiments.origin_diversity",
@@ -7862,14 +7862,14 @@
         "zipfile"
       ]
     },
-    "repository/tests/test_phase8e2_contracts.py": {
+    "repository/tests/test_origin_diversity_recovery_contracts.py": {
       "original_source": "research:tests/test_phase8e2_contracts.py",
       "original_sha256": "d8d62f2849490d047a4f5d3d044b2c2c5c67fe21b97f7b558e784154355e1877",
       "export_sha256": "7c2f9c60c3ada36c57d94d32694b7b17eb9941d9d5cd354f0748b991f4a3984a",
       "bytes": 27528,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "__future__",
         "copy",
@@ -7905,14 +7905,14 @@
         "unittest.mock"
       ]
     },
-    "repository/tests/test_phase8e3_recovery.py": {
+    "repository/tests/test_origin_diversity_recovery.py": {
       "original_source": "research:tests/test_phase8e3_recovery.py",
       "original_sha256": "8163eb6af1c90b141494723db8dd87574011144bf858eabfc523d60fd7839c33",
-      "export_sha256": "e9c7a38d0f7819a758cbc51f1412ab7b72743673f8e86f894c13199db21c3b4d",
-      "bytes": 10610,
+      "export_sha256": "dfe88806c77ddcc6df34f79b02cf1460048c168ffc9e9198bbcfcee74ed7a16f",
+      "bytes": 10627,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "__future__",
         "collections",
@@ -7925,7 +7925,7 @@
         "sts2_env.core.rng",
         "sys",
         "tempfile",
-        "test_phase8e2_contracts",
+        "test_origin_diversity_recovery_contracts",
         "torch",
         "types",
         "unittest",
@@ -7954,14 +7954,14 @@
         "zipfile"
       ]
     },
-    "repository/tests/test_phase8e5_combat_admission.py": {
+    "repository/tests/test_origin_diversity_combat_admission.py": {
       "original_source": "research:tests/test_phase8e5_combat_admission.py",
       "original_sha256": "b3e5b9860830541ee872f8be5e90650300ffff983a5b5e46468f88a06428f844",
       "export_sha256": "e102ba8cd4f0de7f5e2b2be71ac68d144cd765eaebf89d0f6a62dc8c78ff5aea",
       "bytes": 11509,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "dis",
         "experiments.origin_diversity.combat_admission",
@@ -7987,14 +7987,14 @@
         "unittest.mock"
       ]
     },
-    "repository/tests/test_phase8e6_replacement_wave.py": {
+    "repository/tests/test_origin_diversity_replacement_wave.py": {
       "original_source": "research:tests/test_phase8e6_replacement_wave.py",
       "original_sha256": "faff5e3bb738d06fb7e4092a670a3aed2bd655c131d68d0cfdeca8ea77d29db9",
-      "export_sha256": "2074f2df8583324b9cc21792d227c44c07937d633e1971e35fe6e05db2eba6e0",
-      "bytes": 6602,
+      "export_sha256": "b52938053de3d3b1c9cad00fccc650747a53d74af9f05df29be8611e1cb7d122",
+      "bytes": 6618,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "experiments.origin_diversity",
         "experiments.origin_diversity.contracts",
@@ -8005,7 +8005,7 @@
         "sts2_env.gym_env",
         "tempfile",
         "tests",
-        "tests.test_phase8e5_combat_admission",
+        "tests.test_origin_diversity_combat_admission",
         "types",
         "unittest",
         "unittest.mock"
@@ -8028,14 +8028,14 @@
         "unittest.mock"
       ]
     },
-    "repository/tests/test_phase_s2c1_event_blockers.py": {
+    "repository/tests/test_strategy_event_blockers.py": {
       "original_source": "research:tests/test_phase_s2c1_event_blockers.py",
       "original_sha256": "05fbd145fbca45fe0e4ee9c40c71adddcad5f1bc3c1c3bca5738711b4680cb7c",
       "export_sha256": "05fbd145fbca45fe0e4ee9c40c71adddcad5f1bc3c1c3bca5738711b4680cb7c",
       "bytes": 11677,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "__future__",
         "copy",
@@ -8050,10 +8050,26 @@
         "sts2_env.gym_env.state_aware_shop_event",
         "sts2_env.run.reward_objects",
         "tests",
-        "tests.test_phase_s2c_event_coverage"
+        "tests.test_strategy_event_coverage"
       ],
       "runnable": "Tier 1 inspectable; syntax/module paths statically checked; native/training/fixture execution NOT validated",
-      "export_binding": "Per-file SHA256; final export manifest"
+      "export_binding": "Per-file SHA256; final export manifest",
+      "baseline_direct_dependencies": [
+        "__future__",
+        "copy",
+        "gymnasium",
+        "numpy",
+        "pytest",
+        "sts2_env.cards.factory",
+        "sts2_env.core.enums",
+        "sts2_env.core.selection",
+        "sts2_env.events",
+        "sts2_env.gym_env.boss_prefix",
+        "sts2_env.gym_env.state_aware_shop_event",
+        "sts2_env.run.reward_objects",
+        "tests",
+        "tests.test_phase_s2c_event_coverage"
+      ]
     },
     "repository/tests/test_phase_s2c_event_coverage.py": {
       "original_source": "research:tests/test_phase_s2c_event_coverage.py",
@@ -8081,14 +8097,14 @@
       "runnable": "Tier 1 inspectable; syntax/module paths statically checked; native/training/fixture execution NOT validated",
       "export_binding": "Per-file SHA256; final export manifest"
     },
-    "repository/tests/test_phase_s2d_matched_runner.py": {
+    "repository/tests/test_strategy_matched_runner.py": {
       "original_source": "research:tests/test_phase_s2d_matched_runner.py",
       "original_sha256": "46534db05859389bc6b9d51a6f7b37ecef49597505c1b82271255a757d055229",
       "export_sha256": "46534db05859389bc6b9d51a6f7b37ecef49597505c1b82271255a757d055229",
       "bytes": 8774,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "__future__",
         "copy",
@@ -8105,14 +8121,14 @@
       "runnable": "Tier 1 inspectable; syntax/module paths statically checked; native/training/fixture execution NOT validated",
       "export_binding": "Per-file SHA256; final export manifest"
     },
-    "repository/tests/test_phase_s2f_readiness.py": {
+    "repository/tests/test_strategy_corrected_readiness.py": {
       "original_source": "research:tests/test_phase_s2f_readiness.py",
       "original_sha256": "61f5ae45f3d91709486e24866f40127ae16e31a35237cdb5aaf5e39ab99adced",
       "export_sha256": "61f5ae45f3d91709486e24866f40127ae16e31a35237cdb5aaf5e39ab99adced",
       "bytes": 6289,
       "lineage": "project-added path (lineage only)",
       "purpose": "Source-level test/fixture for full package; retained but NOT executed",
-      "transformation": "UTF-8 without BOM; LF",
+      "transformation": "Semantic test path/fixture-import migration; original source identity retained",
       "direct_dependencies": [
         "__future__",
         "json",
@@ -10109,8 +10125,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "085236649bbf7a91acef8105e260a9dcbd25a26329ce89cfaaa4d080302329cb",
-      "bytes": 235,
+      "export_sha256": "6596bfc2910805ec714f6c3f55f33864ec3e2e971d87633c98f2697e4a9ad89c",
+      "bytes": 259,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10157,8 +10173,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "Phase 2 documentation only: explicit architecture/student boundary and six existing report references; no scientific changes",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "7504f1977f1e0cf7e9817de4f20daa6957c993b75f38e9b5d700b2659bcfffe1",
-      "bytes": 6437,
+      "export_sha256": "dffdd5fd5a9ae410e9acabbf1de7ed713fa9b7cf63db5cf9b2a7f4710d777a10",
+      "bytes": 6744,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest",
       "phase1_candidate_sha256": "57a9b55539b5312ff6772330a5d601cfe0952b56f9846340bb4118ad302761ae"
@@ -10222,8 +10238,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 non-gameplay utility; actual staged/archive checks passed",
-      "export_sha256": "ae55c81edc01a67c46d07f9020db22bc3553466ece7992f818b4ceb512dfc62b",
-      "bytes": 2141,
+      "export_sha256": "b444b6f35eda0f78f8c9fefb0401344cf0ec9dc718df415b022db8e3bc9e40e9",
+      "bytes": 2150,
       "direct_dependencies": [
         "ast",
         "json",
@@ -10308,8 +10324,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "1e0c42ac5241366569cd56efffddab4ae2d136407f00ceb0f7c59b815eada2b9",
-      "bytes": 3513,
+      "export_sha256": "852ef2d1c32e9e579bfd48b45d694aab8bb6a20010f56b05ac9be55b6ab4467e",
+      "bytes": 3948,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10320,8 +10336,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "01c474bc5596bc4ac96a16944b9ec064ed42adf0c343c1c3382d2c5c46802245",
-      "bytes": 2858,
+      "export_sha256": "9c2607595c8f7f6713a526e763f9207b44798b15471d613c760da9a8a9b4cb34",
+      "bytes": 7090,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10332,8 +10348,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "f5fdbeb2ee8d853de63604c49cf071cfcd25cd7a0071746c88eceacee44a1bb9",
-      "bytes": 2965,
+      "export_sha256": "98dd31dc3611a7e1772cd145033ed4b22190d55fd42e570cc471b01f242c4365",
+      "bytes": 4110,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10344,8 +10360,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "462598375e9a4714b360a76072d63756b27fc4ac41fedf5730d24e2ab8d4c803",
-      "bytes": 5444,
+      "export_sha256": "78673ee49c4355e6eb897470bbd614a1641c7670a0918cb25bc05385a4f50cfa",
+      "bytes": 5809,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10381,8 +10397,8 @@
       "direct_dependencies": [],
       "runnable": "Documentation only",
       "transformation": "New UTF-8 LF document",
-      "export_sha256": "b18d734219f6a81f16d85d6d737dd617f19cad3acb4a0db2ee14aada5957d64f",
-      "bytes": 4225
+      "export_sha256": "beb48d4c070e314142a1a0cb69d816ee5a6e8f560d07d66e02e0c34dbf798c34",
+      "bytes": 4989
     },
     "repository/docs/external_inputs.md": {
       "original_source": "generated:WITHHELD_CONTENT.md",
@@ -10391,8 +10407,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "7fde3c981d1b6387e9dacfadfbb789bda2b1adbed19a1d34784b38f56ed83ff8",
-      "bytes": 3590,
+      "export_sha256": "bb356dab956801a01f820f5e363bcdb7b7dbec6bf8109ea659489a3b62696614",
+      "bytes": 4013,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10448,8 +10464,8 @@
       "direct_dependencies": [],
       "runnable": "Document",
       "export_binding": "Final EXPORT_MANIFEST.json",
-      "export_sha256": "678e8e1431f270957b20851f9cfee63aee717f54f6604810e350eb468e91e40c",
-      "bytes": 678
+      "export_sha256": "ad9cb9168570d9038741171f054564d765bdab8326be62d46dd5d2c0e70ac43c",
+      "bytes": 1128
     },
     "repository/docs/development.md": {
       "original_source": "generated:docs/development.md",
@@ -10459,8 +10475,8 @@
       "direct_dependencies": [],
       "runnable": "Document",
       "export_binding": "Final EXPORT_MANIFEST.json",
-      "export_sha256": "e8778fa89e94746333d0196a2d13742e356569be910042c54e2c1d507b6ba55e",
-      "bytes": 2766
+      "export_sha256": "62001538efd82dbca9c35320fc38d7b152ab1f06115e63d692b60173ad82da72",
+      "bytes": 5772
     },
     "repository/docs/experiments.md": {
       "original_source": "generated:docs/experiments.md",
@@ -10481,8 +10497,8 @@
       "direct_dependencies": [],
       "runnable": "Document",
       "export_binding": "Final EXPORT_MANIFEST.json",
-      "export_sha256": "11dca2b7ccba712a95baeeba5e919dfe718ef162cdbf280f24b216a8c14f1763",
-      "bytes": 6968
+      "export_sha256": "9ed0b83ed32e54d7b07d4159f0dccb5aa855f9919222e6224323483e534f3005",
+      "bytes": 7437
     },
     "repository/experiments/README.md": {
       "original_source": "generated:experiments/README.md",
@@ -11215,8 +11231,8 @@
       "direct_dependencies": [],
       "runnable": "Document/metadata",
       "export_binding": "EXPORT_MANIFEST.json",
-      "bytes": 1670,
-      "export_sha256": "709553154615b54b88ccb1e647c21a3916003a4249716e4a2942c601b46369d1"
+      "bytes": 1777,
+      "export_sha256": "6e8d63f6d933bedd90ece48333f9969fb367108552ae4d4315e5779cb8d7b43d"
     },
     "repository/provenance/path_migration.json": {
       "original_source": "generated:provenance/path_migration.json",
@@ -11329,8 +11345,8 @@
       ],
       "runnable": "Non-gameplay verification or package initializer",
       "export_binding": "EXPORT_MANIFEST.json",
-      "bytes": 2900,
-      "export_sha256": "c7f242924c699c9aa3b0e3958c74d869b038240a2a37bdf3d7f29c03e1d91127",
+      "bytes": 3300,
+      "export_sha256": "4fe1987ff76eddc9ee730713cf1b46a1c57ef53cd4260e2351a45d0e0aabf1d7",
       "baseline_direct_dependencies": []
     },
     "repository/docs/instructor_reproduction.md": {
@@ -11342,8 +11358,8 @@
       "direct_dependencies": [],
       "runnable": "Non-gameplay documentation/metadata/test",
       "export_binding": "EXPORT_MANIFEST.json",
-      "export_sha256": "7c7139e2ec6439950a084f9ba1eea76785b50a789e899b31e9393c8415730e4b",
-      "bytes": 6377
+      "export_sha256": "e4d783a7b96c122074a5c4d7112685179732aa2034a0450eb6c45e32b28b417e",
+      "bytes": 6695
     },
     "repository/provenance/external_assets.json": {
       "original_source": "generated:provenance/external_assets.json",
@@ -11368,6 +11384,160 @@
       "export_binding": "EXPORT_MANIFEST.json",
       "export_sha256": "3df021ef98f4e61dd42a141dcf0f22a2def5d17eb1ea8774ef8e9105ea3f8377",
       "bytes": 4942
+    },
+    "repository/configurations/checkpoint_release.json": {
+      "original_source": "generated:configurations/checkpoint_release.json",
+      "original_sha256": null,
+      "lineage": "Research documentation or verification utility",
+      "purpose": "Reproduction, descriptive navigation or integrity checks",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [],
+      "runnable": "Non-gameplay tool/test or documentation; see validation guide",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "f5f1f56916c25fd70040680ac09efac21f554090b9558a3c61437f97b984e5cb",
+      "bytes": 306
+    },
+    "repository/docs/reference_setup.md": {
+      "original_source": "generated:docs/reference_setup.md",
+      "original_sha256": null,
+      "lineage": "Research documentation or verification utility",
+      "purpose": "Reproduction, descriptive navigation or integrity checks",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [],
+      "runnable": "Non-gameplay tool/test or documentation; see validation guide",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "f67c6f59846412a745a0fdff433a5f2e39d24c9c711049dbf5d7cd54df0dd7cb",
+      "bytes": 5539
+    },
+    "repository/docs/semantic_naming.md": {
+      "original_source": "generated:docs/semantic_naming.md",
+      "original_sha256": null,
+      "lineage": "Research documentation or verification utility",
+      "purpose": "Reproduction, descriptive navigation or integrity checks",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [],
+      "runnable": "Non-gameplay tool/test or documentation; see validation guide",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "5cd632f7aa0d8dcd85bfe914d77368fc07f2a57a99e35e384cfcfd77df84f9ff",
+      "bytes": 9006
+    },
+    "repository/provenance/semantic_migration.json": {
+      "original_source": "generated:provenance/semantic_migration.json",
+      "original_sha256": null,
+      "lineage": "Research documentation or verification utility",
+      "purpose": "Reproduction, descriptive navigation or integrity checks",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [],
+      "runnable": "Non-gameplay tool/test or documentation; see validation guide",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "63abb925ce60143c72b696830e118c96277e083e7fd4bb77c4d0dd994333abe6",
+      "bytes": 5879
+    },
+    "repository/tools/checkpoints.py": {
+      "original_source": "generated:tools/checkpoints.py",
+      "original_sha256": null,
+      "lineage": "Research documentation or verification utility",
+      "purpose": "Reproduction, descriptive navigation or integrity checks",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "shutil",
+        "tempfile",
+        "urllib.error",
+        "urllib.parse",
+        "urllib.request"
+      ],
+      "runnable": "Non-gameplay tool/test or documentation; see validation guide",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "aa73469f2e1b376a4afce6553d1f304248be9b2c08d3b5666693f0d8e3e6aa9a",
+      "bytes": 6973
+    },
+    "repository/tools/setup_references.py": {
+      "original_source": "generated:tools/setup_references.py",
+      "original_sha256": null,
+      "lineage": "Research documentation or verification utility",
+      "purpose": "Reproduction, descriptive navigation or integrity checks",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [
+        "__future__",
+        "argparse",
+        "card_reference_cache",
+        "hashlib",
+        "json",
+        "pathlib",
+        "run_agent",
+        "runpy",
+        "shutil",
+        "sts2_env.cards",
+        "sys",
+        "tempfile"
+      ],
+      "runnable": "Non-gameplay tool/test or documentation; see validation guide",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "0a11d09e660ae1904ac98129c5eef4c98639c4da14d36f24e6e82964dcb4145f",
+      "bytes": 5647
+    },
+    "repository/tests/test_checkpoint_delivery.py": {
+      "original_source": "generated:tests/test_checkpoint_delivery.py",
+      "original_sha256": null,
+      "lineage": "Research documentation or verification utility",
+      "purpose": "Reproduction, descriptive navigation or integrity checks",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [
+        "hashlib",
+        "io",
+        "json",
+        "pathlib",
+        "runpy",
+        "tempfile",
+        "unittest",
+        "urllib.error"
+      ],
+      "runnable": "Non-gameplay tool/test or documentation; see validation guide",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "0459d50cb95a46909ffa48ba27795522e043fd04b1f19a4af4a895395dafbf7a",
+      "bytes": 5424
+    },
+    "repository/tests/test_reference_setup.py": {
+      "original_source": "generated:tests/test_reference_setup.py",
+      "original_sha256": null,
+      "lineage": "Research documentation or verification utility",
+      "purpose": "Reproduction, descriptive navigation or integrity checks",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [
+        "hashlib",
+        "pathlib",
+        "runpy",
+        "tempfile",
+        "unittest"
+      ],
+      "runnable": "Non-gameplay tool/test or documentation; see validation guide",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "ac69c3495bfeff65fa852ac9b9b65bebc64735f890fa689f7429b7e33a22ffb2",
+      "bytes": 2133
+    },
+    "repository/tests/test_semantic_naming.py": {
+      "original_source": "generated:tests/test_semantic_naming.py",
+      "original_sha256": null,
+      "lineage": "Research documentation or verification utility",
+      "purpose": "Reproduction, descriptive navigation or integrity checks",
+      "transformation": "New UTF-8 LF file",
+      "direct_dependencies": [
+        "ast",
+        "json",
+        "pathlib",
+        "runpy",
+        "unittest"
+      ],
+      "runnable": "Non-gameplay tool/test or documentation; see validation guide",
+      "export_binding": "EXPORT_MANIFEST.json",
+      "export_sha256": "650abdb6ddf97d3a54844023f43d45778ec082f68a85c43f3f3ef1cc3b8f68a0",
+      "bytes": 2410
     }
   },
   "self_hash_policy": "Current publication fields identify current bytes; original_sha256 retains source identity. The inventory and export manifest records have null cyclic self-bindings. EXPORT_MANIFEST.json hashes the inventory and excludes itself.",
@@ -11422,5 +11592,10 @@
     },
     "test_scope": "provenance/migration_test_scope.json",
     "scope_note": "Current source locations are recorded by the mapping and independently verified by path_migration.json. Original source hashes and identifiers remain historical provenance. Original sealed source checks are unchanged."
+  },
+  "semantic_migration": {
+    "proof": "provenance/semantic_migration.json",
+    "naming_guide": "docs/semantic_naming.md",
+    "baseline_commit": "c3550f675431bffc391e9a7c31c5d8e278b59c39"
   }
 }

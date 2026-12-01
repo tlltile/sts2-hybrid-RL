@@ -20,7 +20,7 @@ from experiments.origin_diversity import recovery_state as r
 from experiments.origin_diversity import development_wave as w
 from experiments.origin_diversity.training import write
 from experiments.origin_diversity.development_reuse import sha,load
-from test_phase8e2_contracts import fixture,target,denied
+from test_origin_diversity_recovery_contracts import fixture,target,denied
 
 
 class LauncherTests(unittest.TestCase):

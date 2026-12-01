@@ -1,0 +1,7 @@
+{
+  "repository": "tlltile/sts2-hybrid-RL",
+  "tag": "v1.0.0-course-final",
+  "title": "STS2 Hybrid RL Agent — Final Research Checkpoints",
+  "identities": "models.json",
+  "source_target": "The reviewed commit to which the release tag resolves; recorded in the separately prepared local release plan"
+}

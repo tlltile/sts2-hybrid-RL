@@ -1,12 +1,23 @@
-# Research guides
+# Research and reproduction guides
 
-- [Architecture and contracts](architecture.md)
-- [Experiment questions, implementations and evidence](experiments.md)
-- [Saved-statistics reproduction and execution boundaries](reproducibility.md)
+## Evaluators and first-time readers
+
+- [Reproduction: saved statistics, trained-agent demonstration, historical experiments](instructor_reproduction.md)
 - [Results and interpretation](results.md)
-- [Environment](environment.md), [checkpoint interfaces](checkpoints.md) and [external inputs](external_inputs.md)
-- [Extension guidance](development.md)
+- [Final report, appendix and sources](../report/README.md)
+- [Environment](environment.md), [checkpoints](checkpoints.md), [reference setup](reference_setup.md)
+
+## Researchers and contributors
+
+- [Architecture, design rationale and engineering lessons](architecture.md)
+- [Development interfaces and Act 2/3 extension guidance](development.md)
+- [Repository structure](repository_map.md) and [semantic naming map](semantic_naming.md)
+
+## Scientific evidence
+
+- [Study questions, protocols, implementations and outcomes](experiments.md)
+- [Statistical recovery and execution boundaries](reproducibility.md)
 - [Validation](validation.md) and [source provenance](source_provenance.md)
-- [Repository structure and compatibility mapping](repository_map.md)
-- [Final report and supplementary appendix](../report/README.md)
 - [Upstream attribution](../UPSTREAM_ATTRIBUTION.md)
+
+These layers share the same source and evidence. Historical identifiers distinguish protocols; they are explained rather than erased from immutable records.

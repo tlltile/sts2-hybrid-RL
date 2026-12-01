@@ -28,6 +28,18 @@ These commands analyze preserved outcomes and repository integrity; they do not 
 
 These dependency records describe the original experimental environment; a fresh installation and full runtime portability have not been independently validated. Installing the Python packages alone does not provide the checkpoints, matching game-derived reference corpus, or historical protocol state needed for live execution. See [checkpoint interfaces](checkpoints.md) and [external inputs](external_inputs.md).
 
+An offline source wheel was built with the existing build environment and installed into a fresh Python 3.12 virtual environment using --no-deps. Lazy namespace imports and packaged schema/statistics data were verified there. This checks packaging only: NumPy, Gymnasium, Torch and SB3 were not installed into that clean environment, so full simulator imports/inference are not established by it.
+
+For a new Windows environment, the recorded installation procedure is:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-frozen.txt
+.\.venv\Scripts\python.exe -m pip install -e . --no-deps
+```
+
+The complete procedure, especially access to the recorded CUDA Torch wheel, remains unverified from a clean machine. If an exact recorded wheel cannot be resolved, stop and obtain the matching wheel source/environment rather than silently changing versions. CPU inference does not require allocating a GPU, but the recorded Torch distribution itself is large. [Reference preparation](reference_setup.md) and [model delivery](checkpoints.md) are separate steps; installing Python packages supplies neither.
+
 Some modules use platform-specific `msvcrt` or `fcntl` branches. Bridge, web, and parity functionality may require additional runtime or trace inputs. No C# bridge build or game installation is bundled.
 
 ## Testing and Validation

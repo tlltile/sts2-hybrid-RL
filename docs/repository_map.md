@@ -21,6 +21,8 @@ Historical source mappings and integrity records are retained to support traceab
 
 This independently compares restored originals with actual Git objects from baseline 12c0ee4c597eac1ec87d229ccdd2824f9f691480. Regenerated inventory hashes alone are not the preservation proof. Package integrity also runs file-only migration checks.
 
+The same command also verifies the 10 descriptive test-module renames in [semantic_migration.json](../provenance/semantic_migration.json) against reviewed baseline c3550f6. The [semantic naming map](semantic_naming.md) classifies all retained opaque filenames and explains their studies, including one test fixture imported by a pinned script. This second proof does not modify the original 29-file migration records.
+
 ## Historical execution contracts remain strict
 
 Original source hashes, owner ledgers, sealed manifests and checkpoint formats are not rewritten. Historical checks do not automatically accept migrated code or remapped hashes. Replaying an original sealed run requires its original Git checkout and external artifacts; current source is not a newly authorized continuation of those runs.
@@ -67,4 +69,4 @@ The original statistics manifest remains exact at provenance/historical_statisti
 
 The former lazy alias initializer was removed; the relocated package now contains the real modules. Imports, module CLI strings, launcher repository-root discovery, source-path references in new protocol construction, test imports/fixtures and package discovery use current locations.
 
-Evidence file basenames and JSON/CSV/statistical keys retain scientific identifiers. No phase-named directories remain. Earlier phase5/S2D/S2F test/script names and protocol constants distinguish different historical runs.
+Evidence file basenames and JSON/CSV/statistical keys retain scientific identifiers. No phase-named directories remain. Active tests now use descriptive names; launcher-pinned phase5/S2D/S2F script paths and protocol constants retain distinct historical source identities.

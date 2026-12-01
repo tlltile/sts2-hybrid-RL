@@ -24,9 +24,7 @@ def restore_original(data, hunks):
     return data
 
 
-def verify(root=ROOT, git_baseline=False):
-    root = Path(root).resolve()
-    manifest = json.loads((root / "provenance/path_migration.json").read_text(encoding="utf-8"))
+def verify_records(root, manifest, git_baseline=False):
     baseline = manifest["baseline_commit"]
     if not re.fullmatch("[0-9a-f]{40}", baseline):
         raise ValueError("Invalid baseline commit")
@@ -49,9 +47,19 @@ def verify(root=ROOT, git_baseline=False):
                  "show", baseline + ":" + old], capture_output=True, check=True)
             if result.stdout != original:
                 raise ValueError("Independent baseline Git bytes differ: " + old)
+    return len(manifest["records"])
+
+
+def verify(root=ROOT, git_baseline=False):
+    root = Path(root).resolve()
+    manifest = json.loads((root / "provenance/path_migration.json").read_text(encoding="utf-8"))
+    migrated = verify_records(root, manifest, git_baseline)
+    semantic_path = root / "provenance/semantic_migration.json"
+    semantic = (verify_records(root, json.loads(semantic_path.read_text(encoding="utf-8")), git_baseline)
+                if semantic_path.exists() else 0)
     if (root / "phase8").exists() or (root / "release/phase9c_v1").exists():
         raise ValueError("Phase-named directories remain")
-    return {"status": "PASS", "verified_migrations": len(manifest["records"]),
+    return {"status": "PASS", "verified_migrations": migrated, "verified_semantic_migrations": semantic,
             "git_baseline_compared": git_baseline}
 
 

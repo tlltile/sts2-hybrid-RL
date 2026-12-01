@@ -21,6 +21,7 @@ checkpoints/
 *.log
 local-reference*.json
 decompiled/
+docs/CARDS_REFERENCE.md
 extracted_pck/
 *.dll
 *.pck

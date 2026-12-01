@@ -1,30 +1,58 @@
-# Model Checkpoints and Interfaces
+# Final checkpoints and delivery
 
-The repository records the final model interfaces and checkpoint identities, but **does not include model weight files**. Four final sanitized checkpoint archives—one Combat V1 policy and three Card PPO learners—are held separately from the public source. Historical optimizer states and intermediate checkpoints are also not distributed here.
+[models.json](../models.json) is the authoritative archive identity record. All predefined Card roots are retained equally; no best root is selected from assessment results.
 
-## Policy Interfaces
-
-| Model | Observation and action interface | Role in the research |
+| Asset / local path | Interface | Role |
 |---|---|---|
-| Combat PPO V1 | 217 observation values; 115 masked actions | Frozen tactical policy used during Card PPO comparisons; the recorded final archive is mixed-HP root 1 |
-| Card PPO roots 1–3 | 2,810 public observation values; 17 offer-position-or-Skip actions | Three predefined update-32 learners, all retained without selecting a best root |
-| Compact Combat M0/M1 | 482 observation values; 115 actions | Separate controlled representation study, not substituted for Combat V1 in the hybrid |
+| checkpoints/combat_v1.zip | 217 observations / 115 masked actions | Frozen Combat V1; mixed-HP root-1 final policy |
+| checkpoints/card_root_1.pt | 2,810 values / 17 actions | Card root 1, update 32 |
+| checkpoints/card_root_2.pt | Same Card interface | Card root 2, update 32 |
+| checkpoints/card_root_3.pt | Same Card interface | Card root 3, update 32 |
 
-[`models.json`](../models.json) provides the recorded checkpoint paths, original and sanitized archive SHA256 values, Card PPO tensor identities, model configuration, and historical Python/package runtime. The four final checkpoint paths are:
+Compact M0/M1 have a different 482-input interface and do not replace V1. The four archives total 196,861,810 bytes (about 187.7 MiB). Original/sanitized hashes, Card tensor identities, architecture and training-manifest identity remain recorded. [External metadata](../provenance/external_assets.json) preserves sizes and historical source identities.
 
-- Combat V1: `checkpoints/combat_v1.zip`
-- Card PPO: `checkpoints/card_root_1.pt`, `checkpoints/card_root_2.pt`, and `checkpoints/card_root_3.pt`
+## Publication state
 
-These paths describe the expected local layout for separately supplied files; they are **not** downloadable checkpoint links in this repository. All four archives were located in the retained local bundle and their complete file SHA256 values matched models.json during the 30 November 2026 audit; no model was deserialized. Together they occupy 196,861,810 bytes (about 187.7 MiB). [External asset metadata](../provenance/external_assets.json) records byte lengths and retained identities; the [reproduction guide](instructor_reproduction.md) describes delivery and conditional execution.
+The intended tag is **v1.0.0-course-final**, title **STS2 Hybrid RL Agent — Final Research Checkpoints**. The four unchanged archives and SHA256SUMS are prepared locally for review, with no upload. The tag must resolve to the reviewed source commit recorded in the local Release plan. Setup utilities create no tag or Release.
 
-## Checkpoint Integrity and Verification Scope
+The existing path-sanitized archives are not inference-only: Combat contains optimizer state; Card files contain optimizer/RNG state and an owner registry. They must not be uploaded under an optimizer-free/private-ledger-free publication policy. A separately reviewed inference export would need new archive hashes, compatible loading and tensor/behavior checks while preserving originals. No checkpoint bytes or models.json identities are changed here.
 
-The initial audit checked sanitized archive hashes by reading bytes. A separately authorized CPU check then loaded Combat V1 and all three Card roots successfully through `run_agent.py --verify-models`, including its interface, architecture, tensor and provenance checks. Original and sanitized archive hashes differ because sanitization removed identified workstation metadata; original archives were not reloaded or compared in this audit. A root-1 demonstration passed at two card decisions, not a complete episode or all-root gameplay evaluation.
+## Verify supplied files
 
-The strategy-controller configuration has both its original SHA256 and a derived raw-byte SHA256 following LF normalization. This records a source-formatting change, not a change to the decoded strategy settings, model, rewards, action definitions, or optimization logic.
+After placing all four archives in checkpoints/:
 
-## Requirements for Agent Execution
+```powershell
+python -I -B tools/checkpoints.py verify
+```
 
-The [frozen launcher](../run_agent.py) expects matching checkpoint files and exact external reference data identified by [`frozen_source.json`](../frozen_source.json). Missing or mismatched inputs cause verification to fail rather than being treated as successful inference.
+Expected: PASS for all four files. This uses standard-library SHA256/length checks without deserialization. Existing mismatched files are never overwritten.
 
-Having the source code and `models.json` alone is insufficient to reproduce a live agent run. Fresh-install inference and historical training reproduction have not been verified from the public repository alone. See [reproducibility](reproducibility.md), [environment](environment.md), and [external inputs](external_inputs.md) for the remaining requirements.
+Once a reviewed Release actually exists:
+
+```powershell
+python -I -B tools/checkpoints.py download
+python -I -B tools/checkpoints.py verify
+```
+
+The downloader queries the exact tag through GitHub's [Release API](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name), uses returned attachment URLs, requires all four expected filenames/sizes, and checks bytes against models.json before installing them. It does not use latest. An unpublished/inaccessible tag is BLOCKED. The verify command uses no network.
+
+With GitHub CLI installed, an equivalent future PowerShell download is:
+
+```powershell
+gh release download v1.0.0-course-final --repo tlltile/sts2-hybrid-RL --dir checkpoints --pattern combat_v1.zip --pattern card_root_1.pt --pattern card_root_2.pt --pattern card_root_3.pt --pattern SHA256SUMS.txt
+python -I -B tools/checkpoints.py verify
+```
+
+Run only after publication and in a new checkpoints directory. Remote downloads remain untested until a Release exists. models.json, rather than an untrusted downloaded checksum list, supplies expected identities to the Python verifier.
+
+## Loading scope
+
+With the recorded runtime and exact reference Markdown installed:
+
+```powershell
+python -B run_agent.py --verify-models
+```
+
+All four models loaded on CPU and passed interface, Card architecture/tensor, Combat tensor and training-provenance checks. Original unsanitized archives were not reloaded. --root 1, --root 2 and --root 3 select predefined learners; model loading is not all-root gameplay evaluation.
+
+Source checks precede loading, so exact Markdown is required even for --verify-models. See [reproduction](instructor_reproduction.md) and [reference setup](reference_setup.md). A bounded development demonstration passed; complete episodes, fresh runtime installation and historical retraining are separate validation levels.

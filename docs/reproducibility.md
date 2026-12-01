@@ -24,9 +24,11 @@ reproducibility/saved_statistics/artifact_manifest.json pins the exact 20 export
 
 ## Tier 3: Agent Execution Prerequisites
 
-run_agent.py and card_reference_cache.py are retained launch/reference helpers. The [execution guide](instructor_reproduction.md) supplies a conditional recipe. run_agent.py --verify-models loads policies and passed a separately authorized CPU check for all four final models. Source verification requires the exact reference Markdown before any weights can load. The default seed 42 does not require the withheld development allowlist; non-default seeds do.
+run_agent.py and card_reference_cache.py are retained launch/reference helpers. The [execution guide](instructor_reproduction.md) supplies a conditional recipe. run_agent.py --verify-models loads policies and passed a CPU check for all four final models. Source verification requires exact reference Markdown before weights load. Default seed 42 needs no withheld development allowlist; non-default seeds do.
 
 Live execution requires the four checkpoints listed in [`models.json`](../models.json), the matching `docs/CARDS_REFERENCE.md` and reference corpus/cache, and a compatible runtime from [environment](environment.md). Some historical protocols also require experiment-specific manifests and evaluation inputs that are not included here.
+
+[Reference setup](reference_setup.md) regenerates the pinned Markdown and typed cache from matching local Card/CardPools files. The cache contains 579 rows of 23 static fields; it replaces runtime base-metadata parsing, not source-audit utilities. Game-source/cache redistribution is not established. [Checkpoint delivery](checkpoints.md) distinguishes local verification from the pending Release/export decision.
 
 The launcher retains native endpoint and source checks. Its exported source pins and strategy-config raw-byte hash were rebound after LF-only normalization; original pins are documented. Policy tensors, model archives and algorithms were not changed. The root-1 seed-42 CPU demonstration executed two legal card decisions and 46 native decisions, ending at demo_cutoff (floor 3, HP 53). This verifies that bounded integration path, not complete-episode or historical-run equivalence.
 

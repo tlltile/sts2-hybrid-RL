@@ -12,7 +12,7 @@ def exists_module(name):
 
 
 def inspect():
-    files = [p for directory in ("sts2_env", "scripts", "tests", "experiments", "reproducibility") for p in (ROOT / directory).rglob("*.py")]
+    files = [p for directory in ("sts2_env", "scripts", "tests", "experiments", "reproducibility", "tools") for p in (ROOT / directory).rglob("*.py")]
     files += [ROOT / name for name in ("run_agent.py", "card_reference_cache.py", "reproduce_results.py")]
     missing, parsed = [], 0
     external = set()

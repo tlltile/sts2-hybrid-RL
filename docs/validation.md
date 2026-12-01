@@ -22,13 +22,20 @@ python -I -B tools/verify_migration.py --git-baseline
 
 The historical statistics manifest and the current export manifest describe different file layouts; their hashes are not interchangeable.
 
+Migration verification covers the original 29 source/evidence moves and 10 reversible test-module renames. The latter preserve test logic and change fixture imports/selectors only; [semantic names](semantic_naming.md) explain both moved and retained items.
+
 Current-inventory regression checks use only the standard library:
 
 ```powershell
 python -I -B tests/test_export_inventory.py
+python -I -B tests/test_checkpoint_delivery.py
+python -I -B tests/test_reference_setup.py
+python -I -B tests/test_semantic_naming.py
 ```
 
 They reject stale hashes or lengths, missing/obsolete records and cyclic self-hashes while allowing historical source hashes to differ from published bytes. Additional fixtures reject stale launcher pins, missing undeclared inputs, mismatched supplied references and path escapes. Package verification reports the excluded reference Markdown explicitly and verifies it if supplied; it does not waive the launcher's requirement for that file.
+
+Delivery tests use offline streams and synthetic metadata: corrupt/interrupted downloads never replace existing files, and draft/wrong-tag/foreign/missing assets fail. Reference fixtures reject changed corpora and mismatched existing Markdown. Semantic fixtures check current selector classes and fixture imports. These checks neither publish assets nor execute gameplay.
 
 ## Non-Gameplay Migration Tests
 

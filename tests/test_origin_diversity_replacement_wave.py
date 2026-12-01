@@ -7,8 +7,8 @@ from unittest.mock import patch
 
 from experiments.origin_diversity import replacement_wave as replacement
 from experiments.origin_diversity.contracts import CHECKPOINTS, LEARNERS
-from tests import test_phase8e5_combat_admission as fixture
-from tests.test_phase8e5_combat_admission import Manager, NATIVE, ORIGIN, Rng, SITES, named_seed
+from tests import test_origin_diversity_combat_admission as fixture
+from tests.test_origin_diversity_combat_admission import Manager, NATIVE, ORIGIN, Rng, SITES, named_seed
 
 
 class ReplacementTests(TestCase):
