@@ -28,6 +28,7 @@
 \begin{abstract}
 We investigate tactical combat and long-horizon card selection for Ironclad at Ascension~0 in a frozen Python-native simulator of \emph{Slay the Spire 2}. Our hybrid agent combines a frozen PPO combat policy, a separately learned candidate-aware card policy, and fixed strategic rules. Mixed-HP continuation improved combat success on a reused hallway validation grid, while a separate build-aware combat study reached a weak-encounter ceiling. In an independent assessment on 100 shared origins, three card-PPO roots cleared 10, 2, and 8 bosses, versus 4 for each fixed-rule and uniform-legal control. None of six paired comparisons established superiority after multiplicity correction. An opened-development diversity ablation was also inconclusive. Retained diagnostics show changing card choices and weak critic discrimination, rather than demonstrated convergence. The contribution is a working modular integration, task-specific policy representation, and controlled empirical study with explicitly bounded conclusions.
 \end{abstract}
+\printAffiliationsAndNotice{}
 
 \section{Introduction}
 Deck-building games couple tactical survival with persistent resource and deck decisions. A card that helps the next fight may alter later draw consistency or interact with a different build. This creates delayed consequences across multiple encounters and distinct decision time scales.

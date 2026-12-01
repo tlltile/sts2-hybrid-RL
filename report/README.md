@@ -9,9 +9,9 @@ The five-page main report includes references and a statement of contributions. 
 
 ## SHA256
 
-- Final Report: fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994
-- Supplementary Appendix: 71699acee429f61d50fb6849ebef4ddd8ff7b98d06c14d38d3a466e57896239e
-- Supplementary LaTeX: 8478f78ff464b887d4bf0e273decf45606f3069134a6d1776e051bbabec195bc
+- Final Report: e419a097d916f589a055e8d47d330ea7d7ab02b215e44d6075d65f76d3526752
+- Supplementary Appendix: 958b28ae76764ce4e8891bccb067ec0bc5f28c15fcb93980f353c0e5cc53bda8
+- Supplementary LaTeX: 52823a0b8e9040dd057e9e62742c34e68995322a72028ab2cbdd4d0becaea900
 
 ## Source and evidence
 

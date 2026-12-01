@@ -172,7 +172,7 @@
       "sha256": "31020ba292db0db2e05b4bb0b729f8af9389a0f32c703e2645afe77bb8c55417"
     },
     "provenance/source_inventory.json": {
-      "sha256": "619f66fc2d2354158606d741e4eeadbc9e8c063d7b1300c61afa2ad7033b7ffc",
+      "sha256": "f7ac8b09e21d47863ef2f4a3e99b0924fbb46c71a90dd33fdea5f1e08771ad48",
       "bytes": 537490
     },
     "pyproject.toml": {
@@ -200,12 +200,12 @@
       "sha256": "f51a1a372bc1a6a9461f9662ee0fe0249de4f5629d0b8737c0e309b6df6aaacf"
     },
     "report/EE6885_Final_Report.pdf": {
-      "bytes": 191653,
-      "sha256": "fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994"
+      "bytes": 209221,
+      "sha256": "e419a097d916f589a055e8d47d330ea7d7ab02b215e44d6075d65f76d3526752"
     },
     "report/EE6885_Supplementary_Appendix.pdf": {
-      "bytes": 271038,
-      "sha256": "71699acee429f61d50fb6849ebef4ddd8ff7b98d06c14d38d3a466e57896239e"
+      "bytes": 270970,
+      "sha256": "958b28ae76764ce4e8891bccb067ec0bc5f28c15fcb93980f353c0e5cc53bda8"
     },
     "report/example_paper.bib": {
       "bytes": 2114,
@@ -232,8 +232,8 @@
       "sha256": "a176cdb6c9a39dde2cba05731d79ac02d2fe078b8c5edad1a2b8ddac4fd43d36"
     },
     "report/main.tex": {
-      "bytes": 23125,
-      "sha256": "cc00557534ed1e7c018c91b101904492bae4cd659180f0d436c4b087ff856058"
+      "bytes": 23155,
+      "sha256": "ca4453219ab709afef5a3fb99cd15c4354ae93a6e83937db0e57e1b1951710fc"
     },
     "report/paired_table.tex": {
       "bytes": 840,
@@ -241,11 +241,11 @@
     },
     "report/README.md": {
       "bytes": 1769,
-      "sha256": "7779f11ea1ceafb83b2e720bc1bcfaa97cd1661a2eeeadc4a1314260bcaea6a0"
+      "sha256": "4dfd33df971f031084cc2cf4aa5a8f34386c0b14ee2e9d6ba089aaf814645281"
     },
     "report/source/EE6885_Supplementary_Appendix.tex": {
-      "bytes": 11424,
-      "sha256": "8478f78ff464b887d4bf0e273decf45606f3069134a6d1776e051bbabec195bc"
+      "bytes": 11346,
+      "sha256": "52823a0b8e9040dd057e9e62742c34e68995322a72028ab2cbdd4d0becaea900"
     },
     "report/training_tables.tex": {
       "bytes": 1359,
