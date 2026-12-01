@@ -11,6 +11,12 @@
 \usepackage[hypertexnames=false]{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \usepackage[accepted]{icml2025}
+% Retain the ICML final-layout author/affiliation formatting, but not its
+% conference acceptance/publication claim: this is a Columbia course report.
+\makeatletter
+\renewcommand{\Notice@String}{\textit{Columbia University ELEN E6885 Reinforcement Learning Final Project, Fall 2026.}}
+\makeatother
+\hypersetup{pdfsubject={Columbia University ELEN E6885 Reinforcement Learning Final Project, Fall 2026}}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage[capitalize,noabbrev]{cleveref}
 \icmltitlerunning{Reinforcement Learning for Slay the Spire 2}

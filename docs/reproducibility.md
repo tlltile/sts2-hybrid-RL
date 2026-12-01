@@ -2,7 +2,7 @@
 
 Five distinct levels are source inspection, saved-statistics recalculation, checkpoint loading, hybrid-agent execution, and historical experiment reproduction. The first two work from public materials; the other three have additional requirements. See the [execution guide](instructor_reproduction.md) for commands and expected outputs.
 
-Source inspection and saved-statistics reproduction are supported by the public repository. Full agent execution and historical training reproduction require additional checkpoints, reference data, and experiment-specific resources that are not included in this release.
+Source inspection and saved-statistics reproduction are supported by the public repository. Public inference-only checkpoints are available from the tagged GitHub Release. Full agent execution additionally requires exact external game references and a compatible runtime; historical training reproduction requires complete checkpoint/optimizer state and experiment-specific resources not distributed here.
 
 ## Tier 1: Source Code and Implementation Inspection
 
@@ -28,7 +28,7 @@ run_agent.py and card_reference_cache.py are retained launch/reference helpers. 
 
 Live execution requires the four checkpoints listed in [`models.json`](../models.json), the matching `docs/CARDS_REFERENCE.md` and reference corpus/cache, and a compatible runtime from [environment](environment.md). Some historical protocols also require experiment-specific manifests and evaluation inputs that are not included here. Public derivatives contain only policy state, exact architecture/interface metadata and minimal parent provenance. Original complete archive identities remain intact; explicit dual-format loading accepts only known recorded hashes.
 
-[Reference setup](reference_setup.md) regenerates the pinned Markdown and typed cache from matching local Card/CardPools files. The cache contains 579 rows of 23 static fields; it replaces runtime base-metadata parsing, not source-audit utilities. Game-source/cache redistribution is not established. [Checkpoint delivery](checkpoints.md) distinguishes the verified public inference derivatives from original private training archives and the still separate Release-publication step.
+[Reference setup](reference_setup.md) regenerates the pinned Markdown and typed cache from matching local Card/CardPools files. The cache contains 579 rows of 23 static fields; it replaces runtime base-metadata parsing, not source-audit utilities. Game-source/cache redistribution is not established. [Checkpoint delivery](checkpoints.md) distinguishes the verified public inference derivatives from original private training archives and the already published inference-only model Release.
 
 The launcher retains native endpoint and source checks. Its exported source pins and strategy-config raw-byte hash were rebound after LF-only normalization; original pins are documented. Policy tensors, model archives and algorithms were not changed. The root-1 seed-42 CPU demonstration executed two legal card decisions and 46 native decisions, ending at demo_cutoff (floor 3, HP 53). This verifies that bounded integration path, not complete-episode or historical-run equivalence.
 

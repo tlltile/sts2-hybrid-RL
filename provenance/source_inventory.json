@@ -10016,8 +10016,8 @@
     "repository/report/main.tex": {
       "original_source": "overleaf-zip:main.tex",
       "original_sha256": "cc00557534ed1e7c018c91b101904492bae4cd659180f0d436c4b087ff856058",
-      "export_sha256": "ca4453219ab709afef5a3fb99cd15c4354ae93a6e83937db0e57e1b1951710fc",
-      "bytes": 23155,
+      "export_sha256": "eb4e6afb7382d819037c5d5b63b3da80611b37b3f5d524e601ed4c234f9a33e7",
+      "bytes": 23558,
       "lineage": "Finalized main Overleaf source export",
       "purpose": "Five-page main report source or unchanged-content bibliography/table fragment",
       "direct_dependencies": [],
@@ -10186,7 +10186,7 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "4dfd33df971f031084cc2cf4aa5a8f34386c0b14ee2e9d6ba089aaf814645281",
+      "export_sha256": "505a73c41a6c43db1e32feca3d98310b6ea00d52b6dee7cc86c43c0238a38684",
       "bytes": 1769,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
@@ -10308,8 +10308,8 @@
     "repository/report/EE6885_Final_Report.pdf": {
       "original_source": "overleaf-export:EE6885_Final_report (1).pdf",
       "original_sha256": "fcf8daabbae1d40a0fb8e8deb7448add21da59b01309dd46a68246dd9b0e7994",
-      "export_sha256": "e419a097d916f589a055e8d47d330ea7d7ab02b215e44d6075d65f76d3526752",
-      "bytes": 209221,
+      "export_sha256": "b1c1c430c6c839bd036fb7ba2f7f78f232ce0630bda8ee8a6a648f27ac2807dd",
+      "bytes": 193220,
       "lineage": "Author-supplied final Overleaf export",
       "purpose": "Primary course report; five pages including references and contributions; no embedded supplement",
       "transformation": "Exact supplied PDF bytes; no manuscript edits",
@@ -10360,8 +10360,8 @@
       "purpose": "Research documentation or verification tool",
       "transformation": "New UTF-8 LF derived file",
       "runnable": "Tier 2 tool if under tools/; otherwise documentation/metadata",
-      "export_sha256": "f7c9d3c6e249a6b2acfb2cb83887145416fe2d788bb736db3b3d75586513a9ca",
-      "bytes": 6111,
+      "export_sha256": "e0b7335d9feed1a26954e92ddd21cb42d36efb9e1bac76f7f26fb5d09beb3962",
+      "bytes": 6253,
       "direct_dependencies": [],
       "export_binding": "Per-file SHA256; final export manifest"
     },
@@ -10542,8 +10542,8 @@
       "direct_dependencies": [],
       "runnable": "Document",
       "export_binding": "Final EXPORT_MANIFEST.json",
-      "export_sha256": "958b28ae76764ce4e8891bccb067ec0bc5f28c15fcb93980f353c0e5cc53bda8",
-      "bytes": 270970
+      "export_sha256": "0ed5b2b8352d3a95931e6feca25ff6d71988310f38ff97a80ec0e3b274133186",
+      "bytes": 271045
     },
     "repository/report/source/EE6885_Supplementary_Appendix.tex": {
       "original_source": "supplied:Supplementary Appendix.tex",
@@ -10553,8 +10553,8 @@
       "direct_dependencies": [],
       "runnable": "Document",
       "export_binding": "Final EXPORT_MANIFEST.json",
-      "export_sha256": "52823a0b8e9040dd057e9e62742c34e68995322a72028ab2cbdd4d0becaea900",
-      "bytes": 11346
+      "export_sha256": "314385a1338090faa6098da02c969483a172d1ab463f5d7efbe890c7ffbda5ac",
+      "bytes": 11447
     },
     "repository/tests/test_experiment_navigation.py": {
       "original_source": "generated:tests/test_experiment_navigation.py",
