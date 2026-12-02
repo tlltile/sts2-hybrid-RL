@@ -68,4 +68,6 @@ Start with the [three-audience guide index](docs/README.md), [repository map](do
 
 The simulator originates from [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent); Slay the Spire 2 is by Mega Crit. Combat/Compact PPO use SB3-contrib MaskablePPO and Stable-Baselines3; Card PPO uses PyTorch. [Attribution](UPSTREAM_ATTRIBUTION.md) distinguishes inherited implementation from project work. No new PPO algorithm or state-of-the-art performance is claimed.
 
+The inherited Python simulator is used, modified, and publicly redistributed with the original author's written permission for non-commercial personal, academic, and research purposes. See [Upstream Permission](UPSTREAM_ATTRIBUTION.md#upstream-permission).
+
 The frozen simulator can differ from later Steam releases. Sparse rewards, partial observation, repeated training origins, three fitted learners and limited independent evaluation precision constrain interpretation. No architecture ablation, causal explanation of individual card/Skip choices, convergence guarantee or Act 2/3 generalization is established. Scientific references and the individual contribution statement remain in the [report](report/README.md).

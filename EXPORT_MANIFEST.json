@@ -48,8 +48,8 @@
       "sha256": "e97baf09d1857a1bec0c04f40d49575c3b009876131e3d976d489dfefffeb52b"
     },
     "docs/external_inputs.md": {
-      "sha256": "9819c56e5a908f6bb5db5d6ea1d20cce9fe0fb2f85dd63eef83ab664de112903",
-      "bytes": 4157
+      "sha256": "30c6a1937a47286885f3d24ca8869b6b0365ed75915071f6f4b88ad14b142da6",
+      "bytes": 4425
     },
     "docs/instructor_reproduction.md": {
       "bytes": 6905,
@@ -172,7 +172,7 @@
       "sha256": "31020ba292db0db2e05b4bb0b729f8af9389a0f32c703e2645afe77bb8c55417"
     },
     "provenance/source_inventory.json": {
-      "sha256": "301b2e5da927ea8816d75cee0f7ba06d57bd008e285cff465d5ecfdc2d2915eb",
+      "sha256": "74b066bf8c1db6050576236552a922f809dcd3a2b0624f1eb289a6f1f2ef78be",
       "bytes": 537490
     },
     "pyproject.toml": {
@@ -180,8 +180,8 @@
       "sha256": "a8ec0e9779dbbc2473eab76594b457ae29c07bab6cefc83a4980c449f74eaaf4"
     },
     "README.md": {
-      "bytes": 7058,
-      "sha256": "d95d4f63ec73c27a197d3a6af788823211640e1a405923d1a4bd0b8c64cf9815"
+      "bytes": 7316,
+      "sha256": "3bc4c6fefdf8017cebbfdf10beae56344dd9d77f6381c9a2bad5d83ad2a108bf"
     },
     "report/algorithm.sty": {
       "bytes": 2223,
@@ -2144,8 +2144,8 @@
       "sha256": "7397ffd3bbd8303e8b961e770ade35d19bb26b79d63f48955642a058d258c18f"
     },
     "UPSTREAM_ATTRIBUTION.md": {
-      "bytes": 1359,
-      "sha256": "c2ca32bd8c3b32ad005f1ebc6e5fbba8c99d14092492c63fa9967971b1c8933e"
+      "bytes": 1911,
+      "sha256": "0f857618ba6a56e01ef0e365505b96b0e3255dca300a27b2e20b9b884ba72022"
     },
     "uv.lock": {
       "bytes": 260081,

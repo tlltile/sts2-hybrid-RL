@@ -2,6 +2,14 @@
 
 This project builds on [zhiyue/sts2-rl-agent](https://github.com/zhiyue/sts2-rl-agent), which provides the Python-native *Slay the Spire 2* simulator and underlying game environment. The retained upstream base is `5d874e855ae1d0550d5c30416fadd7dbb0d133b7`.
 
+## Upstream Permission
+
+The original author has granted explicit written permission to use, modify, and publicly redistribute the Python simulator code as part of this project.
+
+This project is developed primarily for academic research as part of Columbia University's ELEN E6885 Reinforcement Learning course. The permission is limited to personal, academic, and research purposes, excludes commercial use, and requires preservation of upstream attribution and original copyright notices.
+
+This permission does not extend to third-party game assets.
+
 ## Research Extensions
 
 This repository adds a hybrid agent combining Combat PPO, candidate-aware Card Selection PPO, and a rule-based strategic controller. Other contributions include card-selection observations and action interfaces, complete-episode reward accounting, controlled combat and card-policy experiments, and evaluation and reproducibility utilities.

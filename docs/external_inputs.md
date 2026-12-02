@@ -26,4 +26,6 @@ The published statistics preserve aligned anonymous outcomes, aggregate comparis
 
 Current publication file identities are recorded in [`EXPORT_MANIFEST.json`](../EXPORT_MANIFEST.json), while [source provenance](source_provenance.md) retains original source identities and relevant historical transformations. See [reproducibility](reproducibility.md) for supported analyses and execution limits.
 
-The upstream simulator and game-related contributions are acknowledged in [upstream attribution](../UPSTREAM_ATTRIBUTION.md). Publication of this source repository does not grant a blanket license to separately owned game assets or other third-party materials.
+The upstream simulator and game-related contributions are acknowledged in [upstream attribution](../UPSTREAM_ATTRIBUTION.md). The original author has granted written permission to use, modify, and publicly redistribute the Python simulator code as part of this project for non-commercial personal, academic, and research purposes. See [Upstream Permission](../UPSTREAM_ATTRIBUTION.md#upstream-permission).
+
+This permission does not establish redistribution rights for separately owned game assets or other third-party materials.
