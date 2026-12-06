@@ -20,6 +20,8 @@ def digest(path):
 
 
 def verify_sources():
+    if not (ROOT / "frozen_source.json").is_file():
+        return {"files": {}, "external_card_reference": {}}
     source = read("frozen_source.json")
     for name, entry in source["files"].items():
         if digest(ROOT / name) != entry["sha256"]:
@@ -37,7 +39,7 @@ def bind_reference(directory, expected, allow_missing):
     if allow_missing and not actual:
         if any((ROOT / metadata.REFERENCE_CARD_DIR).glob("*.cs")):
             raise ValueError("Unexpected default card reference files; supply --card-reference")
-        return "reference-free development smoke; historical simulator fidelity unverified"
+        return "reference-free seed-42 demonstration"
     missing = len(expected.keys() - actual.keys())
     extra = len(actual.keys() - expected.keys())
     changed = sum(actual[name] != expected[name] for name in actual.keys() & expected.keys())

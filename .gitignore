@@ -25,3 +25,5 @@ docs/CARDS_REFERENCE.md
 extracted_pck/
 *.dll
 *.pck
+checkpoints/*.pt
+checkpoints/*.zip

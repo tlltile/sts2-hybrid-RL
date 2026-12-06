@@ -21,7 +21,16 @@ Each Card PPO transition spans a variable number of intermediate simulator steps
 
 ## Quick Start
 
-### 1. Reconstruct Reported Statistics (Standard Library Only)
+### 1. One-Command Demo (Download Checkpoints, Verify Models & Run Seed 42)
+From a clone of this repository with Python 3.12+:
+
+```bash
+python demo.py
+```
+
+This runs three steps automatically: downloads the four pretrained checkpoints from the GitHub Release, verifies them on CPU, and executes a reference-free seed-42 rollout with Card PPO Root 1.
+
+### 2. Reconstruct Reported Statistics (Standard Library Only)
 From a clone of this repository with Python 3.12+:
 
 ```bash
