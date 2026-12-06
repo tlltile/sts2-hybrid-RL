@@ -18,6 +18,6 @@ It reads retained outcomes only. Implementations and historical configurations a
 
 HP findings are localized reused-validation gains, not demonstrated independent transfer. Compact M0/M1 equality does not establish feature irrelevance. Card and diversity findings remain inconclusive. Training diagnostics are adaptation evidence, not held-out performance or convergence.
 
-The evidence identifiers phase6r (compact study), phase7g (card training diagnostics), phase7h (independent assessment) and phase8 (origin diversity) remain unchanged. Other compact protocol labels refer to distinct preparation/version steps, not interchangeable studies. No experiment panel is a reusable tuning recipe.
+Saved CSV/JSON filenames under `reproducibility/saved_statistics/data/` retain their original dataset prefixes (`phase5`, `phase6r`, `phase7h`, `phase8`) for backward compatibility with the statistical recovery scripts.
 
 The standard-library command retains the conditional card bootstrap interval rows. Optional [NumPy analysis](../reproduce_results.py) recomputes the original saved-outcome resamples. See [statistical scope](reproducibility.md) and [full results](results.md).

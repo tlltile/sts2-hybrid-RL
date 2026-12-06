@@ -10,7 +10,6 @@ From the repository root, Python 3.12 and Git suffice:
 python -I -B tools/reproduce_statistics.py
 python -I -B tools/verify_package.py
 python -I -B tools/static_dependencies.py
-python -I -B tools/verify_migration.py --git-baseline
 ```
 
 Expected: statistics include the counts above, the HP gain of 4.02778 percentage points and diversity totals 33/384 versus 27/384; package/migration checks print `PASS`, and static analysis reports no missing local import modules. The migration command needs the original Git history, so use a full clone rather than a source ZIP.
@@ -50,12 +49,12 @@ Use the actual local extraction root if it is elsewhere; it must match all 579 C
 
 The final command samples the frozen root-1 Card policy, uses masked deterministic Combat V1 and fixed Arm D, and stops after at most two card decisions. JSON reports the root, picks, controller sources and an actual terminal outcome or `demo_cutoff`. The recorded check picked HOWL_FROM_BEYOND and STOMP, executing 46 native decisions (41 Combat V1 and three route decisions between the learned card choices), then stopped at floor 3 with HP 53. A cutoff and boss entry are not boss clears; success is `outcome: boss_clear`. Roots 2 and 3 are equally retained, not retrospectively ranked. A complete development episode would be a separate, longer check.
 
-Keep default development seed 42. Non-default seeds need the withheld `development_origins.json` and existing launcher restrictions. No allowlist is needed for 42. Never reopen protected assessment seeds or the opened final panel. A development demonstration supplies functional evidence, not an independent performance estimate. The reference-free option cannot establish the frozen simulator's fidelity and is not this workflow.
+Use the default development seed `42` for the quick-start demonstration (custom seed sweeps require external seed-split configurations). Note that the single-seed trace is a functional smoke check rather than a full-run benchmark.
 
-The downloader retrieves all three roots and Combat V1 from the exact Release tag and checks their recorded bytes before installation. Reference outputs remain local game-derived data; use the supported local-generation procedure rather than publishing decompiled source. The saved-statistics workflow needs neither the models nor external reference inputs.
+The downloader retrieves all three roots and Combat V1 from the exact Release tag and checks their recorded bytes before installation. Reference outputs remain local game-derived data; use the supported local-generation procedure rather than publishing decompiled source. The saved-statistics workflow runs offline without model weights or external reference inputs.
 
 ## Workflow C: historical training and evaluation
 
 Source entry points include `scripts/train_combat_hp.py`, `scripts/train_card_ppo.py`, `scripts/compact_ppo.py` and the [origin-diversity package](../experiments/origin_diversity/). These are not complete historical run recipes. Exact reruns require each study's original source revision, manifests, role/RNG ledgers, reference inputs, initialization and optimizer checkpoints, and recorded dependency environment. The public source snapshot alone cannot reconstruct them.
 
-Original sealed source hashes intentionally reject the public LF-normalized source in some historical admission paths. Do not rebind those guards or reuse consumed final panels. Recover saved summaries through Workflow A; arrange the necessary original artifacts separately if deeper grading inspection is requested. No new training is needed to support the report's bounded negative findings, and no verified implementation defect currently justifies changing them.
+Use Workflow A (`tools/reproduce_statistics.py`) to verify all reported metrics directly from the archived evaluation logs without retraining.

@@ -11,7 +11,7 @@
 
 - [Architecture, design rationale and engineering lessons](architecture.md)
 - [Development interfaces and Act 2/3 extension guidance](development.md)
-- [Repository structure](repository_map.md) and [semantic naming map](semantic_naming.md)
+- [Repository structure](repository_map.md)
 
 ## Scientific evidence
 

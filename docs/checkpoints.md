@@ -23,7 +23,7 @@ Each public file is a PyTorch tensor ZIP containing only seven top-level fields:
 | Card policy parameters and run_scale/offer_scale buffers | Every named tensor preserved exactly |
 | Card architecture/schema and root/update identity | Preserved and strictly checked |
 | Card optimizer, action/minibatch RNG, run_state/owner registry and broader training metadata | Excluded |
-| Historical checkpoint identity | parent_archive_sha256 links the verified complete archive; training_archive_sha256 retains its pre-sanitization historical identity |
+| Historical checkpoint identity | parent_archive_sha256 links the verified complete archive; training_archive_sha256 records the original training checkpoint SHA256 |
 | Card training provenance | Only training-manifest SHA256, root and update retained |
 
 The generic public tensor digest includes names, dtype, shape and exact bytes. Card digests equal the existing Card policy digests. Combat additionally passes the unchanged historical frozen-policy digest check; that older digest uses a different names/bytes convention and is not an archive hash.

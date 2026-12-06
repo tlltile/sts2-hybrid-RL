@@ -34,7 +34,7 @@ from sts2_env.gym_env.card_reliability_error_refs import VERSION as ERROR_REFERE
 VERSION='card-fixed-policy-reliability-2'
 ASSIGNMENT_PREFIX='qualification_v2_a'
 COUNT=256
-AUTHORIZATION='Phase 7F-10 and resume user requests: one fresh 256-run metadata allocation/seal; versioned role-aware history preserving every sealed/direct reservation; execution requires separate authorization'
+AUTHORIZATION='card-reliability-256-allocation-v1'
 PLAN=p.ROOT/'output/phase7f10_reliability_protocol_v1'
 OUTPUT=p.ROOT/'output/phase7f10_reliability_v1'
 CONTRACT=dict(count=256,max_native_decisions=2000,max_combat_turns=200,

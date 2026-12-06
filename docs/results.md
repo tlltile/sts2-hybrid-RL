@@ -13,9 +13,9 @@ All reported results were obtained using the frozen Python-native simulator and 
 | Diversity | Sparse64 33/384; Sparse128 27/384; difference -1.5625 pp, interval [-4.9479,+1.8229] pp | Opened development panel, diversity and repetition change together |
 | Training diagnostics | 32 updates and 2,048 episodes per root; 108/86/113 clears during training | Repeated origins and changing policies; not held-out performance |
 
-The standard-library [statistics tool](../tools/reproduce_statistics.py) recomputes HP totals/differences, card counts and Wilson intervals, exact McNemar/Holm values, the diversity histogram interval and Phase 7G block/EV/Skip summaries. It reports original conditional Phase 7H interval rows and final critic metrics as **retained**, not freshly re-estimated or causally interpreted.
+The standard-library [statistics tool](../tools/reproduce_statistics.py) recomputes HP totals/differences, card counts and Wilson intervals, exact McNemar/Holm values, the diversity histogram interval and scratch-training block/EV/Skip summaries. It reports conditional independent-assessment interval rows and final critic metrics as **retained**, not freshly re-estimated or causally interpreted.
 
-The optional [NumPy driver](../reproduce_results.py) recomputes the original 10,000 Phase 7H analysis resamples from anonymous paired clear vectors and the retained statistical key. This is saved-outcome analysis, not new assessment execution. All roots remain present.
+The optional [NumPy driver](../reproduce_results.py) recomputes the original 10,000-resample independent card-selection resamples from anonymous paired clear vectors and the retained statistical key. This is saved-outcome analysis, not new assessment execution. All roots remain present.
 
 The training CSV removes only the original source-locator column. Numeric strings, all roots/updates and undefined EV values are preserved; Root 2 gaps are updates 4, 6 and 30. Report figure PDFs are unchanged. Entropy/Skip changes indicate adaptation, not convergence. Weak critic EV, sparse rewards and Skip choices are not established causes of failures.
 

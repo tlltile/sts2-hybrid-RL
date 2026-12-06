@@ -30,7 +30,7 @@ p=runner.protocol
 DIRECTORY=p.ROOT/'output/phase7g1_scratch_protocol_v1'
 OUTPUT=p.ROOT/'output/phase7g1_scratch_training_v1'
 ROOTS=['scratch_g1_r1','scratch_g1_r2','scratch_g1_r3']
-AUTHORIZATION='Phase7G1 preparation request and explicit user approval: Approve repeated-origin training and held-out evaluation;128 fresh training origins repeated16 times/root plus128 separate development-evaluation origins; larger metadata-only search budget; unchanged guards/PPO. Training/evaluation execution requires separate authorization.'
+AUTHORIZATION='card-ppo-repeated-origin-protocol-v1'
 RULE=dict(version='ascending-composite-first-novel-1',origin_start=12000000,candidate_limit=1000000,
     learner_start=20000000,evaluation_master_start=21000000,training_origins=128,evaluation_origins=128,
     selection='ascending metadata-only first novel; training panel first, then separate evaluation panel',

@@ -44,7 +44,6 @@ Unprefixed gym_env names in this table are under sts2_env/gym_env/.
 | Temporary combat card mutations could affect persistent deck objects | Separate instance/lifecycle scopes; [component fixtures](../tests/test_combat_card_lifecycle.py) | Preserve combat-versus-persistent identity when adding upgrades, generation or transforms |
 | Victory healing and persistent HP need one correct transition owner | Versioned manager/combat boundary; [healing fixtures](../tests/test_post_combat_healing.py) | Inspect native victory hooks and manager synchronization together; do not count a boss clear with a dead player |
 | Numeric or stale menu positions can refer to different actions after state changes | Semantic tokens and revision checks in [shop/event adapter](../sts2_env/gym_env/shop_event_actions.py) and [reward bridge](../sts2_env/gym_env/matched_strategy_evaluation_v2.py) | Bind observations, masks, card identity and execution tokens to the same pre-action state |
-| Missing source fixtures or changed source bytes can invalidate a sealed execution contract | [Migration proof](repository_map.md) and original source guards | Source migration is not permission to replay a historical protocol against new mechanics |
 
 These contracts are scientific development history, not personal development logs. Their presence does not establish that every simulator mechanic is correct. Different historical simulator/controller versions remain separate experimental populations.
 

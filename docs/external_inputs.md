@@ -6,7 +6,7 @@ This repository includes the Python-native simulator and research implementation
 
 - **Trained policies:** Four public inference-only derivatives—Combat V1 and the three predefined Card PPO update-32 roots—are recorded under public_inference in [`models.json`](../models.json) but are not included in the source tree. Historical complete archive identities remain in the original fields. See [checkpoint interfaces](checkpoints.md).
 - **Game reference data:** The exact game-derived `docs/CARDS_REFERENCE.md` and matching reference corpus (or a compatible verified cache) are required for the frozen simulator workflows. These data are not bundled.
-- **Historical experiment state:** Certain training, evaluation, admission, and recovery workflows require original source bindings, development allowlists, origin/role assignments, RNG records, and protocol-specific artifacts that are not provided in this repository.
+- **Historical experiment state:** Certain training, evaluation, admission, and recovery workflows require original seed splits, origin assignments, RNG records, and protocol-specific artifacts that are not provided in this repository.
 
 The public source and saved-statistics workflows remain inspectable without these materials. Their absence prevents claiming a verified fresh-install agent run or exact historical training reproduction. Applicable rights and access requirements for third-party game data and model artifacts must be respected.
 

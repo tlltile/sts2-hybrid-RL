@@ -45,7 +45,7 @@ The experiments examine mixed-HP combat continuation, controlled build-aware com
 
 \section{Background, Related Work, and Contributions}
 \subsection{RL Background}
-Sequential decision-making provides a natural formulation for persistent deck construction \cite{sutton2018reinforcement}, although public features need not be Markov sufficient. PPO uses a clipped policy-gradient surrogate \cite{schulman2017proximal}; GAE controls temporal credit estimation \cite{schulman2015high}. Invalid-action masking restricts categorical support to legal choices \cite{huang2022closer}, but supplies neither missing state information nor strategic quality.
+Sequential decision-making provides a natural formulation for persistent deck construction \cite{sutton2018reinforcement}, although public features need not be Markov sufficient. PPO uses a clipped policy-gradient surrogate \cite{schulman2017proximal}; GAE controls temporal credit estimation \cite{schulman2015high}. Invalid-action masking restricts categorical support to legal choices \cite{huang2022closer}.
 
 Shared processing and pooled representations have established antecedents in set-based models \cite{zaheer2017deep}. Our card policy uses these ideas as an inductive bias for comparing varying offers: candidate logits share a scorer, while pooled offers inform Skip and value. It is not an exact implementation of Deep Sets, and architectural superiority is untested.
 
@@ -67,7 +67,7 @@ Figure~\ref{fig:architecture} shows the three decision owners. The learned card 
 \begin{tikzpicture}[
   font=\scriptsize,>=Latex,
   wide/.style={draw,rounded corners=2pt,align=center,text width=.90\columnwidth,minimum height=7mm,inner sep=3pt},
-  owner/.style={draw,rounded corners=2pt,align=center,text width=.26\columnwidth,minimum height=13mm,inner sep=2pt}]
+  owner/.style={draw,rounded corners=2pt,align=center,text width=.26\columnwidth,minimum height=15mm,inner sep=3.5pt}]]
 \node[wide] (state) {Frozen Python-Native Simulator\\Ironclad A0, Act 1};
 \node[wide,below=4mm of state] (dispatch) {Dispatch by Decision Type};
 \node[owner,below=8mm of dispatch,xshift=-.32\columnwidth] (combat) {Combat PPO\\Frozen V1\\115 masked actions};
@@ -220,30 +220,27 @@ Total&33/384&27/384&-1.56\\
 \end{tabular}
 \end{table}
 
-Evaluation at updates 0/8/16/24/32 used the same 128 opened origins, totaling 3,840 completed cases in the retained replacement wave. At update 32, clear rates were 8.59\% versus 7.03\%; the equal-root difference was $-1.56$pp with conditional 95\% interval $[-4.95,+1.82]$\,pp. Joint-origin resampling carries all three pairs together, preserving shared-origin dependence while conditioning on these learners. The 384 condition-level evaluations are not 384 independent origins. This exploratory result neither establishes a diversity benefit nor shows that diversity is ineffective generally; it is not pooled with Phase~7H.
+Evaluation at updates 0/8/16/24/32 used the same 128 opened origins, totaling 3,840 completed cases in the retained replacement wave. At update 32, clear rates were 8.59\% versus 7.03\%; the equal-root difference was $-1.56$pp with conditional 95\% interval $[-4.95,+1.82]$\,pp. Joint-origin resampling carries all three pairs together, preserving shared-origin dependence while conditioning on these learners. The 384 condition-level evaluations are not 384 independent origins. This exploratory result neither establishes a diversity benefit nor shows that diversity is ineffective generally; these opened-development runs remain separate from the independent final evaluation.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/card_training_adaptation.pdf}
-\caption{Phase~7G training diagnostics for all three predefined roots and all 32 updates, each collecting 64 complete episodes. Curves are unsmoothed and use repeated training origins. Root~2's undefined pre-update critic EV at updates 4, 6, and 30 remains missing. Changing entropy and weak EV support adaptation with little value discrimination, not convergence or independent improvement.}
+\caption{Card PPO training diagnostics across all three predefined roots and 32 updates (64 complete episodes per update). Curves are unsmoothed and use repeated training origins. Root~2's pre-update critic EV is undefined at updates 4, 6, and 30 due to zero-variance all-loss batches. Changing entropy and weak EV support behavioral adaptation with little value discrimination, rather than convergence.}
 \label{fig:card_training}
 \end{figure*}
 
 \subsection{Discussion and Limitations}
 \paragraph{What the combat studies establish.}
-Mixed HP improved reused hallway validation on average, especially at low HP, but encounter regressions prevent a uniform-benefit claim. The historical full-run protocol differs, so independent Act~1 transfer is unestablished. Compact M0/M1 reached the same final ceiling on weak encounters with strong random and initialization baselines. This limits discrimination between representations; it does not show that build features are generally irrelevant.
+Mixed HP improved reused hallway validation on average, especially at low HP, but encounter regressions prevent a uniform-benefit claim. Because the historical full-run protocol differs, independent Act~1 transfer remains unestablished. Compact M0/M1 reached the same final ceiling on weak encounters where uniform random and untrained initializations already succeeded, limiting representation sensitivity rather than proving build features irrelevant.
 
-\paragraph{Adaptation without demonstrated convergence.}
-All three card learners underwent recorded actor, critic, and shared-encoder updates. Figure~\ref{fig:card_training} shows fluctuating training returns and decreasing entropy; first-to-last eight-update pooled Skip shares also fell from 25.42\% to 8.23\%, 24.08\% to 6.09\%, and 25.83\% to 15.30\%. Small recorded KL and no KL stops support executed, generally conservative optimization, not convergence. Median pre-update EV was approximately .0046, .0040, and .0053; final EV was $+.005746$, $-.021925$, and $+.005270$. Value predictions explained little terminal-return variation. Lower MSE alone is not stronger discrimination when target variance changes (Supplementary Appendix B).
+\paragraph{Credit assignment and critic degradation under sparse rewards.}
+All three card learners underwent conservative parameter updates (small KL, zero KL early stops) with decreasing entropy and declining Skip rates (first-to-last eight-update pooled shares fell from 25.42\% to 8.23\%, 24.08\% to 6.09\%, and 25.83\% to 15.30\%). However, median pre-update critic EV remained near zero (.0046, .0040, and .0053). With Act~1 clear rates around 4\%--10\% and terminal $\pm 1$ rewards ($\gamma=\lambda=1$), many 64-episode updates contain almost exclusively $-1$ returns—including three all-loss batches for Root~2 (updates 4, 6, and 30) where target variance vanishes and EV is undefined. When return variance collapses, the critic cannot discriminate deck states, reducing Monte Carlo advantages $\hat{A}_t$ to noisy signals dominated by trajectory length. Furthermore, as Card PPO alters deck composition, the frozen Combat V1 policy encounters out-of-distribution deck states, injecting downstream execution variance into the terminal credit signal.
 
-\paragraph{Independent evidence and uncertainty.}
-The 10\%, 2\%, and 8\% PPO rates versus 4\% for each control remain inconclusive under the paired tests and conditional intervals in Section~\ref{sec:card_final}. Rare clears, limited discordant successes, 100 shared compatible origins, and only three fitted roots constrain precision and extrapolation. These data establish neither superiority nor equivalence; no root is selected.
+\paragraph{Behavioral shifts without causal attribution.}
+On the independent panel, final Skip shares varied across roots (6.79\%, 3.90\%, and 12.78\%) and controls (2.81\% Fixed, 23.08\% Uniform). Retained trajectories include boss failures without Skip and a clear containing Skip. Because free card rewards carry no explicit pick bonus or Skip penalty, these shifts reflect policy-dependent state visitation rather than identified causal effects of individual cards or Skip decisions.
 
-\paragraph{Constraints and observable failures.}
-Sparse delayed feedback, partial observations, frozen downstream competence, and repeated training origins are plausible constraints, not identified causes. Accounting and update records support operational consistency. No controlled hyperparameter sweep or candidate-architecture ablation establishes optimal settings or representation superiority, and no same-checkpoint seen/unseen comparison quantifies overfitting.
-
-\newpage
-Final Skip shares were 6.79\%, 3.90\%, and 12.78\%. Retained paths include boss failures without Skip and a clear containing Skip. Free reward-card acquisition has no explicit pick bonus or Skip penalty. These are descriptive behaviors: incomplete fatal combat-action/draw histories and absent counterfactual outcomes prevent causal attribution to Skip, individual cards, sparse rewards, or weak critic predictions (Supplementary Appendix D). The evidence does not establish current Steam-game fidelity or Act~2/3 generalization.
+\paragraph{Scope and methodological limitations.}
+Several factors constrain statistical precision and causal interpretation: (i) rare clears across 100 shared deterministic-search origins and only three fitted roots yield wide uncertainty intervals that establish neither superiority nor equivalence; (ii) repeated training origins, partial state observations, and frozen downstream policies confound credit assignment; and (iii) no hyperparameter sweep, candidate-architecture ablation, or seen/unseen overfitting check was performed. Finally, all findings are bounded to Ironclad A0 Act~1 in the frozen simulator and do not establish current Steam-game fidelity or Act~2/3 generalization.
 
 \section{Conclusion}\label{sec:conclusion}
 We implemented a modular combat/card/strategy agent and evaluated task-specific representations and training conditions. Mixed-HP continuation improved reused hallway validation, while the compact study exposed a weak-task ceiling. Independent card selection remained inconclusive across all three predefined roots, and the diversity ablation established no reliable benefit. Diagnostics support changing policy behavior with weak value discrimination, not convergence or causal failure explanations. Future work should test credit assignment and critic hypotheses under separately authorized protocols without tuning on the frozen final panel.

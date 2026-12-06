@@ -12,7 +12,7 @@ python -I -B tools/verify_package.py
 python -I -B tools/static_dependencies.py
 ```
 
-Git is additionally needed for `tools/export_git.py` and Git-based source-history verification. The optional `reproduce_results.py` uses NumPy for paired statistical resampling and was checked with NumPy 2.5.4:
+The optional `reproduce_results.py` uses NumPy for paired statistical resampling and was checked with NumPy 2.5.4:
 
 ```bash
 python -I -B reproduce_results.py

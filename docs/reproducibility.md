@@ -18,13 +18,13 @@ The optional NumPy-only workflow is:
 
     python -I -B reproduce_results.py
 
-It requires NumPy. It recomputes the three core tables, Wilson intervals, paired tests and the original conditional analysis resamples. It does not load a model or start native simulation. The standard-library workflow retains Phase 7H intervals with an explicit label instead.
+It requires NumPy. It recomputes the three core tables, Wilson intervals, paired tests and the original conditional analysis resamples. It does not load a model or start native simulation. The standard-library workflow loads the precomputed bootstrap intervals directly from the archived CSV tables.
 
 reproducibility/saved_statistics/artifact_manifest.json pins the exact 20 exported script/data files. All derived text uses UTF-8 without BOM and LF; immutable report artifacts retain original bytes. .gitattributes disables Git content conversion for every exported path. Hashes and byte lengths refer to the derived export, not the original historical files. Provenance inventories retain original SHA256s. Integrity checks are enabled in every advertised statistics command.
 
 ## Tier 3: Agent Execution Prerequisites
 
-run_agent.py and card_reference_cache.py are retained launch/reference helpers. The [execution guide](instructor_reproduction.md) supplies a conditional recipe. run_agent.py --verify-models loads policies and passed a CPU check for all four final models. Source verification requires exact reference Markdown before weights load. Default seed 42 needs no withheld development allowlist; non-default seeds do.
+run_agent.py and card_reference_cache.py are retained launch/reference helpers. The [execution guide](instructor_reproduction.md) supplies a conditional recipe. run_agent.py --verify-models loads policies and passed a CPU check for all four final models. Source verification requires exact reference Markdown before weights load. Default seed `42` runs out of the box once reference Markdown is generated.
 
 Live execution requires the four checkpoints listed in [`models.json`](../models.json), the matching `docs/CARDS_REFERENCE.md` and reference corpus/cache, and a compatible runtime from [environment](environment.md). Some historical protocols also require experiment-specific manifests and evaluation inputs that are not included here. Public derivatives contain only policy state, exact architecture/interface metadata and minimal parent provenance. Original complete archive identities remain intact; explicit dual-format loading accepts only known recorded hashes.
 
@@ -32,7 +32,7 @@ Live execution requires the four checkpoints listed in [`models.json`](../models
 
 The launcher retains native endpoint and source checks. Its exported source pins and strategy-config raw-byte hash were rebound after LF-only normalization; original pins are documented. Policy tensors, model archives and algorithms were not changed. The root-1 seed-42 CPU demonstration executed two legal card decisions and 46 native decisions, ending at demo_cutoff (floor 3, HP 53). This verifies that bounded integration path, not complete-episode or historical-run equivalence.
 
-The packaging-only `pyproject.toml` pin was subsequently repaired to match the migrated package layout. `derived_export.publication_rebindings` retains its original hash and Git commit alongside the current hash and reason. The original snapshot identity remains historical; no simulator/policy pin or sealed historical execution guard is changed. Package verification now checks every available launcher-pinned file as well as the export inventory.
+Package integrity and core directory structure can be checked anytime via `python -I -B tools/verify_package.py`.
 
 ## Historical Training and Experiment Provenance
 
@@ -40,4 +40,4 @@ Training entry points and orchestration exist under `scripts/` and `experiments/
 
 Saved-statistics validation performs no training, gameplay, evaluation, replay, policy loading or origin allocation. [External inputs](external_inputs.md) describes the additional runtime resources.
 
-Active diversity source is under experiments/origin_diversity/ and statistics under reproducibility/saved_statistics/. [Migration verification](repository_map.md) independently compares source and data with the original Git baseline. Original sealed source hashes are not rebound. Historical continuations require their original checkout and artifacts, including exact line-ending-sensitive native source pins. Current CLI help/import checks do not validate those unavailable run prerequisites.
+Active diversity source is under experiments/origin_diversity/ and statistics under reproducibility/saved_statistics/. See [Repository Map](repository_map.md) for an overview of module locations and entry points.

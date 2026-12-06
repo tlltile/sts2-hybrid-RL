@@ -52,7 +52,7 @@ Approx-KL stop & None & .03 per minibatch\\\bottomrule
 \textbf{Endpoints and credit.} Combat gives $+1$ for verified win and $-1$ for task loss/limits, zero otherwise. Card PPO gives $+1$ for genuine boss clear, $-1$ for supported terminal failure, zero until termination; no HP, floor, card-pick or Skip shaping. With $\gamma=\lambda=1$ and no bootstrap, every card action in a supported completed run receives its terminal Monte Carlo return; advantages are rollout normalized. Longer runs contribute more action terms. Unsupported/infrastructure outcomes abort the collection attempt, preserving partial evidence rather than converting it to loss or silently dropping/replacing a case. The hard transition cap also stops collection.
 
 \section{Training Diagnostics}
-Phase 7G comprises three independent scratch roots, each with 128 distinct origins repeated 16 times (2,048 complete episodes) over 32 PPO updates. These are repeated-origin training observations, \emph{not} held-out trials.
+Card PPO scratch training comprises three independent scratch roots, each with 128 distinct origins repeated 16 times (2,048 complete episodes) over 32 PPO updates. These are repeated-origin training observations, \emph{not} held-out trials.
 
 \begin{table}[h]\centering\scriptsize
 \caption{First vs. last eight-update block, unless noted. All predefined roots retained.}
