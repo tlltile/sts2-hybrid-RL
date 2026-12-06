@@ -20,6 +20,11 @@
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage[capitalize,noabbrev]{cleveref}
 \icmltitlerunning{Reinforcement Learning for Slay the Spire 2}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+
 \begin{document}
 \twocolumn[
 \icmltitle{Reinforcement Learning for Combat and Card Selection in Slay the Spire 2}
@@ -41,15 +46,17 @@ Deck-building games couple tactical survival with persistent resource and deck d
 
 We study genuine Act~1 boss completion for Ironclad at Ascension~0. Rather than learning every decision jointly, we separate combat, ordinary post-combat card rewards, and other strategy. A frozen combat policy and rule-based controller execute the native steps between learned card choices. Sparse terminal feedback connects early card decisions to the eventual run outcome, but does not localize which choice helped.
 
-The experiments examine mixed-HP combat continuation, controlled build-aware combat observations, learned card selection against two controls, and training-origin diversity at a fixed episode budget. These studies answer related questions under different populations and simulator/controller protocols; their scores are not interchangeable benchmarks. We report localized combat gains and inconclusive full-run card comparisons, with all predefined roots retained.
+We evaluate mixed-HP combat continuation, build-aware combat observations, learned card selection against two controls, and training-origin diversity across distinct protocols, reporting localized combat gains alongside inconclusive full-run card comparisons with all predefined roots retained.
 
 \section{Background, Related Work, and Contributions}
 \subsection{RL Background}
 Sequential decision-making provides a natural formulation for persistent deck construction \cite{sutton2018reinforcement}, although public features need not be Markov sufficient. PPO uses a clipped policy-gradient surrogate \cite{schulman2017proximal}; GAE controls temporal credit estimation \cite{schulman2015high}. Invalid-action masking restricts categorical support to legal choices \cite{huang2022closer}.
 
-Shared processing and pooled representations have established antecedents in set-based models \cite{zaheer2017deep}. Our card policy uses these ideas as an inductive bias for comparing varying offers: candidate logits share a scorer, while pooled offers inform Skip and value. It is not an exact implementation of Deep Sets, and architectural superiority is untested.
+Shared processing and pooled representations have established antecedents in set-based models \cite{zaheer2017deep}. Our card policy uses these ideas as an inductive bias for comparing varying offers: candidate logits share a scorer, while pooled offers inform Skip and value.
 
 Curriculum learning motivates changing training conditions \cite{bengio2009curriculum}; our HP intervention is a shuffled difficulty mixture, not a monotonic schedule. Card acquisition changes later draw and combat opportunities. Complete-episode credit preserves the terminal objective across that longer horizon, but repeats one outcome label without identifying each card's contribution.
+
+Concurrently with this project, AlphaDefect \cite{chen2026alphadefect} demonstrated strong full-run Ascension~10 performance in \emph{Slay the Spire~2} using large-scale PPO with a unified Transformer policy and test-time search. Whereas AlphaDefect targets full-run mastery via joint combat and strategic learning, we adopt a modular architecture to isolate card-selection credit assignment and training-origin sensitivity under a fixed Act~1 budget.
 
 \subsection{Project Contributions}
 The project contributes: (i) modular integration with separate combat, card-reward, and strategic responsibilities; (ii) a game-specific candidate-aware actor--critic and complete-episode PyTorch PPO collection/credit implementation; (iii) controlled HP and build-observation combat studies; and (iv) independent paired card evaluation, behavioral diagnostics, and explicitly inconclusive findings.
@@ -140,7 +147,7 @@ All studies use versioned Python-native simulator configurations. Full-run succe
 
 Card-PPO evaluation samples categorically. Fixed selects the highest-priority legal card under the predefined ranking, ties by candidate index, and skips at deck size at least 18 when legal. Uniform samples all legal actions, including Skip. Neither is an optimal-strategy claim. Combat inference is deterministic and masked in every card arm; Arm~D is unchanged.
 
-The independent final panel and opened development panels remain separate. Recorded provenance and the supplied saved-statistics package support recovery of reported summaries; they do not demonstrate an independent end-to-end rerun of training or gameplay. Supplementary Appendix E identifies retained sources and the recovery boundary.
+The independent final panel and opened development panels remain separate; saved artifacts reconstruct all reported summaries without claiming an end-to-end training rerun (Supplementary Appendix E).
 
 \subsection{Combat Policy Evaluation}
 \paragraph{HP continuation.}
@@ -220,7 +227,7 @@ Total&33/384&27/384&-1.56\\
 \end{tabular}
 \end{table}
 
-Evaluation at updates 0/8/16/24/32 used the same 128 opened origins, totaling 3,840 completed cases in the retained replacement wave. At update 32, clear rates were 8.59\% versus 7.03\%; the equal-root difference was $-1.56$pp with conditional 95\% interval $[-4.95,+1.82]$\,pp. Joint-origin resampling carries all three pairs together, preserving shared-origin dependence while conditioning on these learners. The 384 condition-level evaluations are not 384 independent origins. This exploratory result neither establishes a diversity benefit nor shows that diversity is ineffective generally; these opened-development runs remain separate from the independent final evaluation.
+Evaluation at updates 0/8/16/24/32 used the same 128 opened origins, totaling 3,840 completed cases in the retained replacement wave. At update 32, clear rates were 8.59\% versus 7.03\%; the equal-root difference was $-1.56$\,pp with conditional 95\% interval $[-4.95,+1.82]$\,pp. Joint-origin resampling carries all three pairs together, preserving shared-origin dependence while conditioning on these learners. The 384 condition-level evaluations are not 384 independent origins. This exploratory opened-development result does not establish a general diversity benefit and remains separate from the independent final evaluation.
 
 \begin{figure*}[t]
 \centering
@@ -236,6 +243,9 @@ Mixed HP improved reused hallway validation on average, especially at low HP, bu
 \paragraph{Credit assignment and critic degradation under sparse rewards.}
 All three card learners underwent conservative parameter updates (small KL, zero KL early stops) with decreasing entropy and declining Skip rates (first-to-last eight-update pooled shares fell from 25.42\% to 8.23\%, 24.08\% to 6.09\%, and 25.83\% to 15.30\%). However, median pre-update critic EV remained near zero (.0046, .0040, and .0053). With Act~1 clear rates around 4\%--10\% and terminal $\pm 1$ rewards ($\gamma=\lambda=1$), many 64-episode updates contain almost exclusively $-1$ returns—including three all-loss batches for Root~2 (updates 4, 6, and 30) where target variance vanishes and EV is undefined. When return variance collapses, the critic cannot discriminate deck states, reducing Monte Carlo advantages $\hat{A}_t$ to noisy signals dominated by trajectory length. Furthermore, as Card PPO alters deck composition, the frozen Combat V1 policy encounters out-of-distribution deck states, injecting downstream execution variance into the terminal credit signal.
 
+\paragraph{Comparison with joint training.}
+To manage long-horizon credit assignment, AlphaDefect couples combat and non-combat decisions in a shared network while maintaining separate advantage chains \cite{chen2026alphadefect}. Although our card-selection MDP already abstracts away intermediate combat steps via a frozen tactical policy, the critic still exhibits near-zero explained variance under sparse terminal rewards. Comparing shared representations against modular decoupling under matched compute remains an open direction.
+
 \paragraph{Behavioral shifts without causal attribution.}
 On the independent panel, final Skip shares varied across roots (6.79\%, 3.90\%, and 12.78\%) and controls (2.81\% Fixed, 23.08\% Uniform). Retained trajectories include boss failures without Skip and a clear containing Skip. Because free card rewards carry no explicit pick bonus or Skip penalty, these shifts reflect policy-dependent state visitation rather than identified causal effects of individual cards or Skip decisions.
 
@@ -243,20 +253,16 @@ On the independent panel, final Skip shares varied across roots (6.79\%, 3.90\%,
 Several factors constrain statistical precision and causal interpretation: (i) rare clears across 100 shared deterministic-search origins and only three fitted roots yield wide uncertainty intervals that establish neither superiority nor equivalence; (ii) repeated training origins, partial state observations, and frozen downstream policies confound credit assignment; and (iii) no hyperparameter sweep, candidate-architecture ablation, or seen/unseen overfitting check was performed. Finally, all findings are bounded to Ironclad A0 Act~1 in the frozen simulator and do not establish current Steam-game fidelity or Act~2/3 generalization.
 
 \section{Conclusion}\label{sec:conclusion}
-We implemented a modular combat/card/strategy agent and evaluated task-specific representations and training conditions. Mixed-HP continuation improved reused hallway validation, while the compact study exposed a weak-task ceiling. Independent card selection remained inconclusive across all three predefined roots, and the diversity ablation established no reliable benefit. Diagnostics support changing policy behavior with weak value discrimination, not convergence or causal failure explanations. Future work should test credit assignment and critic hypotheses under separately authorized protocols without tuning on the frozen final panel.
+Mixed-HP continuation improved reused hallway validation, while the compact study exposed a weak-task ceiling. Independent card selection remained inconclusive across all three predefined roots, and the diversity ablation established no reliable benefit. Diagnostics support changing policy behavior with weak value discrimination rather than convergence. Future work should test credit assignment and critic hypotheses under separately authorized protocols without tuning on the frozen final panel.
 
 % References follow the conclusion without a forced page break.
 \label{page:references}
+\footnotesize
 \bibliographystyle{icml2025}
 \bibliography{example_paper}
+\normalsize
 
 \section*{Member Contributions}
-This is an individual project. Tongxuan Li implemented the
-project-specific hybrid agent, card-selection PPO learner,
-and experimental pipeline; conducted the training,
-evaluation, and statistical analysis; and wrote the report.
-The simulator is inherited from the upstream project,
-and Combat PPO uses SB3-contrib.
-
+Individual project by Tongxuan Li (hybrid architecture, card-selection PPO, experiments, analysis, and writing), building on the inherited \texttt{sts2-rl-agent} simulator and SB3-contrib.
 
 \end{document}
